@@ -104,11 +104,11 @@ label.field, .field { display: flex; flex-direction: column; gap: 8px; }
 .field-label { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .field-label .opt { font-weight: 600; letter-spacing: .04em; text-transform: none; color: #8193ab; }
 .hint { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
-input[type="text"], input[type="email"], input[type="password"], input[type="url"], input[type="search"], input[type="number"], select {
+input[type="text"], input[type="email"], input[type="password"], input[type="url"], input[type="search"], input[type="number"], input[type="date"], select, textarea {
   width: 100%; padding: 14px 16px; border-radius: var(--radius); border: 1.5px solid var(--field-line);
   background: #fff; font: inherit; font-size: 15px; color: var(--navy);
 }
-input:focus, select:focus { border-color: var(--red); outline: none; box-shadow: 0 0 0 3px rgba(200, 16, 46, .1); }
+input:focus, select:focus, textarea:focus { border-color: var(--red); outline: none; box-shadow: 0 0 0 3px rgba(200, 16, 46, .1); }
 input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--red); background: var(--err-bg); }
 input[readonly] { background: #f7f9fc; color: var(--muted); }
 .field-error { margin: 0; font-size: 13px; color: var(--err); }
@@ -284,3 +284,5 @@ dialog.modal::backdrop { background: rgba(11, 37, 69, .42); }
 .combo-name { color: var(--navy); font-weight: 600; font-size: 14.5px; }
 .combo-meta { color: var(--soft, #5b6b80); font-size: 12.5px; }
 .combo-empty { padding: 9px 12px; color: var(--soft, #5b6b80); font-size: 13.5px; }
+
+textarea { resize: vertical; min-height: 110px; line-height: 1.55; }

@@ -125,6 +125,38 @@
     </div>
   </section>
 
+  <section id="events" style="padding:76px 32px 0">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:12px">
+      <h2 style="margin:0;font-size:clamp(30px,3.4vw,46px);line-height:1.04;font-weight:800;letter-spacing:-.025em">Upcoming events</h2>
+      <span style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#5c7291">{{ eventCountLabel }}</span>
+    </div>
+    <p style="margin:0 0 32px;max-width:64ch;font-size:16px;line-height:1.65;color:#4d6484">{{ eventNote }}</p>
+    <sc-if value="{{ hasEvents }}" hint-placeholder-val="{{ false }}">
+    <div data-r="g3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:1200px">
+      <sc-for list="{{ events }}" as="e" hint-placeholder-count="3">
+        <article style="display:flex;flex-direction:column;border-radius:22px;background:#fff;box-shadow:0 18px 44px -34px rgba(11,37,69,.6);overflow:hidden">
+          <sc-if value="{{ e.flyer }}" hint-placeholder-val="{{ false }}">
+            <a href="{{ e.flyer }}" target="_blank" rel="noreferrer" style="display:block;background:#eef2f9"><img src="{{ e.flyer }}" alt="{{ e.flyerAlt }}" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover"></a>
+          </sc-if>
+          <div style="display:flex;flex-direction:column;gap:10px;padding:22px 24px 24px;flex:1">
+            <p style="margin:0;display:inline-flex;align-self:flex-start;padding:6px 12px;border-radius:999px;background:rgba(200,16,46,.1);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#c8102e">{{ e.dateLabel }}</p>
+            <h3 style="margin:0;font-size:21px;font-weight:700;letter-spacing:-.01em;line-height:1.25">{{ e.title }}</h3>
+            <sc-if value="{{ e.meta }}" hint-placeholder-val="{{ false }}">
+              <p style="margin:0;font-size:13.5px;font-weight:600;color:#26405f">{{ e.meta }}</p>
+            </sc-if>
+            <sc-if value="{{ e.description }}" hint-placeholder-val="{{ false }}">
+              <p style="margin:0;font-size:14.5px;line-height:1.6;color:#4d6484;white-space:pre-line">{{ e.description }}</p>
+            </sc-if>
+            <sc-if value="{{ e.link }}" hint-placeholder-val="{{ false }}">
+              <a href="{{ e.link }}" target="_blank" rel="noreferrer" style="margin-top:auto;align-self:flex-start;padding:12px 20px;border-radius:999px;background:linear-gradient(135deg,#c8102e 0%,#e01b2e 100%);color:#fff;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase" style-hover="filter:brightness(1.1)">{{ e.linkLabel }}</a>
+            </sc-if>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+    </sc-if>
+  </section>
+
   <section style="padding:76px 32px">
     <h2 style="margin:0 0 28px;font-size:clamp(30px,3.4vw,46px);line-height:1.04;font-weight:800;letter-spacing:-.025em">Other chapters</h2>
     <div style="display:flex;flex-wrap:wrap;gap:10px">
@@ -136,12 +168,12 @@
 
   <section data-r="inset" style="margin:0 32px 32px;padding:64px 44px;border-radius:32px;background:linear-gradient(135deg,#c8102e 0%,#e01b2e 55%,#0b2545 100%);color:#fff;box-shadow:0 40px 80px -50px rgba(200,16,46,.9)">
     <h2 style="margin:0 0 20px;font-size:clamp(32px,4.4vw,58px);line-height:1;letter-spacing:-.03em;font-weight:800;max-width:22ch">Join this chapter</h2>
-    <p style="margin:0 0 30px;max-width:56ch;font-size:18px;line-height:1.6;color:rgba(255,255,255,.92)">Sign up nationally, then email the chapter and they will add you to their roster and group chats. Chapter leads: KAMSA Micro-Grants cover up to $150 per event.</p>
+    <p style="margin:0 0 30px;max-width:56ch;font-size:18px;line-height:1.6;color:rgba(255,255,255,.92)">Sign up nationally, then email the chapter and they will add you to their roster and group chats.</p>
     <div style="display:flex;gap:14px;flex-wrap:wrap">
       <a href="signup.html" style="padding:17px 28px;border-radius:999px;background:#fff;color:#c8102e;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase" style-hover="background:#0b2545;color:#fff">Open sign-up form</a>
       <a href="{{ mailtoChapter }}" style="padding:17px 28px;border-radius:999px;border:1.5px solid rgba(255,255,255,.7);color:#fff;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase" style-hover="background:#fff;color:#c8102e">Email the chapter</a>
-      <a href="https://forms.gle/iBjudWBSMmw7KeeB6" target="_blank" rel="noreferrer" style="padding:17px 28px;border-radius:999px;border:1.5px solid rgba(255,255,255,.7);color:#fff;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase" style-hover="background:#fff;color:#c8102e">Request a Micro-Grant</a>
     </div>
+    <p style="margin:26px 0 0;font-size:14px;color:rgba(255,255,255,.85)">Chapter leader? Post events and find Micro-Grant details in the <a href="chapter-portal.html" style="color:#fff;font-weight:700;text-decoration:underline">Chapter portal</a>.</p>
   </section>
 
   <footer data-r="ftr" style="display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;padding:28px 32px">
@@ -154,14 +186,37 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { chapters: [], slug: "" };
+  state = { chapters: [], slug: "", events: [], eventsFor: null, eventsLoaded: false };
 
   componentDidMount() {
-    this._onHash = () => this.setState({ slug: (location.hash || "").replace(/^#/, "") });
+    this._onHash = () => { this.setState({ slug: (location.hash || "").replace(/^#/, "") }); this.loadEvents(); };
     window.addEventListener("hashchange", this._onHash);
     Promise.resolve(window.__CHAPTERS).then((m) => {
       this.setState({ chapters: m.CHAPTERS, slug: (location.hash || "").replace(/^#/, "") });
+      this.loadEvents();
     });
+  }
+
+  // Events posted by the chapter's leaders in the Chapter portal (published, today or later).
+  async loadEvents() {
+    const list = this.state.chapters;
+    const slug = (location.hash || "").replace(/^#/, "");
+    const c = list.find((x) => x.slug === slug) || list[0];
+    if (!c) return;
+    const DB = { "ny-nj": "NY/NJ", "new-england": "New England", "pennsylvania": "Pennsylvania", "dmv": "DMV",
+      "north-carolina": "North Carolina", "georgia": "Georgia", "ohio": "Ohio", "michigan": "Michigan",
+      "chicago": "Chicago", "texas": "Texas", "southern-california": "SoCal" };
+    const chapter = DB[c.slug];
+    let client = window.supabaseClient;
+    for (let i = 0; !client && i < 50; i++) { await new Promise((r) => setTimeout(r, 100)); client = window.supabaseClient; }
+    if (!client || !chapter) { this.setState({ events: [], eventsFor: c.slug, eventsLoaded: true }); return; }
+    const d = new Date();
+    const today = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    const { data } = await client.from("chapter_events")
+      .select("id,title,event_date,time_label,location,description,link_url,link_label,flyer_path")
+      .eq("chapter", chapter).eq("status", "published").gte("event_date", today)
+      .order("event_date", { ascending: true }).limit(12);
+    this.setState({ events: data || [], eventsFor: c.slug, eventsLoaded: true });
   }
 
   componentWillUnmount() {
@@ -171,7 +226,7 @@ class Component extends DCLogic {
   renderVals() {
     const list = this.state.chapters;
     const c = list.find((x) => x.slug === this.state.slug) || list[0];
-    if (!c) return { people: [], schools: [], others: [] };
+    if (!c) return { people: [], schools: [], others: [], events: [], hasEvents: false };
 
     const hasRoster = c.roster.length > 0;
     const people = (hasRoster ? c.roster : c.contacts).map((p) => ({
@@ -180,8 +235,33 @@ class Component extends DCLogic {
       school: p.school,
     }));
 
+    const base = (window.KAMSA_CONFIG && window.KAMSA_CONFIG.supabaseUrl) || "";
+    const events = (this.state.eventsFor === c.slug ? this.state.events : []).map((e) => {
+      const [y, mo, da] = String(e.event_date).split("-").map(Number);
+      const dt = new Date(y, mo - 1, da);
+      const link = /^https:\/\/[^\s<>"]+$/i.test(e.link_url || "") ? e.link_url : "";
+      return {
+        title: e.title,
+        dateLabel: dt.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" }),
+        meta: [e.time_label, e.location].filter(Boolean).join(" · "),
+        description: e.description || "",
+        link,
+        linkLabel: e.link_label || "Details & RSVP",
+        flyer: e.flyer_path && /^[a-z0-9-]+\/[A-Za-z0-9._-]+$/.test(e.flyer_path) ? base + "/storage/v1/object/public/chapter-flyers/" + e.flyer_path : "",
+        flyerAlt: "Flyer for " + e.title,
+      };
+    });
+
     return {
       chapter: c,
+      events,
+      hasEvents: events.length > 0,
+      eventCountLabel: events.length ? events.length + (events.length === 1 ? " event" : " events") : "",
+      eventNote: events.length
+        ? "Posted by the chapter's leadership team."
+        : this.state.eventsLoaded
+          ? "No upcoming events are posted yet. Follow the chapter on Instagram or email the chapter to hear about what's next."
+          : "Loading events…",
       emailLabel: c.email || "Contact the national board",
       mailtoChapter: "mailto:" + (c.email || "kamsa.usa@gmail.com"),
       instagramUrl: c.instagram
@@ -219,5 +299,9 @@ class Component extends DCLogic {
 }
 
 </script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js" integrity="sha384-BWcjm9OdFth9TbhCxZPdm+gAOUMAzQy9nmTs12ioXdCcbVnJaPMn+fMUoQCLt60R" crossorigin="anonymous"></script>
+<script src="./supabase.js"></script>
+<script src="./auth-nav.js"></script>
 </body>
 </html>

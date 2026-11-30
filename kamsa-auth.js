@@ -99,7 +99,8 @@
     else if (member.membership_status === 'inactive' && member.lapsed_at) stage = 'lapsed';
     else stage = 'inactive';
 
-    return { stage, user, member, isAdmin };
+    const chapterLeader = Array.isArray(data.chapter_leader) ? data.chapter_leader : [];
+    return { stage, user, member, isAdmin, chapterLeader };
   }
 
   // ---------------------------------------------------------------------------

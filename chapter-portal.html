@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b2545">
+<title>Chapter Portal | KAMSA</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kamsa-auth.css">
+<style>
+  .cp-tabs { display:flex; gap:6px; flex-wrap:wrap; margin:26px 0 30px; padding:5px; border-radius:999px; background:rgba(11,37,69,.06); width:fit-content; max-width:100%; }
+  .cp-tabs button { border:0; background:none; padding:11px 20px; border-radius:999px; font:inherit; font-size:12.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); cursor:pointer; }
+  .cp-tabs button[aria-selected="true"] { background:var(--navy); color:#fff; }
+  .cp-head { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; margin:0 0 14px; }
+  .cp-head h2 { margin:0; font-size:26px; letter-spacing:-.02em; color:var(--navy); }
+  .cp-head .count { font-size:13px; color:var(--muted); }
+  .chapter-pick { display:flex; gap:10px; align-items:center; }
+  .chapter-pick select { padding:10px 14px; font-size:14px; min-width:200px; }
+  .table-card { background:#fff; border-radius:20px; box-shadow:0 18px 44px -34px rgba(11,37,69,.6); overflow:auto; }
+  table { width:100%; border-collapse:collapse; min-width:760px; }
+  th, td { padding:13px 15px; border-bottom:1px solid var(--line); text-align:left; vertical-align:middle; }
+  th { font-size:11px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); background:#fbfcfe; white-space:nowrap; }
+  td { font-size:13.5px; color:var(--text); }
+  td strong { display:block; color:var(--navy); font-size:14px; }
+  td .sub { display:block; margin-top:3px; font-size:12px; color:var(--muted); overflow-wrap:anywhere; }
+  tr:last-child td { border-bottom:0; }
+  .empty-row td { color:var(--muted); text-align:center; padding:28px; }
+  .tools { display:flex; gap:12px; margin-bottom:14px; flex-wrap:wrap; }
+  .tools input { flex:1; min-width:220px; padding:12px 14px; font-size:14px; }
+  .event-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:16px; align-items:start; }
+  .event-card { display:flex; flex-direction:column; background:#fff; border-radius:20px; box-shadow:0 18px 44px -34px rgba(11,37,69,.6); overflow:hidden; }
+  .event-card img { width:100%; aspect-ratio:4/5; object-fit:cover; background:#eef2f9; }
+  .event-card .body { padding:18px 20px 20px; display:flex; flex-direction:column; gap:8px; flex:1; }
+  .event-card .date { font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--red); }
+  .event-card h3 { margin:0; font-size:18px; color:var(--navy); line-height:1.3; }
+  .event-card p { margin:0; font-size:13.5px; line-height:1.55; color:var(--soft, #4d6484); }
+  .event-card .past { align-self:flex-start; padding:3px 9px; border-radius:999px; background:rgba(11,37,69,.07); font-size:10.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .event-card .row-actions { display:flex; gap:8px; margin-top:auto; padding-top:8px; }
+  .flyer-preview { display:flex; gap:14px; align-items:center; }
+  .flyer-preview img { width:72px; height:90px; object-fit:cover; border-radius:10px; background:#eef2f9; }
+  .grant { padding:44px 40px; border-radius:26px; background:linear-gradient(140deg,#0b2545 0%,#06152b 55%,#5c0d1c 100%); color:#fff; display:grid; grid-template-columns:1.15fr .85fr; gap:44px; }
+  .grant .eyebrow { margin:0 0 14px; font-size:11.5px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:#ffb3bd; }
+  .grant h2 { margin:0 0 16px; font-size:clamp(28px,3.4vw,44px); line-height:1.04; letter-spacing:-.03em; color:#fff; }
+  .grant p { margin:0 0 16px; font-size:16px; line-height:1.6; color:rgba(255,255,255,.8); }
+  .grant strong { color:#fff; }
+  .grant ol { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:10px; }
+  .grant li { display:grid; grid-template-columns:auto 1fr; gap:16px; padding:16px 18px; border-radius:14px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14); font-size:14.5px; line-height:1.5; color:rgba(255,255,255,.88); }
+  .grant li span { font-size:11px; font-weight:800; letter-spacing:.14em; color:#ffb3bd; }
+  .grant .btn-ghost { border:1.5px solid rgba(255,255,255,.55); color:#fff; background:none; }
+  .grant .btn-ghost:hover { background:#fff; color:var(--navy); }
+  .leader-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px; }
+  .leader-grid .card { padding:20px 22px; }
+  .leader-grid .role { display:inline-block; padding:4px 10px; border-radius:999px; background:rgba(200,16,46,.1); color:var(--red); font-size:10.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+  .leader-grid h3 { margin:10px 0 4px; font-size:17px; color:var(--navy); }
+  .leader-grid p { margin:0; font-size:13px; color:var(--muted); overflow-wrap:anywhere; }
+  @media (max-width:860px) { .grant { grid-template-columns:1fr; padding:32px 24px; } }
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js" integrity="sha384-BWcjm9OdFth9TbhCxZPdm+gAOUMAzQy9nmTs12ioXdCcbVnJaPMn+fMUoQCLt60R" crossorigin="anonymous"></script>
+<script defer src="supabase.js"></script>
+<script defer src="kamsa-auth.js"></script>
+<script defer src="chapter-portal.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="logo" href="index.html" aria-label="KAMSA home"><img src="kamsa-logo.png" alt="KAMSA"></a>
+  <nav class="site-nav" aria-label="Account">
+    <a href="index.html">KAMSA home</a>
+    <a href="portal.html">Member portal</a>
+    <a href="admin.html" id="adminLink" class="nav-strong" hidden>Admin</a>
+    <button type="button" id="logout">Log out</button>
+  </nav>
+</header>
+
+<main class="wrap wide" id="main">
+  <div id="message" class="message" hidden style="margin-top:24px"></div>
+  <div class="loading" id="loading"><span class="spinner" aria-hidden="true"></span>Loading the chapter portal…</div>
+
+  <section id="noAccess" hidden style="max-width:720px;margin-top:40px">
+    <p class="kicker">Chapter portal</p>
+    <h1 class="title">For chapter leaders</h1>
+    <div class="card">
+      <p style="margin:0 0 12px;font-size:16.5px;line-height:1.6" id="noAccessText">This page is for regional chapter leaders approved by the KAMSA national board.</p>
+      <p style="margin:0;font-size:15px;line-height:1.6;color:var(--muted)">On a chapter's leadership team? Email <a href="mailto:kamsa.usa@gmail.com?subject=Chapter%20portal%20access">kamsa.usa@gmail.com</a> with your chapter and position, and the board will set you up.</p>
+      <div class="actions" style="margin-top:22px"><a class="btn btn-secondary" href="portal.html">Back to the member portal</a></div>
+    </div>
+  </section>
+
+  <div id="leaderArea" hidden>
+    <section style="margin-top:36px">
+      <div class="cp-head" style="align-items:center">
+        <div>
+          <p class="kicker">Chapter portal</p>
+          <h1 class="title" id="chapterTitle" style="margin-bottom:6px">Chapter</h1>
+          <p class="small muted" style="margin:0" id="chapterSub"></p>
+        </div>
+        <label class="chapter-pick" id="chapterPickWrap" hidden><span class="field-label">Chapter</span><select id="chapterPick"></select></label>
+      </div>
+      <div class="cp-tabs" role="tablist" aria-label="Chapter portal sections">
+        <button type="button" role="tab" id="tab-members" aria-controls="panel-members" aria-selected="true">Members</button>
+        <button type="button" role="tab" id="tab-events" aria-controls="panel-events" aria-selected="false">Events</button>
+        <button type="button" role="tab" id="tab-team" aria-controls="panel-team" aria-selected="false">Leadership team</button>
+        <button type="button" role="tab" id="tab-grant" aria-controls="panel-grant" aria-selected="false">Micro-Grant</button>
+      </div>
+    </section>
+
+    <!-- MEMBERS -->
+    <section id="panel-members" role="tabpanel" aria-labelledby="tab-members">
+      <div class="cp-head">
+        <h2>Active members</h2>
+        <div class="actions" style="gap:12px">
+          <span class="count" id="memberCount"></span>
+          <button type="button" class="btn btn-secondary btn-small" id="exportMembers">Download CSV</button>
+        </div>
+      </div>
+      <p class="hint" style="margin:-4px 0 14px">Members with an active national membership who chose this chapter. Please use this list only for chapter communication.</p>
+      <div class="tools"><input type="search" id="memberSearch" placeholder="Search name, email, school, or specialty" aria-label="Search members"></div>
+      <div class="table-card">
+        <table>
+          <thead><tr><th>Member</th><th>School</th><th>Status</th><th>Specialty interests</th><th>Joined</th></tr></thead>
+          <tbody id="memberRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- EVENTS -->
+    <section id="panel-events" role="tabpanel" aria-labelledby="tab-events" hidden>
+      <div class="cp-head">
+        <h2>Events</h2>
+        <div class="actions" style="gap:12px">
+          <a class="btn-link" id="chapterPageLink" href="chapter.html" target="_blank" rel="noopener">View the chapter page ↗</a>
+          <button type="button" class="btn btn-primary btn-small" id="newEvent">Post an event</button>
+        </div>
+      </div>
+      <p class="hint" style="margin:-4px 0 18px">Events you post appear right away under “Upcoming events” on your chapter's page on kamsaus.org, and drop off after the event date.</p>
+      <div class="event-list" id="eventList"></div>
+    </section>
+
+    <!-- TEAM -->
+    <section id="panel-team" role="tabpanel" aria-labelledby="tab-team" hidden>
+      <div class="cp-head"><h2>Leadership team</h2></div>
+      <p class="hint" style="margin:-4px 0 18px">Leaders approved by the national board for this chapter. To add or remove someone, email <a href="mailto:kamsa.usa@gmail.com?subject=Chapter%20leadership%20change">kamsa.usa@gmail.com</a>.</p>
+      <div class="leader-grid" id="teamGrid"></div>
+    </section>
+
+    <!-- MICRO-GRANT -->
+    <section id="panel-grant" role="tabpanel" aria-labelledby="tab-grant" hidden>
+      <div class="grant">
+        <div>
+          <p class="eyebrow">Chapter funding</p>
+          <h2>KAMSA Micro-Grant</h2>
+          <p>Limited funding for regional chapters — up to <strong>$150 per request, one request per chapter per academic year</strong> — to help cover events and programming: speaker panels, mentorship socials, community health outreach, and others.</p>
+          <div class="actions" style="margin-top:26px">
+            <a class="btn btn-primary" href="https://forms.gle/iBjudWBSMmw7KeeB6" target="_blank" rel="noreferrer">Request funding</a>
+            <a class="btn btn-ghost" href="mailto:kamsa.usa@gmail.com?subject=Micro-Grant%20question">Ask a question</a>
+          </div>
+        </div>
+        <ol>
+          <li><span>STEP 1</span>Plan your event and estimate the budget</li>
+          <li><span>STEP 2</span>Submit the request form at least four weeks ahead</li>
+          <li><span>STEP 3</span>The national board reviews and confirms by email</li>
+          <li><span>STEP 4</span>Hold the event, then send receipts and a short recap</li>
+        </ol>
+      </div>
+    </section>
+  </div>
+</main>
+
+<dialog class="modal" id="eventDialog" aria-labelledby="eventDialogTitle">
+  <form class="modal-body" id="eventForm" novalidate>
+    <div class="modal-head">
+      <div>
+        <p class="kicker" style="margin-bottom:10px" id="eventDialogChapter"></p>
+        <h2 id="eventDialogTitle">Post an event</h2>
+      </div>
+      <button type="button" class="modal-close" id="closeEvent" aria-label="Close">×</button>
+    </div>
+    <div id="eventMessage" class="message" hidden></div>
+    <div class="stack">
+      <label class="field"><span class="field-label">Event name</span><input id="evTitle" type="text" maxlength="120" required placeholder="e.g., Residency Application Q&amp;A Night"></label>
+      <div class="row2">
+        <label class="field"><span class="field-label">Date</span><input id="evDate" type="date" required></label>
+        <label class="field"><span class="field-label">Time <span class="opt">(optional)</span></span><input id="evTime" type="text" maxlength="60" placeholder="6:30–8:00 PM ET"></label>
+      </div>
+      <label class="field"><span class="field-label">Location <span class="opt">(optional)</span></span><input id="evLocation" type="text" maxlength="160" placeholder="Room, building, school — or “Zoom”"></label>
+      <label class="field"><span class="field-label">Description <span class="opt">(optional)</span></span><textarea id="evDescription" rows="5" maxlength="1500" placeholder="What it is, who it's for, and anything people should bring or know."></textarea></label>
+      <div class="row2">
+        <label class="field"><span class="field-label">RSVP or info link <span class="opt">(optional)</span></span><input id="evLink" type="url" inputmode="url" maxlength="500" placeholder="https://forms.gle/…"></label>
+        <label class="field"><span class="field-label">Button text <span class="opt">(optional)</span></span><input id="evLinkLabel" type="text" maxlength="40" placeholder="RSVP"></label>
+      </div>
+      <div class="field">
+        <span class="field-label">Flyer <span class="opt">(optional)</span></span>
+        <div class="flyer-preview">
+          <img id="evFlyerPreview" alt="" hidden>
+          <div>
+            <div class="avatar-actions">
+              <label class="btn btn-secondary btn-small" for="evFlyer" tabindex="0" id="evFlyerLabel">Upload flyer</label>
+              <input id="evFlyer" type="file" accept="image/jpeg,image/png,image/webp" class="sr-only">
+              <button type="button" class="btn-link" id="evFlyerRemove" hidden>Remove</button>
+            </div>
+            <p class="hint" style="margin-top:8px">JPG, PNG, or WebP, up to 5 MB. Portrait flyers look best.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="actions" style="margin-top:24px;justify-content:space-between">
+      <button type="button" class="btn-link" id="deleteEvent" hidden>Delete event</button>
+      <span class="actions">
+        <button type="button" class="btn btn-secondary" id="cancelEvent">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="saveEvent">Post event</button>
+      </span>
+    </div>
+  </form>
+</dialog>
+
+<footer class="site-footer">
+  <small>© 2026 Korean American Medical Student Association</small>
+  <small><a href="privacy.html">Privacy</a> · <a href="mailto:kamsa.usa@gmail.com">kamsa.usa@gmail.com</a></small>
+</footer>
+</body>
+</html>
