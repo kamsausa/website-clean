@@ -125,7 +125,7 @@ export default async function handler(req, res) {
       templateId: Number(process.env.BREVO_TEMPLATE_APPROVED),
       params: { FIRSTNAME: first || 'there', PORTAL_URL: `${site}/portal.html`, MEMBERSHIP_ID: clean(record.membership_id, 40) },
     }));
-    if (process.env.BREVO_LIST_MEMBERS) {
+    if (process.env.BREVO_LIST_MEMBERS && record.national_emails !== false) {
       tasks.push(brevo('/contacts', {
         email,
         attributes: { FIRSTNAME: first, LASTNAME: last },
@@ -200,15 +200,16 @@ export default async function handler(req, res) {
     }));
   }
 
-  // 5. Keep the Brevo members list to active members only.
-  //    Leaving active (lapsed, or set inactive by the board) → remove from the list.
-  //    Coming back (renewal or board reactivation, not first approval) → add back.
+  // 5. Keep the Brevo members list to active members who want KAMSA National emails.
+  //    Leaving active, or turning National emails off → remove from the list.
+  //    Coming back (renewal, board reactivation, or turning emails back on; not first approval) → add.
   //    Re-adding never overrides an unsubscribe: Brevo keeps unsubscribed contacts blocked.
   const listId = Number(process.env.BREVO_LIST_MEMBERS);
+  const onList = (r) => r.membership_status === 'active' && r.national_emails !== false;
   if (listId && email && old) {
-    if (old.membership_status === 'active' && record.membership_status !== 'active') {
+    if (onList(old) && !onList(record)) {
       tasks.push(brevoRemoveFromList(listId, email));
-    } else if (old.membership_status !== 'active' && record.membership_status === 'active' && old.approved_at) {
+    } else if (!onList(old) && onList(record) && old.approved_at) {
       tasks.push(brevo('/contacts', {
         email,
         attributes: { FIRSTNAME: first, LASTNAME: last },

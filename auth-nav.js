@@ -1,6 +1,6 @@
 // Compact account menu in the top-right of the main navigation.
 //   Signed out: [person icon] Sign in ▾  →  Log in · Become a member
-//   Signed in:  [person icon] <First name> ▾  →  Member portal · Admin (admins) · Log out
+//   Signed in:  [person icon] <First name> ▾  →  Member portal · Chapter portal (leaders) · Admin (admins) · Log out
 // When someone is signed in, the big "Join us" button is hidden.
 //
 // Several things can ask for a redraw at nearly the same moment (page load, the
@@ -20,6 +20,7 @@
     login: './signup.html?mode=login',
     signup: './signup.html',
     portal: './portal.html',
+    chapterPortal: './chapter-portal.html',
     admin: './admin.html',
     home: './index.html',
   };
@@ -107,6 +108,7 @@
       menu.append(menuLink('Log in', LINKS.login, false), menuLink('Become a member', LINKS.signup, true));
     } else {
       menu.append(menuLink('Member portal', LINKS.portal, false));
+      if (state.isLeader || state.isAdmin) menu.append(menuLink('Chapter portal', LINKS.chapterPortal, false));
       if (state.isAdmin) menu.append(menuLink('Admin', LINKS.admin, true));
       menu.append(document.createElement('hr'));
       const out = document.createElement('button');
@@ -186,11 +188,13 @@
     const ticket = ++latestRender;
     try {
       const { data: { session } } = await supabaseClient.auth.getSession();
-      const state = { signedIn: Boolean(session), isAdmin: false, firstName: '' };
+      const state = { signedIn: Boolean(session), isAdmin: false, isLeader: false, firstName: '' };
       if (session) {
         const { data, error } = await supabaseClient.rpc('get_my_membership');
         if (!error && data) {
           state.isAdmin = data.is_admin === true;
+          state.isLeader = data.member && data.member.membership_status === 'active'
+            && Array.isArray(data.chapter_leader) && data.chapter_leader.some((l) => l.status === 'approved');
           state.firstName = ((data.member && data.member.first_name) || '').trim();
         }
       }

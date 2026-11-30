@@ -27,15 +27,20 @@
       grid.replaceChildren(el('p', { class: 'empty' }, 'We could not load member resources right now. Please refresh the page.'));
       return;
     }
-    const items = (data || []).filter((r) => K.safeHttpsUrl(r.url));
+    // The Opportunities Database moved from a Google Sheet into the site; open the
+    // members-only page here (in this tab) whichever link the resource row still has.
+    const isOpps = (r) => /1fItskALhqwrv9acenSP_Jrw7S4Y91zlzn7KEE8Yin5M|\/opportunities\.html/.test(r.url || '');
+    const items = (data || []).filter((r) => isOpps(r) || K.safeHttpsUrl(r.url));
     if (!items.length) {
       $('#resourcesSection').hidden = true;
       return;
     }
     grid.replaceChildren(...items.map((r) => el('article', { class: 'resource-card' },
       el('div', {}, el('h3', {}, r.title), el('p', {}, r.description)),
-      el('a', { class: 'btn btn-primary', href: K.safeHttpsUrl(r.url), target: '_blank', rel: 'noopener noreferrer' },
-        (r.link_label || 'Open') + ' ↗'))));
+      isOpps(r)
+        ? el('a', { class: 'btn btn-primary', href: 'opportunities.html' }, 'Browse opportunities')
+        : el('a', { class: 'btn btn-primary', href: K.safeHttpsUrl(r.url), target: '_blank', rel: 'noopener noreferrer' },
+          (r.link_label || 'Open') + ' ↗'))));
   }
 
   // ---------------------------------------------------------------------------
@@ -44,7 +49,7 @@
   async function loadPerks() {
     const grid = $('#perkGrid');
     const { data, error } = await sb.from('partner_perks')
-      .select('partner, description, code, url, link_label')
+      .select('partner, description, code, url, link_label, logo_path')
       .eq('is_active', true)
       .order('sort_order', { ascending: true });
     if (error) {
@@ -56,7 +61,12 @@
       return;
     }
     grid.replaceChildren(...data.map((p) => {
-      const card = el('article', { class: 'perk' }, el('h3', {}, p.partner), el('p', {}, p.description));
+      // Partner logo from the site's partners/ folder; a wordmark stands in when there isn't one.
+      const logoPath = /^partners\/[a-z0-9-]+\.(png|jpe?g|svg|webp)$/.test(p.logo_path || '') ? p.logo_path : null;
+      const logo = el('div', { class: 'perk-logo' }, logoPath
+        ? el('img', { src: logoPath, alt: `${p.partner} logo`, loading: 'lazy' })
+        : el('span', { class: 'perk-wordmark' }, p.partner));
+      const card = el('article', { class: 'perk' }, logo, el('h3', {}, p.partner), el('p', {}, p.description));
       if (p.code) {
         const copy = el('button', { type: 'button', class: 'btn btn-secondary btn-small' }, 'Copy code');
         copy.addEventListener('click', async () => {
@@ -90,7 +100,7 @@
   function openProfile({ renew = false } = {}) {
     K.showMessage(pmsg, '');
     renewing = renew && canRenew();
-    $('#profileDialogTitle').textContent = renewing ? 'Renew your membership' : 'My profile';
+    $('#profileDialogTitle').textContent = renewing ? 'Renew your membership' : 'Profile & settings';
     $('#saveProfile').textContent = renewing ? 'Confirm and renew' : 'Save changes';
     $('#renewIntro').hidden = !renewing;
     profileForm = K.ProfileForm.mount($('#profileFields'), {
@@ -147,7 +157,9 @@
     $('#loading').hidden = true;
     $('#openProfile').hidden = false;
     $('#adminLink').hidden = !state.isAdmin;
+    $('#chapterLink').hidden = !(state.isAdmin || (state.stage === 'active' && (state.chapterLeader || []).some((l) => l.status === 'approved')));
     $$('[data-membership-id]').forEach((n) => { n.textContent = m.membership_id || 'being assigned'; });
+    $('#emailPrefState').textContent = m.national_emails === false ? 'Off' : 'On';
 
     const showMembers = state.stage === 'active' || state.isAdmin;
     $('#memberArea').hidden = !showMembers;

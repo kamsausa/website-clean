@@ -40,11 +40,18 @@
   .row-actions { display:flex; gap:8px; flex-wrap:wrap; }
   .admin-filters { display:grid; grid-template-columns:2fr 1fr 1fr auto; gap:12px; margin-bottom:14px; align-items:end; }
   .admin-filters input, .admin-filters select { padding:12px 14px; font-size:14px; }
+  .add-leader { display:grid; grid-template-columns:2fr 1fr 1fr auto; gap:12px; align-items:end; margin-top:14px; }
+  .add-leader select, .add-leader input, .match-cell select, .match-cell input { padding:10px 12px; font-size:13.5px; }
+  .match-cell { display:flex; gap:8px; align-items:center; min-width:260px; }
+  .match-cell .combo { flex:1; }
+  .aud-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:8px; }
+  #oppDialog .modal-body { max-width:760px; }
+  .td-actions { display:flex; gap:8px; flex-wrap:wrap; }
   .empty-row td { color:var(--muted); text-align:center; padding:28px; }
   .detail-grid { display:grid; grid-template-columns:170px 1fr; gap:10px 18px; margin:0 0 24px; font-size:14.5px; }
   .detail-grid dt { font-size:11.5px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); padding-top:2px; }
   .detail-grid dd { margin:0; color:var(--navy); overflow-wrap:anywhere; }
-  @media (max-width:900px) { .stats { grid-template-columns:1fr 1fr; } .admin-filters { grid-template-columns:1fr 1fr; } .admin-filters .search { grid-column:1 / -1; } }
+  @media (max-width:900px) { .add-leader { grid-template-columns:1fr; } .stats { grid-template-columns:1fr 1fr; } .admin-filters { grid-template-columns:1fr 1fr; } .admin-filters .search { grid-column:1 / -1; } }
   @media (max-width:560px) { .detail-grid { grid-template-columns:1fr; gap:2px; } .detail-grid dd { margin-bottom:10px; } }
 </style>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js" integrity="sha384-BWcjm9OdFth9TbhCxZPdm+gAOUMAzQy9nmTs12ioXdCcbVnJaPMn+fMUoQCLt60R" crossorigin="anonymous"></script>
@@ -87,6 +94,70 @@
         <table>
           <thead><tr><th>Member</th><th>Membership ID</th><th>School</th><th>Status</th><th>Chapter</th><th>Submitted</th><th>Actions</th></tr></thead>
           <tbody id="reviewRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="oppTitle">
+      <div class="section-head">
+        <h2 id="oppTitle">Opportunities</h2>
+        <div class="actions" style="gap:12px">
+          <span class="count" id="oppCount"></span>
+          <a class="btn-link" href="opportunities.html" target="_blank" rel="noopener">Member view ↗</a>
+          <button type="button" class="btn btn-primary btn-small" id="newOpp">Add opportunity</button>
+        </div>
+      </div>
+      <p class="hint" style="margin:-4px 0 14px">Submissions from the public “Suggest an opportunity” form wait here for review. Publishing puts a listing in the members-only Opportunities Database; people who submitted through the website get an email when you publish or decline.</p>
+      <div class="admin-filters" style="grid-template-columns:2fr 1fr 1fr">
+        <label class="search"><span class="sr-only">Search opportunities</span><input type="search" id="oppSearch" placeholder="Search title, organization, or submitter"></label>
+        <label><span class="sr-only">Status</span><select id="oppStatus">
+          <option value="pending">Waiting for review</option>
+          <option value="published">Published</option>
+          <option value="declined">Declined</option>
+          <option value="archived">Archived</option>
+          <option value="">All</option>
+        </select></label>
+        <label><span class="sr-only">Category</span><select id="oppCat"><option value="">All categories</option></select></label>
+      </div>
+      <div class="table-card">
+        <table>
+          <thead><tr><th>Opportunity</th><th>Category</th><th>Deadline</th><th>From</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="oppRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="leadTitle">
+      <div class="section-head">
+        <h2 id="leadTitle">Chapter leaders</h2>
+        <span class="count" id="leadCount"></span>
+      </div>
+      <p class="hint" style="margin:-4px 0 14px">Approved leaders can open the Chapter portal for their chapter: they see its active members, post events to the chapter page, and find the Micro-Grant details. New members who say they're on a chapter's leadership team show up here as requests.</p>
+      <div class="table-card">
+        <table>
+          <thead><tr><th>Member</th><th>Chapter</th><th>Position</th><th>Membership</th><th>Requested</th><th>Actions</th></tr></thead>
+          <tbody id="leadRows"></tbody>
+        </table>
+      </div>
+      <form class="add-leader" id="addLeaderForm" novalidate>
+        <label class="field"><span class="field-label">Add a leader</span>
+          <select id="addLeaderMember" required><option value="">Choose an active member</option></select></label>
+        <label class="field"><span class="field-label">Chapter</span><select id="addLeaderChapter" required></select></label>
+        <label class="field"><span class="field-label">Position</span><input id="addLeaderPosition" type="text" maxlength="60" required placeholder="e.g., President"></label>
+        <button type="submit" class="btn btn-primary btn-small" id="addLeaderButton">Add leader</button>
+      </form>
+    </section>
+
+    <section aria-labelledby="schoolTitle">
+      <div class="section-head">
+        <h2 id="schoolTitle">Schools to match</h2>
+        <span class="count" id="schoolCount"></span>
+      </div>
+      <p class="hint" style="margin:-4px 0 14px">Members who chose "Other" typed their school's name. Match each one to a school on the list (the typed name becomes a search shortcut), or add it as a new school so future members can pick it.</p>
+      <div class="table-card">
+        <table>
+          <thead><tr><th>Typed school name</th><th>Members</th><th>Match to a listed school</th><th>Or add it</th></tr></thead>
+          <tbody id="schoolRows"></tbody>
         </table>
       </div>
     </section>
@@ -144,15 +215,61 @@
           <option value="rejected">Rejected</option>
         </select>
       </label>
-      <label class="field">
-        <span class="field-label">Chapter role <span class="opt">(optional)</span></span>
-        <input id="detailRole" type="text" maxlength="60" placeholder="e.g., Chapter President">
-      </label>
+      <div class="field">
+        <span class="field-label">Chapter role</span>
+        <p id="detailRole" style="margin:8px 0 0;color:var(--navy)">—</p>
+        <p class="hint">Managed in the Chapter leaders section.</p>
+      </div>
     </div>
     <p class="hint" style="margin-top:10px">Changing the status to Active sends the member their approval email.</p>
     <div class="actions" style="margin-top:24px;justify-content:flex-end">
       <button type="button" class="btn btn-secondary" id="cancelDetail">Cancel</button>
       <button type="submit" class="btn btn-primary" id="saveDetail">Save changes</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="modal" id="oppDialog" aria-labelledby="oppDialogTitle">
+  <form class="modal-body" id="oppForm" novalidate>
+    <div class="modal-head">
+      <div><p class="kicker" style="margin-bottom:10px" id="oppDialogCode">New listing</p><h2 id="oppDialogTitle">Opportunity</h2></div>
+      <button type="button" class="modal-close" id="closeOpp" aria-label="Close">×</button>
+    </div>
+    <div id="oppMessage" class="message" hidden></div>
+    <div id="oppSubmitter" class="message" hidden></div>
+    <div class="stack">
+      <label class="field"><span class="field-label">Title</span><input id="opTitle" type="text" maxlength="160" required></label>
+      <div class="row2">
+        <label class="field"><span class="field-label">Organization</span><input id="opOrg" type="text" maxlength="160"></label>
+        <label class="field"><span class="field-label">Category</span><select id="opCat"></select></label>
+      </div>
+      <fieldset><legend class="field-label">Audience</legend><div class="aud-grid" id="opAud"></div></fieldset>
+      <label class="field"><span class="field-label">Benefit or amount</span><input id="opBenefit" type="text" maxlength="300"></label>
+      <label class="field"><span class="field-label">Description</span><textarea id="opDesc" rows="4" maxlength="3000"></textarea></label>
+      <label class="field"><span class="field-label">Eligibility &amp; requirements</span><textarea id="opElig" rows="3" maxlength="1500"></textarea></label>
+      <label class="field"><span class="field-label">Link</span><input id="opLink" type="url" maxlength="800" placeholder="https://"></label>
+      <div class="row2">
+        <label class="field"><span class="field-label">Deadline type</span><select id="opDeadlineType">
+          <option value="Fixed">Fixed date</option><option value="Estimated (prior cycle)">Estimated (from last cycle)</option>
+          <option value="Rolling">Rolling</option><option value="TBD">Not announced</option></select></label>
+        <label class="field"><span class="field-label">Deadline date</span><input id="opDeadline" type="date"></label>
+      </div>
+      <h3 class="form-section">Board only</h3>
+      <div class="row2">
+        <label class="field"><span class="field-label">Status</span><select id="opStatus">
+          <option value="pending">Waiting for review</option><option value="published">Published</option>
+          <option value="declined">Declined</option><option value="archived">Archived</option></select></label>
+        <label class="field"><span class="field-label">Board point person</span><input id="opPoint" type="text" maxlength="80"></label>
+      </div>
+      <label class="field" id="opDeclineWrap" hidden><span class="field-label">Reason for declining <span class="opt">(sent to the submitter)</span></span><textarea id="opDecline" rows="3" maxlength="1000" placeholder="e.g., This program is only open to students at one school."></textarea></label>
+      <label class="field"><span class="field-label">Internal notes</span><textarea id="opNotes" rows="3" maxlength="3000"></textarea></label>
+    </div>
+    <div class="actions" style="margin-top:24px;justify-content:space-between">
+      <button type="button" class="btn-link" id="deleteOpp" hidden>Delete listing</button>
+      <span class="actions">
+        <button type="button" class="btn btn-secondary" id="cancelOpp">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="saveOpp">Save</button>
+      </span>
     </div>
   </form>
 </dialog>

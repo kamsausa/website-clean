@@ -99,7 +99,8 @@
     else if (member.membership_status === 'inactive' && member.lapsed_at) stage = 'lapsed';
     else stage = 'inactive';
 
-    return { stage, user, member, isAdmin };
+    const chapterLeader = Array.isArray(data.chapter_leader) ? data.chapter_leader : [];
+    return { stage, user, member, isAdmin, chapterLeader };
   }
 
   // ---------------------------------------------------------------------------
@@ -193,6 +194,7 @@
       case '42501':
       case 'P0002':
       case '28000':
+      case '54000':
         return msg;
       default:
         return fallback || msg || 'Something went wrong. Please try again.';
@@ -320,7 +322,7 @@
     if (!note) {
       note = el('p', { id, class: 'field-error' });
       if (group) group.append(note);
-      else (input.closest('.pw-wrap') || input).after(note);
+      else (input.closest('.pw-wrap') || input.closest('.combo') || input).after(note);
     }
     note.textContent = message;
     target.setAttribute('aria-invalid', 'true');

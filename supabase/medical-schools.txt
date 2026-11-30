@@ -1,0 +1,236 @@
+University of Alabama at Birmingham Marnix E. Heersink School of Medicine||MD|Birmingham|AL|
+Frederick P. Whiddon College of Medicine at the University of South Alabama||MD|Mobile|AL|
+Arizona State University John Shufeldt School of Medicine and Medical Engineering||MD|Phoenix|AZ|
+University of Arizona College of Medicine - Phoenix||MD|Phoenix|AZ|
+University of Arizona College of Medicine - Tucson||MD|Tucson|AZ|
+Alice L. Walton School of Medicine||MD|Bentonville|AR|
+University of Arkansas for Medical Sciences College of Medicine||MD|Little Rock|AR|
+California Northstate University College of Medicine||MD|Elk Grove|CA|
+California University of Science and Medicine - School of Medicine||MD|Colton|CA|
+Charles R. Drew University of Medicine and Science College of Medicine||MD|Los Angeles|CA|
+David Geffen School of Medicine at UCLA||MD|Los Angeles|CA|UCLA,DGSOM,Geffen,UCLA DGSOM
+Kaiser Permanente Bernard J. Tyson School of Medicine||MD|Pasadena|CA|
+Keck School of Medicine of the University of Southern California||MD|Los Angeles|CA|USC,Keck,KSOM
+Loma Linda University School of Medicine||MD|Loma Linda|CA|
+Stanford University School of Medicine||MD|Palo Alto|CA|Stanford
+University of California, Davis School of Medicine||MD|Davis|CA|UC Davis
+University of California, Irvine School of Medicine||MD|Irvine|CA|UCI,UC Irvine
+University of California, Riverside School of Medicine||MD|Riverside|CA|UCR,UC Riverside
+University of California, San Diego School of Medicine||MD|San Diego|CA|UCSD,UC San Diego
+University of California, San Francisco School of Medicine||MD|San Francisco|CA|UCSF
+University of Colorado School of Medicine||MD|Aurora|CO|
+Frank H. Netter MD School of Medicine at Quinnipiac University||MD|North Haven|CT|Netter,Quinnipiac
+University of Connecticut School of Medicine||MD|Farmington|CT|
+Yale School of Medicine||MD|New Haven|CT|Yale,YSM
+George Washington University School of Medicine and Health Sciences||MD|Washington|DC|GW,GWU,George Washington
+Georgetown University School of Medicine||MD|Washington|DC|Georgetown,GUSOM
+Howard University College of Medicine||MD|Washington|DC|
+Charles E. Schmidt College of Medicine at Florida Atlantic University||MD|Boca Raton|FL|
+Florida International University Herbert Wertheim College of Medicine||MD|Miami|FL|
+Florida State University College of Medicine||MD|Tallahassee|FL|
+Nova Southeastern University Dr. Kiran C. Patel College of Allopathic Medicine||MD|Fort Lauderdale|FL|
+University of Central Florida College of Medicine||MD|Orlando|FL|
+University of Florida College of Medicine||MD|Gainesville|FL|
+University of Miami Leonard M. Miller School of Medicine||MD|Miami|FL|Miami,UM Miller
+USF Health Morsani College of Medicine||MD|Tampa|FL|
+Emory University School of Medicine||MD|Atlanta|GA|Emory
+Medical College of Georgia at Augusta University||MD|Augusta|GA|
+Mercer University School of Medicine||MD|Macon|GA|
+Morehouse School of Medicine||MD|Atlanta|GA|
+University of Georgia School of Medicine||MD|Athens|GA|
+John A. Burns School of Medicine University of Hawaii at Manoa||MD|Honolulu|HI|
+Carle Illinois College of Medicine||MD|Urbana-Champaign|IL|
+Chicago Medical School at Rosalind Franklin University of Medicine and Science||MD|North Chicago|IL|Rosalind Franklin,RFUMS,CMS
+Loyola University Chicago Stritch School of Medicine||MD|Maywood|IL|Loyola,Stritch,SSOM
+Northwestern University Feinberg School of Medicine||MD|Chicago|IL|Northwestern,Feinberg,NUFSM
+Rush Medical College of Rush University Medical Center||MD|Chicago|IL|Rush
+Southern Illinois University School of Medicine||MD|Springfield|IL|
+University of Chicago Pritzker School of Medicine||MD|Chicago|IL|UChicago,Pritzker
+University of Illinois College of Medicine||MD|Chicago|IL|UIC,UICOM,University of Illinois Chicago,University of Illinois at Chicago
+Indiana University School of Medicine||MD|Indianapolis|IN|
+University of Iowa Roy J. and Lucille A. Carver College of Medicine||MD|Iowa City|IA|
+University of Kansas School of Medicine||MD|Kansas City|KS|
+University of Kentucky College of Medicine||MD|Lexington|KY|
+University of Louisville School of Medicine||MD|Louisville|KY|
+Louisiana State University School of Medicine in Shreveport||MD|Shreveport|LA|
+LSU Health Sciences Center School of Medicine in New Orleans||MD|New Orleans|LA|
+Tulane University School of Medicine||MD|New Orleans|LA|
+Xavier Ochsner College of Medicine||MD|New Orleans|LA|
+Johns Hopkins University School of Medicine||MD|Baltimore|MD|Johns Hopkins,JHU,Hopkins
+Uniformed Services University of the Health Sciences, F. Edward Hébert School of Medicine||MD|Bethesda|MD|
+University of Maryland School of Medicine||MD|Baltimore|MD|
+Boston University Aram V. Chobanian & Edward Avedisian School of Medicine||MD|Boston|MA|BU,BUSM,Boston University
+Harvard Medical School||MD|Boston|MA|Harvard,HMS
+Tufts University School of Medicine||MD|Boston|MA|Tufts,TUSM
+University of Massachusetts T.H. Chan School of Medicine||MD|Worcester|MA|UMass,UMass Chan,UMass Chan Medical School
+Covenant HealthCare College of Medicine at Central Michigan University||MD|Mount Pleasant|MI|
+Michigan State University College of Human Medicine||MD|East Lansing|MI|
+Oakland University William Beaumont School of Medicine||MD|Rochester|MI|OUWB,Oakland
+University of Michigan Medical School||MD|Ann Arbor|MI|UMich,Michigan
+Wayne State University School of Medicine||MD|Detroit|MI|Wayne State,WSU
+Western Michigan University Homer Stryker M.D. School of Medicine||MD|Kalamazoo|MI|WMed,Western Michigan,Stryker
+Mayo Clinic Alix School of Medicine||MD|Rochester|MN|Mayo
+University of Minnesota Medical School||MD|Minneapolis|MN|UMN,University of Minnesota
+University of Mississippi School of Medicine||MD|Jackson|MS|
+Saint Louis University School of Medicine||MD|St. Louis|MO|
+University of Missouri-Columbia School of Medicine||MD|Columbia|MO|
+University of Missouri-Kansas City School of Medicine||MD|Kansas City|MO|UMKC
+Washington University in St. Louis School of Medicine||MD|St. Louis|MO|WashU,WUSM
+Creighton University School of Medicine||MD|Omaha|NE|
+University of Nebraska College of Medicine||MD|Omaha|NE|
+Kirk Kerkorian School of Medicine at UNLV||MD|Las Vegas|NV|
+Roseman University College of Medicine||MD|Las Vegas|NV|
+University of Nevada, Reno School of Medicine||MD|Reno|NV|
+Geisel School of Medicine at Dartmouth||MD|Hanover|NH|Dartmouth,Geisel
+Cooper Medical School of Rowan University||MD|Camden|NJ|Cooper,CMSRU
+Hackensack Meridian School of Medicine||MD|Nutley|NJ|HMSOM,Hackensack
+Rutgers New Jersey Medical School||MD|Newark|NJ|NJMS
+Rutgers Robert Wood Johnson Medical School||MD|Piscataway|NJ|RWJ,RWJMS,Robert Wood Johnson
+University of New Mexico School of Medicine||MD|Albuquerque|NM|
+Albany Medical College||MD|Albany|NY|Albany Med,AMC
+Albert Einstein College of Medicine||MD|New York|NY|Einstein,AECOM
+Columbia University Vagelos College of Physicians and Surgeons||MD|New York|NY|Columbia,Columbia VP&S,VP&S,P&S
+CUNY School of Medicine||MD|New York|NY|CUNY
+Donald and Barbara Zucker School of Medicine at Hofstra/Northwell||MD|Hempstead|NY|Zucker,Hofstra
+Icahn School of Medicine at Mount Sinai||MD|New York|NY|ISMMS,Mount Sinai,Sinai,Icahn
+Jacobs School of Medicine and Biomedical Sciences at the University at Buffalo||MD|Buffalo|NY|Buffalo,UB Jacobs
+New York Medical College||MD|Valhalla|NY|NYMC
+NYU Grossman School of Medicine||MD|New York|NY|NYU,NYU Grossman
+NYU Grossman Long Island School of Medicine||MD|Mineola|NY|
+Renaissance School of Medicine at Stony Brook University||MD|Stony Brook|NY|Stony Brook,RSOM
+SUNY Upstate Medical University Norton College of Medicine||MD|Syracuse|NY|Upstate,SUNY Upstate
+SUNY Downstate Health Sciences University College of Medicine||MD|Brooklyn|NY|Downstate,SUNY Downstate
+University of Rochester School of Medicine and Dentistry||MD|Rochester|NY|
+Weill Cornell Medicine||MD|New York|NY|Cornell,WCM,Weill Cornell
+Brody School of Medicine at East Carolina University||MD|Greenville|NC|
+Methodist University Cape Fear Valley Health School of Medicine||MD|Fayetteville|NC|
+Duke University School of Medicine||MD|Durham|NC|Duke
+University of North Carolina School of Medicine||MD|Chapel Hill|NC|UNC,UNC Chapel Hill
+Wake Forest University School of Medicine||MD|Winston-Salem|NC|Wake Forest
+University of North Dakota School of Medicine and Health Sciences||MD|Grand Forks|ND|
+Wright State University Boonshoft School of Medicine||MD|Dayton|OH|Boonshoft,Wright State
+Case Western Reserve University School of Medicine||MD|Cleveland|OH|Case Western,CWRU
+Northeast Ohio Medical University College of Medicine||MD|Rootstown|OH|NEOMED
+The Ohio State University College of Medicine||MD|Columbus|OH|Ohio State,OSU
+University of Cincinnati College of Medicine||MD|Cincinnati|OH|
+University of Toledo College of Medicine and Life Sciences||MD|Toledo|OH|Toledo,UToledo
+University of Oklahoma College of Medicine||MD|Oklahoma City|OK|
+Oregon Health & Science University School of Medicine||MD|Portland|OR|
+Drexel University College of Medicine||MD|Philadelphia|PA|Drexel
+Geisinger Commonwealth School of Medicine||MD|Scranton|PA|
+Lewis Katz School of Medicine at Temple University||MD|Philadelphia|PA|Temple,LKSOM
+Penn State College of Medicine||MD|Hershey|PA|Penn State
+Perelman School of Medicine at the University of Pennsylvania||MD|Philadelphia|PA|Penn,UPenn,Perelman
+Sidney Kimmel Medical College at Thomas Jefferson University||MD|Philadelphia|PA|Jefferson,SKMC,Thomas Jefferson
+University of Pittsburgh School of Medicine||MD|Pittsburgh|PA|Pitt,UPMC
+Ponce Health Sciences University School of Medicine||MD|Ponce|PR|
+San Juan Bautista School of Medicine||MD|San Juan|PR|
+Universidad Central del Caribe School of Medicine||MD|Bayamon|PR|
+University of Puerto Rico School of Medicine||MD|San Juan|PR|
+The Warren Alpert Medical School of Brown University||MD|Providence|RI|Brown,Alpert
+Medical University of South Carolina College of Medicine||MD|Charleston|SC|
+University of South Carolina School of Medicine Greenville||MD|Greenville|SC|
+USC Kay and C. Edward Floyd, M.D. School of Medicine||MD|Columbia|SC|
+University of South Dakota Sanford School of Medicine||MD|Vermillion|SD|
+East Tennessee State University James H. Quillen College of Medicine||MD|Johnson City|TN|
+Meharry Medical College School of Medicine||MD|Nashville|TN|
+Thomas F. Frist, Jr. College of Medicine at Belmont University||MD|Nashville|TN|
+University of Tennessee Health Science Center College of Medicine||MD|Memphis|TN|
+Vanderbilt University School of Medicine||MD|Nashville|TN|Vanderbilt
+Anne Burnett Marion School of Medicine at Texas Christian University||MD|Fort Worth|TX|
+Baylor College of Medicine||MD|Houston|TX|Baylor,BCM
+Dell Medical School at the University of Texas at Austin||MD|Austin|TX|
+McGovern Medical School at UTHealth Houston||MD|Houston|TX|McGovern,UTHealth
+Texas Tech University Health Sciences Center El Paso Paul L. Foster School of Medicine||MD|El Paso|TX|
+Texas A&M University Naresh K. Vashisht College of Medicine||MD|College Station|TX|
+Texas Tech University Health Sciences Center School of Medicine||MD|Lubbock|TX|
+UT Health San Antonio Joe R. and Teresa Lozano Long School of Medicine||MD|San Antonio|TX|
+The University of Texas at Tyler School of Medicine||MD|Tyler|TX|
+University of Houston Tilman J. Fertitta Family College of Medicine||MD|Houston|TX|
+University of Texas Medical Branch John Sealy School of Medicine||MD|Galveston|TX|
+University of Texas Rio Grande Valley School of Medicine||MD|Edinburg|TX|
+UT Southwestern Medical School||MD|Dallas|TX|UTSW,UT Southwestern
+Brigham Young University School of Medicine||MD|Provo|UT|
+Spencer Fox Eccles School of Medicine at the University of Utah||MD|Salt Lake City|UT|
+Larner College of Medicine at the University of Vermont||MD|Burlington|VT|
+Eastern Virginia Medical School at Old Dominion University||MD|Norfolk|VA|
+University of Virginia School of Medicine||MD|Charlottesville|VA|UVA
+Virginia Commonwealth University School of Medicine||MD|Richmond|VA|VCU
+Virginia Tech Carilion School of Medicine||MD|Roanoke|VA|
+University of Washington School of Medicine||MD|Seattle|WA|UW,UWSOM
+Washington State University Elson S. Floyd College of Medicine||MD|Spokane|WA|
+Marshall University Joan C. Edwards School of Medicine||MD|Huntington|WV|
+West Virginia University School of Medicine||MD|Morgantown|WV|
+Medical College of Wisconsin||MD|Milwaukee|WI|
+University of Wisconsin School of Medicine and Public Health||MD|Madison|WI|UW Madison,UWSMPH
+Alabama College of Osteopathic Medicine|ACOM|DO|Dothan|AL|
+Arkansas College of Osteopathic Medicine|ARCOM|DO|Fort Smith|AR|
+A.T. Still University Kirksville College of Osteopathic Medicine|ATSU-KCOM|DO|Kirksville|MO|
+A.T. Still University School of Osteopathic Medicine in Arizona|ATSU-SOMA|DO|Mesa|AZ|SOMA,ATSU SOMA
+Burrell College of Osteopathic Medicine|BCOM|DO|Las Cruces|NM|
+Burrell College of Osteopathic Medicine - Florida|BCOM-FL|DO|Melbourne|FL|
+Baptist Health Sciences University College of Osteopathic Medicine|BUCOM|DO|Memphis|TN|
+California Health Sciences University College of Osteopathic Medicine|CHSU-COM|DO|Clovis|CA|
+Campbell University Jerry M. Wallace School of Osteopathic Medicine|CUSOM|DO|Buies Creek|NC|Campbell
+D'Youville University College of Osteopathic Medicine|DYU-COM|DO|Buffalo|NY|
+Des Moines University College of Osteopathic Medicine|DMU-COM|DO|West Des Moines|IA|
+Duquesne University Nasuti College of Osteopathic Medicine|DUQ-NCOM|DO|Pittsburgh|PA|
+Edward Via College of Osteopathic Medicine - Auburn|VCOM-Auburn|DO|Auburn|AL|
+Edward Via College of Osteopathic Medicine - Carolinas|VCOM-Carolinas|DO|Spartanburg|SC|
+Edward Via College of Osteopathic Medicine - Louisiana|VCOM-Louisiana|DO|Monroe|LA|
+Edward Via College of Osteopathic Medicine - Virginia|VCOM-Virginia|DO|Blacksburg|VA|
+Idaho College of Osteopathic Medicine|ICOM|DO|Meridian|ID|
+Illinois College of Osteopathic Medicine|IllinoisCOM|DO|Chicago|IL|
+Kansas College of Osteopathic Medicine|KansasCOM|DO|Wichita|KS|
+Kansas City University College of Osteopathic Medicine - Kansas City|KCU-KC|DO|Kansas City|MO|
+Kansas City University College of Osteopathic Medicine - Joplin|KCU-Joplin|DO|Joplin|MO|
+Lake Erie College of Osteopathic Medicine - Erie|LECOM-Erie|DO|Erie|PA|LECOM
+Lake Erie College of Osteopathic Medicine - Bradenton|LECOM-Bradenton|DO|Bradenton|FL|
+Lake Erie College of Osteopathic Medicine - Elmira|LECOM-Elmira|DO|Elmira|NY|
+Lake Erie College of Osteopathic Medicine - Seton Hill|LECOM-Seton Hill|DO|Greensburg|PA|
+Lake Erie College of Osteopathic Medicine - Jacksonville|LECOM-Jacksonville|DO|Jacksonville|FL|
+Liberty University College of Osteopathic Medicine|LUCOM|DO|Lynchburg|VA|
+Lincoln Memorial University DeBusk College of Osteopathic Medicine|LMU-DCOM|DO|Harrogate|TN|
+Lincoln Memorial University DeBusk College of Osteopathic Medicine - Knoxville|LMU-DCOM Knoxville|DO|Knoxville|TN|
+Lincoln Memorial University DeBusk College of Osteopathic Medicine - Orange Park|LMU-DCOM Orange Park|DO|Orange Park|FL|
+Marian University Tom and Julie Wood College of Osteopathic Medicine|MU-WCOM|DO|Indianapolis|IN|
+Meritus School of Osteopathic Medicine|MSOM|DO|Hagerstown|MD|
+Michigan State University College of Osteopathic Medicine|MSUCOM|DO|East Lansing|MI|MSU COM
+Midwestern University Arizona College of Osteopathic Medicine|AZCOM|DO|Glendale|AZ|
+Midwestern University Chicago College of Osteopathic Medicine|CCOM|DO|Downers Grove|IL|Midwestern,MWU CCOM
+New York Institute of Technology College of Osteopathic Medicine|NYITCOM|DO|Old Westbury|NY|NYIT,NYIT-COM
+New York Institute of Technology College of Osteopathic Medicine at Arkansas State|NYITCOM-Arkansas|DO|Jonesboro|AR|
+Niazee College of Osteopathic Medicine|NCOM|DO|Schaumburg|IL|
+Noorda College of Osteopathic Medicine|Noorda-COM|DO|Provo|UT|
+Nova Southeastern University Dr. Kiran C. Patel College of Osteopathic Medicine|NSU-KPCOM|DO|Fort Lauderdale|FL|
+Nova Southeastern University Dr. Kiran C. Patel College of Osteopathic Medicine - Clearwater|NSU-KPCOM Clearwater|DO|Clearwater|FL|
+Ohio University Heritage College of Osteopathic Medicine|OU-HCOM|DO|Athens|OH|
+Oklahoma State University College of Osteopathic Medicine|OSU-COM|DO|Tulsa|OK|
+Oklahoma State University College of Osteopathic Medicine - Tahlequah|OSU-COM Tahlequah|DO|Tahlequah|OK|
+Orlando College of Osteopathic Medicine|OCOM|DO|Celebration|FL|
+Pacific Northwest University of Health Sciences College of Osteopathic Medicine|PNWU-COM|DO|Yakima|WA|
+Philadelphia College of Osteopathic Medicine|PCOM|DO|Philadelphia|PA|
+Philadelphia College of Osteopathic Medicine Georgia|PCOM Georgia|DO|Suwanee|GA|
+Philadelphia College of Osteopathic Medicine South Georgia|PCOM South Georgia|DO|Moultrie|GA|
+Rocky Vista University College of Osteopathic Medicine|RVUCOM|DO|Parker|CO|
+Rocky Vista University Montana College of Osteopathic Medicine|RVU-MCOM|DO|Billings|MT|
+Rocky Vista University College of Osteopathic Medicine - Southern Utah|RVUCOM-SU|DO|Ivins|UT|
+Rowan-Virtua School of Osteopathic Medicine|Rowan-Virtua SOM|DO|Stratford|NJ|Rowan SOM,RowanSOM,Rowan Virtua,Rowan-Virtua SOM
+Sam Houston State University College of Osteopathic Medicine|SHSU-COM|DO|Conroe|TX|
+Touro College of Osteopathic Medicine - Great Falls|TouroCOM-Great Falls|DO|Great Falls|MT|
+Touro College of Osteopathic Medicine - Harlem|TouroCOM-Harlem|DO|New York|NY|TouroCOM Harlem,Touro Harlem
+Touro College of Osteopathic Medicine - Middletown|TouroCOM-Middletown|DO|Middletown|NY|Touro Middletown
+Touro University College of Osteopathic Medicine - California|TUCOM|DO|Vallejo|CA|
+Touro University Nevada College of Osteopathic Medicine|TUNCOM|DO|Henderson|NV|
+University of the Incarnate Word School of Osteopathic Medicine|UIWSOM|DO|San Antonio|TX|
+University of New England College of Osteopathic Medicine|UNECOM|DO|Biddeford|ME|UNE
+Texas College of Osteopathic Medicine at UNT Health Science Center|TCOM|DO|Fort Worth|TX|
+University of Northern Colorado College of Osteopathic Medicine|UNC-COM|DO|Greeley|CO|
+University of Pikeville Kentucky College of Osteopathic Medicine|KYCOM|DO|Pikeville|KY|
+The Valley College of Osteopathic Medicine|Valley COM|DO|Phoenix|AZ|
+West Virginia School of Osteopathic Medicine|WVSOM|DO|Lewisburg|WV|
+Western University of Health Sciences College of Osteopathic Medicine of the Pacific|COMP|DO|Pomona|CA|WesternU,WesternU COMP,Western University of Health Sciences
+Western University of Health Sciences College of Osteopathic Medicine of the Pacific - Northwest|COMP-Northwest|DO|Lebanon|OR|
+William Carey University College of Osteopathic Medicine|WCUCOM|DO|Hattiesburg|MS|
+Xavier University College of Osteopathic Medicine|XUCOM|DO|Cincinnati|OH|
+St. George's University School of Medicine|SGU|International|St. George||St. George's,SGU

@@ -104,11 +104,11 @@ label.field, .field { display: flex; flex-direction: column; gap: 8px; }
 .field-label { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .field-label .opt { font-weight: 600; letter-spacing: .04em; text-transform: none; color: #8193ab; }
 .hint { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
-input[type="text"], input[type="email"], input[type="password"], input[type="url"], input[type="search"], input[type="number"], select {
+input[type="text"], input[type="email"], input[type="password"], input[type="url"], input[type="search"], input[type="number"], input[type="date"], select, textarea {
   width: 100%; padding: 14px 16px; border-radius: var(--radius); border: 1.5px solid var(--field-line);
   background: #fff; font: inherit; font-size: 15px; color: var(--navy);
 }
-input:focus, select:focus { border-color: var(--red); outline: none; box-shadow: 0 0 0 3px rgba(200, 16, 46, .1); }
+input:focus, select:focus, textarea:focus { border-color: var(--red); outline: none; box-shadow: 0 0 0 3px rgba(200, 16, 46, .1); }
 input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--red); background: var(--err-bg); }
 input[readonly] { background: #f7f9fc; color: var(--muted); }
 .field-error { margin: 0; font-size: 13px; color: var(--err); }
@@ -264,3 +264,26 @@ dialog.modal::backdrop { background: rgba(11, 37, 69, .42); }
 .renew-banner strong { display: block; margin-bottom: 4px; font-size: 17px; color: var(--navy, #0b2545); }
 .renew-banner span { font-size: 15px; line-height: 1.55; color: var(--soft); }
 .renew-banner.urgent { background: #fff7f8; border-color: #c8102e; }
+
+/* Portal: partner logos on perk cards */
+.perk-logo { display: flex; align-items: center; height: 56px; margin-bottom: 18px; }
+.perk-logo img { max-height: 48px; max-width: 170px; width: auto; object-fit: contain; }
+.perk-wordmark { font-size: 24px; font-weight: 800; letter-spacing: .14em; color: var(--navy, #0b2545); }
+
+/* School picker (type-ahead list) */
+.combo { position: relative; }
+.combo input:disabled { background: #f4f6f9; color: var(--soft, #5b6b80); cursor: not-allowed; }
+.combo-list {
+  position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 6px; list-style: none;
+  max-height: 300px; overflow-y: auto; background: #fff; border: 1px solid var(--line); border-radius: 12px;
+  box-shadow: 0 18px 40px -22px rgba(11, 37, 69, .55);
+}
+.combo-option { display: flex; flex-direction: column; gap: 2px; padding: 9px 12px; border-radius: 8px; cursor: pointer; }
+.combo-option:hover, .combo-option[aria-selected="true"] { background: rgba(11, 37, 69, .06); }
+.combo-option:last-child { border-top: 1px solid var(--line); margin-top: 4px; }
+.combo-name { color: var(--navy); font-weight: 600; font-size: 14.5px; }
+.combo-meta { color: var(--soft, #5b6b80); font-size: 12.5px; }
+.combo-empty { padding: 9px 12px; color: var(--soft, #5b6b80); font-size: 13.5px; }
+
+textarea { resize: vertical; min-height: 110px; line-height: 1.55; }
+.lead { font-size: 17px; line-height: 1.6; color: var(--soft, #4d6484); }

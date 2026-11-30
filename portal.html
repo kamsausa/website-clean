@@ -26,7 +26,8 @@
   <a class="logo" href="index.html" aria-label="KAMSA home"><img src="kamsa-logo.png" alt="KAMSA"></a>
   <nav class="site-nav" aria-label="Account">
     <a href="index.html">KAMSA home</a>
-    <button type="button" id="openProfile" hidden>My profile</button>
+    <button type="button" id="openProfile" hidden>Profile &amp; settings</button>
+    <a href="chapter-portal.html" id="chapterLink" class="nav-strong" hidden>Chapter portal</a>
     <a href="admin.html" id="adminLink" class="nav-strong" hidden>Admin</a>
     <button type="button" id="logout">Log out</button>
   </nav>
@@ -86,6 +87,7 @@
       <h1 class="title" id="welcome">Member Portal</h1>
       <p class="lede" style="margin:0 0 14px">Member resources, the membership directory, and member-only partner perks.</p>
       <p class="small muted" style="margin:0">Membership ID: <span class="email-pill" data-membership-id></span><span id="renewLine"></span></p>
+      <p class="small muted" style="margin:6px 0 0" id="emailPrefLine">KAMSA National emails: <strong id="emailPrefState"></strong> · <button type="button" class="btn-link" data-open-profile>Change</button></p>
       <div class="renew-banner" id="renewBanner" hidden>
         <div>
           <strong id="renewTitle">Time to renew your membership</strong>
@@ -123,7 +125,7 @@
     <div class="modal-head">
       <div>
         <p class="kicker" style="margin-bottom:10px">Member profile</p>
-        <h2 id="profileDialogTitle">My profile</h2>
+        <h2 id="profileDialogTitle">Profile &amp; settings</h2>
       </div>
       <button type="button" class="modal-close" id="closeProfile" aria-label="Close">×</button>
     </div>
