@@ -15,33 +15,158 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="kamsa-auth.css">
 <style>
-  .opp-tools { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:12px; margin:28px 0 12px; align-items:end; }
-  .opp-tools input, .opp-tools select { padding:12px 14px; font-size:14px; }
-  .opp-sub { display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:18px; font-size:13.5px; color:var(--muted); }
-  .opp-sub label { display:inline-flex; gap:8px; align-items:center; cursor:pointer; }
-  .opp-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:16px; align-items:start; }
-  .opp { display:flex; flex-direction:column; gap:10px; padding:22px 24px; border-radius:20px; background:#fff; box-shadow:0 18px 44px -34px rgba(11,37,69,.6); }
-  .opp-top { display:flex; justify-content:space-between; gap:10px; align-items:flex-start; }
-  .opp-cat { font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--red); }
-  .opp h2 { margin:0; font-size:18.5px; line-height:1.3; color:var(--navy); letter-spacing:-.01em; }
-  .opp .org { margin:0; font-size:13px; color:var(--muted); }
-  .opp .benefit { margin:0; font-size:14px; font-weight:700; color:var(--navy); }
-  .opp p.desc { margin:0; font-size:14px; line-height:1.6; color:var(--text); }
-  .opp details { font-size:13.5px; line-height:1.55; color:var(--text); }
-  .opp details summary { cursor:pointer; font-weight:600; color:var(--navy); }
-  .opp details p { margin:8px 0 0; }
-  .opp-tags { display:flex; gap:6px; flex-wrap:wrap; }
-  .tag { padding:4px 10px; border-radius:999px; background:rgba(11,37,69,.06); font-size:11.5px; font-weight:600; color:var(--text); }
-  .due { flex:none; padding:6px 10px; border-radius:10px; background:rgba(11,37,69,.06); font-size:11.5px; font-weight:700; text-align:right; color:var(--navy); line-height:1.35; }
-  .due small { display:block; font-weight:600; color:var(--muted); }
-  .due.soon { background:#fff4e0; color:#8a5700; }
-  .due.closed { background:var(--err-bg); color:var(--err); }
-  .opp .actions { margin-top:4px; }
-  .submit-band { margin-top:48px; padding:30px 32px; border-radius:22px; background:linear-gradient(135deg,#0b2545 0%,#1d4a80 100%); color:#fff; display:flex; justify-content:space-between; gap:20px; align-items:center; flex-wrap:wrap; }
-  .submit-band h2 { margin:0 0 6px; font-size:22px; color:#fff; }
-  .submit-band p { margin:0; color:rgba(255,255,255,.8); font-size:15px; }
-  @media (max-width:900px) { .opp-tools { grid-template-columns:1fr 1fr; } .opp-tools .search { grid-column:1 / -1; } }
-  @media (max-width:520px) { .opp-list { grid-template-columns:1fr; } .opp-tools { grid-template-columns:1fr; } }
+  :root {
+    --ink: #0b2545; --ink-2: #26405f; --mute: #5c7291; --hair: rgba(11,37,69,.1); --hair-2: rgba(11,37,69,.06);
+    --accent: #c8102e; --paper: #ffffff; --ease: cubic-bezier(.16,1,.3,1);
+  }
+  .od { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 32px 96px; box-sizing: border-box; min-width: 0; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* Masthead: title left, figures right */
+  .od-mast { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); gap: 56px; align-items: end; padding: 64px 0 40px; border-bottom: 1px solid var(--hair); }
+  .od-mast p.od-eyebrow { margin: 0 0 18px; font-size: 11.5px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+  .od-mast h1 { margin: 0 0 18px; font-size: clamp(36px, 4.4vw, 58px); line-height: .98; letter-spacing: -.035em; font-weight: 800; color: var(--ink); }
+  .od-mast p { margin: 0; max-width: 54ch; font-size: 16.5px; line-height: 1.65; color: var(--ink-2); }
+  .od-figs { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); border-left: 1px solid var(--hair); }
+  .od-fig { padding: 4px 0 4px 22px; }
+  .od-fig strong { display: block; font-size: 40px; line-height: 1; font-weight: 800; letter-spacing: -.03em; color: var(--ink); }
+  .od-fig span { display: block; margin-top: 10px; font-size: 12.5px; line-height: 1.4; color: var(--mute); }
+  .od-fig.hot strong { color: var(--accent); }
+
+  /* Closing soon */
+  .od-soon { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); gap: 0; margin: 40px 0 0; border-radius: 28px; background: var(--paper); box-shadow: 0 24px 60px -44px rgba(11,37,69,.55); overflow: hidden; }
+  .od-soon-lead { display: grid; grid-template-columns: auto 1fr; gap: 28px; padding: 36px 40px; color: inherit; text-decoration: none; border-right: 1px solid var(--hair); transition: background .4s var(--ease); }
+  .od-soon-lead:hover { background: #fbfbfd; color: inherit; }
+  .od-bigdate { text-align: left; }
+  .od-bigdate b { display: block; font-size: 84px; line-height: .82; font-weight: 800; letter-spacing: -.05em; color: var(--accent); }
+  .od-bigdate i { display: block; margin-top: 12px; font-style: normal; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); }
+  .od-soon-lead .lbl { margin: 0 0 10px; font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--mute); }
+  .od-soon-lead h2 { margin: 0 0 8px; font-size: 24px; line-height: 1.2; letter-spacing: -.02em; color: var(--ink); }
+  .od-soon-lead p { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--ink-2); }
+  .od-soon-next { display: flex; flex-direction: column; }
+  .od-soon-item { flex: 1; display: grid; grid-template-columns: 56px 1fr auto; gap: 16px; align-items: center; padding: 20px 28px; color: inherit; text-decoration: none; transition: background .4s var(--ease); }
+  .od-soon-item + .od-soon-item { border-top: 1px solid var(--hair); }
+  .od-soon-item:hover { background: #fbfbfd; color: inherit; }
+  .od-soon-item .d b { display: block; font-size: 26px; line-height: 1; font-weight: 800; letter-spacing: -.03em; color: var(--ink); }
+  .od-soon-item .d i { display: block; margin-top: 4px; font-style: normal; font-size: 10.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+  .od-soon-item strong { display: block; font-size: 15px; line-height: 1.3; color: var(--ink); }
+  .od-soon-item small { display: block; margin-top: 3px; font-size: 12.5px; color: var(--mute); }
+  .od-left { font-size: 11.5px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+
+  /* Controls */
+  .od-controls { position: sticky; top: var(--hdr, 80px); z-index: 5; margin: 48px -32px 0; padding: 16px 32px 0; background: rgba(244,246,250,.92); backdrop-filter: blur(12px); }
+  .od-row1 { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: 12px; align-items: center; }
+  .od-search { position: relative; }
+  .od-search svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--mute); pointer-events: none; }
+  .od-search input { padding: 13px 16px 13px 44px; border-radius: 999px; border: 1px solid var(--hair); background: var(--paper); font-size: 14.5px; }
+  .od-select { padding: 12px 38px 12px 16px; border-radius: 999px; border: 1px solid var(--hair); background: var(--paper); font-size: 13.5px; font-weight: 600; color: var(--ink); width: auto; }
+  .od-seg { display: inline-flex; padding: 4px; border-radius: 999px; background: var(--hair-2); }
+  .od-seg button { border: 0; background: none; padding: 9px 16px; border-radius: 999px; font: inherit; font-size: 12.5px; font-weight: 700; color: var(--mute); cursor: pointer; transition: background .3s var(--ease), color .3s var(--ease); }
+  .od-seg button[aria-pressed="true"] { background: var(--paper); color: var(--ink); box-shadow: 0 6px 16px -10px rgba(11,37,69,.6); }
+  .od-tabs { display: flex; gap: 22px; margin-top: 14px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--hair); }
+  .od-tabs::-webkit-scrollbar { display: none; }
+  .od-tabs { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent); padding-right: 48px; }
+  .od-tabs button { flex: none; position: relative; border: 0; background: none; padding: 12px 0 14px; font: inherit; font-size: 13.5px; font-weight: 600; color: var(--mute); cursor: pointer; transition: color .3s var(--ease); }
+  .od-tabs button sup { margin-left: 5px; font-size: 10.5px; font-weight: 700; color: var(--mute); }
+  .od-tabs button::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
+  .od-tabs button[aria-selected="true"] { color: var(--ink); }
+  .od-tabs button[aria-selected="true"]::after { transform: scaleX(1); }
+  .od-tabs button:hover { color: var(--ink); }
+  .od-meta { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 18px 0 0; font-size: 13px; color: var(--mute); }
+  .od-meta label { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
+  .od-meta input { accent-color: var(--ink); }
+
+  /* Index */
+  .od-group { margin-top: 36px; }
+  .od-group-head { display: flex; justify-content: space-between; align-items: baseline; padding: 0 0 12px; border-bottom: 1px solid var(--ink); }
+  .od-group-head h3 { margin: 0; font-size: 13px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); }
+  .od-group-head span { font-size: 12.5px; color: var(--mute); }
+  .od-item { border-bottom: 1px solid var(--hair); opacity: 0; transform: translateY(8px); animation: od-in .7s var(--ease) forwards; animation-delay: calc(var(--i, 0) * 45ms); }
+  @keyframes od-in { to { opacity: 1; transform: none; } }
+  .od-line { display: grid; grid-template-columns: 92px minmax(0,1fr) 210px 28px; gap: 28px; align-items: start; width: 100%; padding: 24px 0; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; transition: background .35s var(--ease); }
+  @media (hover: hover) { .od-line:hover { background: linear-gradient(90deg, rgba(11,37,69,0) 0%, rgba(11,37,69,.025) 18%, rgba(11,37,69,.025) 82%, rgba(11,37,69,0) 100%); } }
+  .od-line:active { transform: translateY(1px); }
+  .od-date b { display: block; font-size: 30px; line-height: .95; font-weight: 800; letter-spacing: -.04em; color: var(--ink); }
+  .od-date i { display: block; margin-top: 6px; font-style: normal; font-size: 10.5px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--mute); }
+  .od-date.soon b { color: var(--accent); }
+  .od-date.word b { font-size: 15px; line-height: 1.2; letter-spacing: -.01em; padding-top: 4px; }
+  .od-date.past b { color: #9aa8bb; }
+  .od-cat { display: block; margin-bottom: 7px; font-size: 10.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+  .od-title { display: block; font-size: 19px; line-height: 1.28; font-weight: 700; letter-spacing: -.015em; color: var(--ink); }
+  .od-sub { display: block; margin-top: 6px; font-size: 13.5px; color: var(--mute); }
+  .od-sub b { font-weight: 700; color: var(--ink-2); }
+  .od-desc { display: -webkit-box; margin-top: 10px; max-width: 70ch; font-size: 14.5px; line-height: 1.6; color: var(--ink-2); -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .od-item.open .od-desc { -webkit-line-clamp: unset; }
+  .od-aud { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-start; padding-top: 22px; }
+  .od-aud span { padding: 5px 10px; border-radius: 999px; border: 1px solid var(--hair); font-size: 11.5px; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+  .od-chev { margin-top: 22px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 999px; border: 1px solid var(--hair); color: var(--ink); transition: transform .5s var(--ease), background .3s var(--ease); }
+  .od-item.open .od-chev { transform: rotate(45deg); background: var(--ink); color: #fff; border-color: var(--ink); }
+  .od-more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .55s var(--ease); }
+  .od-item.open .od-more { grid-template-rows: 1fr; }
+  .od-more > div { overflow: hidden; }
+  .od-more-in { display: grid; grid-template-columns: 92px minmax(0,1fr) 238px; gap: 28px; padding: 0 0 28px; }
+  .od-more-in h4 { margin: 0 0 8px; font-size: 10.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
+  .od-more-in p { margin: 0; max-width: 70ch; font-size: 14.5px; line-height: 1.65; color: var(--ink-2); white-space: pre-line; }
+  .od-go { display: inline-flex; align-items: center; gap: 10px; justify-self: start; align-self: start; padding: 13px 20px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; transition: transform .35s var(--ease), background .3s var(--ease); }
+  .od-go:hover { color: #fff; background: #13305a; transform: translateX(2px); }
+  .od-go:active { transform: scale(.98); }
+  .od-dl { margin: 12px 0 0; font-size: 12.5px; color: var(--mute); }
+
+  /* Loading, empty, footer */
+  .od-skel { margin-top: 36px; }
+  .od-skel div { height: 92px; border-bottom: 1px solid var(--hair); background: linear-gradient(90deg, rgba(11,37,69,.035) 0%, rgba(11,37,69,.07) 40%, rgba(11,37,69,.035) 80%) 0 0 / 220% 100%; animation: od-shim 1.6s linear infinite; border-radius: 4px; margin-bottom: 10px; }
+  @keyframes od-shim { to { background-position: -220% 0; } }
+  .od-empty { margin-top: 36px; padding: 56px 0; border-top: 1px solid var(--ink); display: grid; grid-template-columns: 92px 1fr; gap: 28px; }
+  .od-empty b { font-size: 30px; font-weight: 800; color: var(--hair); color: #c7d0dc; }
+  .od-empty h3 { margin: 0 0 8px; font-size: 20px; color: var(--ink); }
+  .od-empty p { margin: 0 0 16px; font-size: 14.5px; color: var(--ink-2); }
+  .od-foot { display: grid; grid-template-columns: 92px minmax(0,1fr) auto; gap: 28px; align-items: center; margin-top: 72px; padding-top: 28px; border-top: 1px solid var(--ink); }
+  .od-foot b { font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
+  .od-foot h2 { margin: 0 0 4px; font-size: 20px; letter-spacing: -.015em; color: var(--ink); }
+  .od-foot p { margin: 0; font-size: 14px; color: var(--mute); }
+  .od-link { display: inline-flex; gap: 10px; align-items: center; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); text-decoration: none; border-bottom: 1.5px solid var(--ink); padding-bottom: 4px; }
+  .od-link:hover { color: var(--accent); border-color: var(--accent); }
+  .od-link svg { transition: transform .35s var(--ease); }
+  .od-link:hover svg { transform: translateX(3px); }
+
+  @media (max-width: 1024px) {
+    .od-mast { grid-template-columns: 1fr; gap: 32px; }
+    .od-figs { border-left: 0; border-top: 1px solid var(--hair); padding-top: 20px; }
+    .od-fig { padding-left: 0; }
+    .od-line { grid-template-columns: 80px minmax(0,1fr) 28px; }
+    .od-aud { display: none; }
+    .od-more-in { grid-template-columns: 80px minmax(0,1fr); }
+    .od-more-in > :last-child { grid-column: 2; }
+  }
+  @media (max-width: 760px) {
+    .od { padding: 0 18px 72px; }
+    .od-mast { padding-top: 40px; }
+    .od-fig strong { font-size: 30px; }
+    .od-soon { grid-template-columns: 1fr; }
+    .od-soon-lead { grid-template-columns: 1fr; border-right: 0; border-bottom: 1px solid var(--hair); padding: 26px 22px; gap: 16px; }
+    .od-soon-lead h2 { font-size: 21px; }
+    .od-bigdate b { font-size: 60px; }
+    .od-soon-item { padding: 16px 22px; grid-template-columns: 48px 1fr; }
+    .od-soon-item .od-left { display: none; }
+    .od-controls { position: static; margin: 32px 0 0; padding: 0; background: none; backdrop-filter: none; }
+    .od-seg button { padding: 9px 10px; white-space: nowrap; }
+    .od-row1 { grid-template-columns: 1fr 1fr; }
+    .od-search { grid-column: 1 / -1; }
+    .od-select, .od-seg { width: 100%; }
+    .od-seg button { flex: 1; }
+    .od-line { grid-template-columns: 58px minmax(0,1fr); gap: 16px; padding: 20px 0; }
+    .od-chev { display: none; }
+    .od-date b { font-size: 24px; }
+    .od-more-in { grid-template-columns: 1fr; gap: 16px; padding-left: 74px; }
+    .od-more-in > :first-child { display: none; }
+    .od-more-in > :last-child { grid-column: auto; }
+    .od-empty, .od-foot { grid-template-columns: 1fr; gap: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .od-item { animation: none; opacity: 1; transform: none; }
+    .od-more, .od-chev, .od-tabs button::after { transition: none; }
+    .od-skel div { animation: none; }
+  }
 </style>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js" integrity="sha384-BWcjm9OdFth9TbhCxZPdm+gAOUMAzQy9nmTs12ioXdCcbVnJaPMn+fMUoQCLt60R" crossorigin="anonymous"></script>
 <script defer src="supabase.js"></script>
@@ -59,49 +184,67 @@
   </nav>
 </header>
 
-<main class="wrap wide" id="main">
+<main class="od" id="main">
   <div id="message" class="message" hidden style="margin-top:24px"></div>
-  <div class="loading" id="loading"><span class="spinner" aria-hidden="true"></span>Loading opportunities…</div>
 
-  <section id="locked" hidden style="max-width:720px;margin-top:40px">
-    <p class="kicker">Members only</p>
-    <h1 class="title">Opportunities Database</h1>
-    <div class="card">
-      <p style="margin:0 0 18px;font-size:16.5px;line-height:1.6" id="lockedText">The Opportunities Database is for active KAMSA members.</p>
-      <div class="actions"><a class="btn btn-primary" href="portal.html">Go to the member portal</a><a class="btn-link" href="submit-opportunity.html">Suggest an opportunity</a></div>
+  <section class="od-mast">
+    <div>
+      <p class="od-eyebrow">Members only · Curated by the national board</p>
+      <h1>Opportunities Database</h1>
+      <p>Scholarships, research programs, conferences, service, mentorship, and partner perks — checked by the KAMSA board and sorted by when they close. Please keep member-only codes within KAMSA.</p>
+    </div>
+    <div class="od-figs" id="figs" aria-live="polite">
+      <div class="od-fig hot"><strong class="num" id="figSoon">—</strong><span>closing in the next 30 days</span></div>
+      <div class="od-fig"><strong class="num" id="figOpen">—</strong><span>open or upcoming listings</span></div>
+      <div class="od-fig"><strong class="num" id="figRolling">—</strong><span>rolling, apply anytime</span></div>
     </div>
   </section>
 
-  <div id="oppArea" hidden>
-    <section style="margin-top:36px">
-      <p class="kicker">Member resource</p>
-      <h1 class="title">Opportunities Database</h1>
-      <p class="lead" style="margin:0;max-width:66ch">Scholarships, research programs, conferences, service, mentorship, and partner perks, collected and checked by the KAMSA national board. Please keep member-only codes within KAMSA.</p>
+  <section id="locked" hidden style="padding:48px 0">
+    <div class="od-empty" style="border-top:0;padding-top:0">
+      <b class="num">—</b>
+      <div>
+        <h3 id="lockedTitle">For active KAMSA members</h3>
+        <p id="lockedText">The Opportunities Database is for active KAMSA members.</p>
+        <a class="od-link" href="portal.html">Go to the member portal <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
 
-      <div class="opp-tools">
-        <label class="field search"><span class="field-label">Search</span><input type="search" id="q" placeholder="Title, organization, or keyword"></label>
-        <label class="field"><span class="field-label">Category</span><select id="fCat"><option value="">All categories</option></select></label>
-        <label class="field"><span class="field-label">For</span><select id="fAud"><option value="">Everyone</option></select></label>
-        <label class="field"><span class="field-label">Sort</span>
-          <select id="fSort">
-            <option value="deadline">Deadline (soonest first)</option>
-            <option value="new">Recently updated</option>
-            <option value="title">A–Z</option>
-          </select></label>
+  <div id="oppArea">
+    <section class="od-soon" id="soon" hidden aria-label="Closing soon"></section>
+
+    <section class="od-controls" aria-label="Filter opportunities">
+      <div class="od-row1">
+        <label class="od-search">
+          <span class="sr-only">Search</span>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="q" placeholder="Search by title, organization, or keyword">
+        </label>
+        <label><span class="sr-only">Who it's for</span><select class="od-select" id="fAud"><option value="">For everyone</option></select></label>
+        <div class="od-seg" role="group" aria-label="Order">
+          <button type="button" id="byDate" aria-pressed="true">By deadline</button>
+          <button type="button" id="byNew" aria-pressed="false">Newest</button>
+        </div>
       </div>
-      <div class="opp-sub">
-        <span id="count" aria-live="polite"></span>
-        <label><input type="checkbox" id="fClosed"> Show listings whose deadline has passed</label>
-      </div>
-      <div class="opp-list" id="list"></div>
+      <div class="od-tabs" role="tablist" aria-label="Category" id="tabs"></div>
     </section>
 
-    <section class="submit-band">
+    <div class="od-meta">
+      <span id="count" class="num" aria-live="polite"></span>
+      <label><input type="checkbox" id="fClosed"> Include listings whose deadline has passed</label>
+    </div>
+
+    <div class="od-skel" id="skel" aria-hidden="true"><div></div><div></div><div></div><div></div><div></div></div>
+    <div id="list"></div>
+
+    <section class="od-foot">
+      <b>Contribute</b>
       <div>
         <h2>Know an opportunity we're missing?</h2>
-        <p>Send it to the board. We check every submission before it goes up.</p>
+        <p>Send it to the board. Every submission is checked before it goes up.</p>
       </div>
-      <a class="btn btn-secondary" href="submit-opportunity.html">Suggest an opportunity</a>
+      <a class="od-link" href="submit-opportunity.html">Suggest an opportunity <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </section>
   </div>
 </main>
