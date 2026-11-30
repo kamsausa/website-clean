@@ -44,6 +44,8 @@
   .add-leader select, .add-leader input, .match-cell select, .match-cell input { padding:10px 12px; font-size:13.5px; }
   .match-cell { display:flex; gap:8px; align-items:center; min-width:260px; }
   .match-cell .combo { flex:1; }
+  .aud-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:8px; }
+  #oppDialog .modal-body { max-width:760px; }
   .td-actions { display:flex; gap:8px; flex-wrap:wrap; }
   .empty-row td { color:var(--muted); text-align:center; padding:28px; }
   .detail-grid { display:grid; grid-template-columns:170px 1fr; gap:10px 18px; margin:0 0 24px; font-size:14.5px; }
@@ -92,6 +94,35 @@
         <table>
           <thead><tr><th>Member</th><th>Membership ID</th><th>School</th><th>Status</th><th>Chapter</th><th>Submitted</th><th>Actions</th></tr></thead>
           <tbody id="reviewRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="oppTitle">
+      <div class="section-head">
+        <h2 id="oppTitle">Opportunities</h2>
+        <div class="actions" style="gap:12px">
+          <span class="count" id="oppCount"></span>
+          <a class="btn-link" href="opportunities.html" target="_blank" rel="noopener">Member view ↗</a>
+          <button type="button" class="btn btn-primary btn-small" id="newOpp">Add opportunity</button>
+        </div>
+      </div>
+      <p class="hint" style="margin:-4px 0 14px">Submissions from the public “Suggest an opportunity” form wait here for review. Publishing puts a listing in the members-only Opportunities Database; people who submitted through the website get an email when you publish or decline.</p>
+      <div class="admin-filters" style="grid-template-columns:2fr 1fr 1fr">
+        <label class="search"><span class="sr-only">Search opportunities</span><input type="search" id="oppSearch" placeholder="Search title, organization, or submitter"></label>
+        <label><span class="sr-only">Status</span><select id="oppStatus">
+          <option value="pending">Waiting for review</option>
+          <option value="published">Published</option>
+          <option value="declined">Declined</option>
+          <option value="archived">Archived</option>
+          <option value="">All</option>
+        </select></label>
+        <label><span class="sr-only">Category</span><select id="oppCat"><option value="">All categories</option></select></label>
+      </div>
+      <div class="table-card">
+        <table>
+          <thead><tr><th>Opportunity</th><th>Category</th><th>Deadline</th><th>From</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="oppRows"></tbody>
         </table>
       </div>
     </section>
@@ -194,6 +225,51 @@
     <div class="actions" style="margin-top:24px;justify-content:flex-end">
       <button type="button" class="btn btn-secondary" id="cancelDetail">Cancel</button>
       <button type="submit" class="btn btn-primary" id="saveDetail">Save changes</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="modal" id="oppDialog" aria-labelledby="oppDialogTitle">
+  <form class="modal-body" id="oppForm" novalidate>
+    <div class="modal-head">
+      <div><p class="kicker" style="margin-bottom:10px" id="oppDialogCode">New listing</p><h2 id="oppDialogTitle">Opportunity</h2></div>
+      <button type="button" class="modal-close" id="closeOpp" aria-label="Close">×</button>
+    </div>
+    <div id="oppMessage" class="message" hidden></div>
+    <div id="oppSubmitter" class="message" hidden></div>
+    <div class="stack">
+      <label class="field"><span class="field-label">Title</span><input id="opTitle" type="text" maxlength="160" required></label>
+      <div class="row2">
+        <label class="field"><span class="field-label">Organization</span><input id="opOrg" type="text" maxlength="160"></label>
+        <label class="field"><span class="field-label">Category</span><select id="opCat"></select></label>
+      </div>
+      <fieldset><legend class="field-label">Audience</legend><div class="aud-grid" id="opAud"></div></fieldset>
+      <label class="field"><span class="field-label">Benefit or amount</span><input id="opBenefit" type="text" maxlength="300"></label>
+      <label class="field"><span class="field-label">Description</span><textarea id="opDesc" rows="4" maxlength="3000"></textarea></label>
+      <label class="field"><span class="field-label">Eligibility &amp; requirements</span><textarea id="opElig" rows="3" maxlength="1500"></textarea></label>
+      <label class="field"><span class="field-label">Link</span><input id="opLink" type="url" maxlength="800" placeholder="https://"></label>
+      <div class="row2">
+        <label class="field"><span class="field-label">Deadline type</span><select id="opDeadlineType">
+          <option value="Fixed">Fixed date</option><option value="Estimated (prior cycle)">Estimated (from last cycle)</option>
+          <option value="Rolling">Rolling</option><option value="TBD">Not announced</option></select></label>
+        <label class="field"><span class="field-label">Deadline date</span><input id="opDeadline" type="date"></label>
+      </div>
+      <h3 class="form-section">Board only</h3>
+      <div class="row2">
+        <label class="field"><span class="field-label">Status</span><select id="opStatus">
+          <option value="pending">Waiting for review</option><option value="published">Published</option>
+          <option value="declined">Declined</option><option value="archived">Archived</option></select></label>
+        <label class="field"><span class="field-label">Board point person</span><input id="opPoint" type="text" maxlength="80"></label>
+      </div>
+      <label class="field" id="opDeclineWrap" hidden><span class="field-label">Reason for declining <span class="opt">(sent to the submitter)</span></span><textarea id="opDecline" rows="3" maxlength="1000" placeholder="e.g., This program is only open to students at one school."></textarea></label>
+      <label class="field"><span class="field-label">Internal notes</span><textarea id="opNotes" rows="3" maxlength="3000"></textarea></label>
+    </div>
+    <div class="actions" style="margin-top:24px;justify-content:space-between">
+      <button type="button" class="btn-link" id="deleteOpp" hidden>Delete listing</button>
+      <span class="actions">
+        <button type="button" class="btn btn-secondary" id="cancelOpp">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="saveOpp">Save</button>
+      </span>
     </div>
   </form>
 </dialog>

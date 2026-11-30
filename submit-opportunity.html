@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="Share a scholarship, research program, conference, or other opportunity with KAMSA members.">
+<meta name="theme-color" content="#0b2545">
+<title>Suggest an Opportunity | KAMSA</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kamsa-auth.css">
+<style>
+  .hp { position:absolute; left:-10000px; width:1px; height:1px; overflow:hidden; }
+  .aud-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:8px; }
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js" integrity="sha384-BWcjm9OdFth9TbhCxZPdm+gAOUMAzQy9nmTs12ioXdCcbVnJaPMn+fMUoQCLt60R" crossorigin="anonymous"></script>
+<script defer src="supabase.js"></script>
+<script defer src="kamsa-auth.js"></script>
+<script defer src="submit-opportunity.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="logo" href="index.html" aria-label="KAMSA home"><img src="kamsa-logo.png" alt="KAMSA"></a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="index.html">KAMSA home</a>
+    <a href="portal.html">Member portal</a>
+  </nav>
+</header>
+
+<main class="wrap" id="main">
+  <p class="kicker" style="margin-top:36px">Opportunities Database</p>
+  <h1 class="title">Suggest an opportunity</h1>
+  <p class="lead" style="margin:0 0 28px;max-width:62ch">Know a scholarship, research program, conference, volunteer role, or mentorship program that KAMSA members should hear about? Organizations and individuals are both welcome. The national board reviews every submission before it's shared with members, and we'll email you once it's decided.</p>
+
+  <div id="message" class="message" hidden></div>
+
+  <form id="oppForm" class="card stack" novalidate>
+    <h2 class="form-section" style="margin:0">The opportunity</h2>
+    <label class="field"><span class="field-label">Title</span><input id="oTitle" type="text" maxlength="160" required placeholder="e.g., Summer Research Fellowship in Neurology"></label>
+    <div class="row2">
+      <label class="field"><span class="field-label">Organization offering it</span><input id="oOrg" type="text" maxlength="160" required></label>
+      <label class="field"><span class="field-label">Category</span>
+        <select id="oCat" required>
+          <option value="">Choose one</option>
+          <option>Scholarship / Award</option><option>Research</option><option>Conference / Abstract</option>
+          <option>Service / Volunteering</option><option>Mentorship</option><option>Career / Skills</option>
+          <option>Leadership</option><option>Grant / Chapter Funding</option><option>Partner Perk / Discount</option><option>Other</option>
+        </select></label>
+    </div>
+    <fieldset>
+      <legend class="field-label">Who is it for?</legend>
+      <div class="aud-grid" id="oAud">
+        <label class="check"><input type="checkbox" value="All medical students"><span>All medical students</span></label>
+        <label class="check"><input type="checkbox" value="MS1–MS2"><span>MS1–MS2</span></label>
+        <label class="check"><input type="checkbox" value="MS3–MS4"><span>MS3–MS4</span></label>
+        <label class="check"><input type="checkbox" value="Premed / Undergrad"><span>Pre-med / undergrad</span></label>
+        <label class="check"><input type="checkbox" value="Residents / Alumni"><span>Residents / alumni</span></label>
+        <label class="check"><input type="checkbox" value="Regional chapter leaders"><span>Chapter leaders</span></label>
+      </div>
+    </fieldset>
+    <label class="field"><span class="field-label">Description</span><textarea id="oDesc" rows="5" maxlength="3000" required placeholder="What it is, what it involves, and why KAMSA members would be interested."></textarea></label>
+    <div class="row2">
+      <label class="field"><span class="field-label">Benefit or amount <span class="opt">(optional)</span></span><input id="oBenefit" type="text" maxlength="300" placeholder="e.g., $5,000; paid stipend; free registration"></label>
+      <label class="field"><span class="field-label">Link</span><input id="oLink" type="url" inputmode="url" maxlength="800" required placeholder="https://"></label>
+    </div>
+    <label class="field"><span class="field-label">Eligibility <span class="opt">(optional)</span></span><textarea id="oElig" rows="3" maxlength="1500" placeholder="Year in school, citizenship, location, membership, and so on."></textarea></label>
+    <div class="row2">
+      <label class="field"><span class="field-label">Deadline</span>
+        <select id="oDeadlineType">
+          <option value="Fixed">Has a deadline</option>
+          <option value="Rolling">Rolling / anytime</option>
+          <option value="TBD">Not announced yet</option>
+        </select></label>
+      <label class="field" id="oDeadlineWrap"><span class="field-label">Deadline date</span><input id="oDeadline" type="date"></label>
+    </div>
+
+    <h2 class="form-section" style="margin:12px 0 0">About you</h2>
+    <div class="row2">
+      <label class="field"><span class="field-label">Your name</span><input id="oName" type="text" maxlength="120" autocomplete="name" required></label>
+      <label class="field"><span class="field-label">Email</span><input id="oEmail" type="email" maxlength="254" autocomplete="email" required>
+        <span class="hint">Only the board sees this. We'll email you when your submission is reviewed.</span></label>
+    </div>
+    <label class="field"><span class="field-label">School or organization <span class="opt">(optional)</span></span><input id="oAffil" type="text" maxlength="160" autocomplete="organization"></label>
+    <label class="hp" aria-hidden="true">Website <input id="oWebsite" type="text" tabindex="-1" autocomplete="off"></label>
+
+    <div class="actions">
+      <button type="submit" class="btn btn-primary" id="oSubmit">Submit for review</button>
+      <span class="small muted">Submissions are reviewed by the KAMSA national board, usually within a week.</span>
+    </div>
+  </form>
+
+  <section id="thanks" class="card" hidden aria-live="polite">
+    <h2 style="margin:0 0 10px;color:var(--navy)">Thank you!</h2>
+    <p style="margin:0 0 18px;font-size:16px;line-height:1.6">Your submission is with the national board. We'll email you once it's been reviewed.</p>
+    <div class="actions"><button type="button" class="btn btn-secondary" id="another">Suggest another</button><a class="btn-link" href="index.html">Back to KAMSA home</a></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <small>© 2026 Korean American Medical Student Association</small>
+  <small><a href="privacy.html">Privacy</a> · <a href="mailto:kamsa.usa@gmail.com">kamsa.usa@gmail.com</a></small>
+</footer>
+</body>
+</html>

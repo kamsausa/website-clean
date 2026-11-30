@@ -27,15 +27,20 @@
       grid.replaceChildren(el('p', { class: 'empty' }, 'We could not load member resources right now. Please refresh the page.'));
       return;
     }
-    const items = (data || []).filter((r) => K.safeHttpsUrl(r.url));
+    // The Opportunities Database moved from a Google Sheet into the site; open the
+    // members-only page here (in this tab) whichever link the resource row still has.
+    const isOpps = (r) => /1fItskALhqwrv9acenSP_Jrw7S4Y91zlzn7KEE8Yin5M|\/opportunities\.html/.test(r.url || '');
+    const items = (data || []).filter((r) => isOpps(r) || K.safeHttpsUrl(r.url));
     if (!items.length) {
       $('#resourcesSection').hidden = true;
       return;
     }
     grid.replaceChildren(...items.map((r) => el('article', { class: 'resource-card' },
       el('div', {}, el('h3', {}, r.title), el('p', {}, r.description)),
-      el('a', { class: 'btn btn-primary', href: K.safeHttpsUrl(r.url), target: '_blank', rel: 'noopener noreferrer' },
-        (r.link_label || 'Open') + ' ↗'))));
+      isOpps(r)
+        ? el('a', { class: 'btn btn-primary', href: 'opportunities.html' }, 'Browse opportunities')
+        : el('a', { class: 'btn btn-primary', href: K.safeHttpsUrl(r.url), target: '_blank', rel: 'noopener noreferrer' },
+          (r.link_label || 'Open') + ' ↗'))));
   }
 
   // ---------------------------------------------------------------------------

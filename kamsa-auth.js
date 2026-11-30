@@ -194,6 +194,7 @@
       case '42501':
       case 'P0002':
       case '28000':
+      case '54000':
         return msg;
       default:
         return fallback || msg || 'Something went wrong. Please try again.';

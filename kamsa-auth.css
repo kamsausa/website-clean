@@ -286,3 +286,4 @@ dialog.modal::backdrop { background: rgba(11, 37, 69, .42); }
 .combo-empty { padding: 9px 12px; color: var(--soft, #5b6b80); font-size: 13.5px; }
 
 textarea { resize: vertical; min-height: 110px; line-height: 1.55; }
+.lead { font-size: 17px; line-height: 1.6; color: var(--soft, #4d6484); }
