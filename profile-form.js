@@ -26,11 +26,26 @@
         </label>
       </div>
 
-      <label class="field">
-        <span class="field-label">School / institution</span>
-        <input id="pf-school" type="text" autocomplete="organization" maxlength="160" required
-               placeholder="e.g., Icahn School of Medicine at Mount Sinai">
-      </label>
+      <fieldset id="pf-status-set">
+        <legend class="field-label">Current status</legend>
+        <div class="choice-grid" id="pf-status"></div>
+      </fieldset>
+
+      <div class="field school-picker" id="pf-school-field">
+        <label class="field-label" for="pf-school" id="pf-school-label">School</label>
+        <div class="combo">
+          <input id="pf-school" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false"
+                 aria-controls="pf-school-list" autocomplete="off" maxlength="160" required
+                 placeholder="Choose your current status first" disabled>
+          <ul id="pf-school-list" class="combo-list" role="listbox" hidden></ul>
+        </div>
+        <p class="hint" id="pf-school-hint">Start typing your school's name or abbreviation, then pick it from the list.</p>
+        <label class="field" id="pf-school-other-wrap" hidden style="margin-top:10px">
+          <span class="field-label">Your school's full name</span>
+          <input id="pf-school-other" type="text" autocomplete="organization" maxlength="160">
+          <p class="hint">Please write the full official name. The board will add it to the list.</p>
+        </label>
+      </div>
 
       <div class="row2">
         <label class="field">
@@ -39,16 +54,11 @@
           <p class="hint">Expected year you finish your current program.</p>
         </label>
         <label class="field" data-core-only>
-          <span class="field-label">School email <span class="opt">(optional)</span></span>
-          <input id="pf-school-email" type="email" autocomplete="off" maxlength="254" placeholder="you@school.edu">
-          <p class="hint">Helps the board confirm student status faster. Not shown in the directory.</p>
+          <span class="field-label">School email</span>
+          <input id="pf-school-email" type="email" autocomplete="off" maxlength="254" placeholder="you@school.edu" required>
+          <p class="hint">Your school-issued email, used to confirm your status. Not shown in the directory. Alumni: use your current institution's email.</p>
         </label>
       </div>
-
-      <fieldset id="pf-status-set">
-        <legend class="field-label">Current status</legend>
-        <div class="choice-grid" id="pf-status"></div>
-      </fieldset>
 
       <label class="field">
         <span class="field-label">Regional chapter</span>
@@ -91,16 +101,59 @@
           <label class="choice"><input type="radio" name="pf-consent" value="no"><span>No, keep me private</span></label>
         </div>
       </fieldset>
+
+      <fieldset id="pf-news-set">
+        <legend class="field-label">Emails from KAMSA National</legend>
+        <p class="hint" style="margin:0 0 10px">Newsletters, national events, and opportunities. Emails about your account, like approval and renewal reminders, come either way. You can change this anytime in the member portal.</p>
+        <div class="choice-grid">
+          <label class="choice"><input type="radio" name="pf-news" value="yes"><span>Yes, send me KAMSA National emails</span></label>
+          <label class="choice"><input type="radio" name="pf-news" value="no"><span>No thanks</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset id="pf-lead-set" data-signup-only>
+        <legend class="field-label">Regional chapter leadership</legend>
+        <p class="hint" style="margin:0 0 10px">Are you currently on a regional chapter's leadership team? The national board confirms leadership roles before chapter tools open up.</p>
+        <div class="choice-grid">
+          <label class="choice"><input type="radio" name="pf-lead" value="no"><span>No</span></label>
+          <label class="choice"><input type="radio" name="pf-lead" value="yes"><span>Yes, I'm a chapter leader</span></label>
+        </div>
+        <div class="row2" id="pf-lead-details" hidden style="margin-top:12px">
+          <label class="field">
+            <span class="field-label">Chapter you lead</span>
+            <select id="pf-lead-chapter"></select>
+          </label>
+          <label class="field">
+            <span class="field-label">Position</span>
+            <select id="pf-lead-position"></select>
+          </label>
+        </div>
+        <label class="field" id="pf-lead-other-wrap" hidden style="margin-top:10px">
+          <span class="field-label">Position title</span>
+          <input id="pf-lead-other" type="text" maxlength="60">
+        </label>
+      </fieldset>
     </div>`;
 
-  function mount(container, { member = {}, userId, lockCore = false, signup = false, renewal = false } = {}) {
+  function mount(container, { member: initialMember = {}, userId, lockCore = false, signup = false, renewal = false } = {}) {
     if (renewal) lockCore = false; // renewal is when school, year and status can change
+    let member = { ...initialMember };
     container.innerHTML = TEMPLATE; // static markup only; values are set below via DOM properties
 
     const f = {
       first: $('#pf-first', container),
       last: $('#pf-last', container),
       school: $('#pf-school', container),
+      schoolList: $('#pf-school-list', container),
+      schoolLabel: $('#pf-school-label', container),
+      schoolHint: $('#pf-school-hint', container),
+      schoolOther: $('#pf-school-other', container),
+      schoolOtherWrap: $('#pf-school-other-wrap', container),
+      leadDetails: $('#pf-lead-details', container),
+      leadChapter: $('#pf-lead-chapter', container),
+      leadPosition: $('#pf-lead-position', container),
+      leadOther: $('#pf-lead-other', container),
+      leadOtherWrap: $('#pf-lead-other-wrap', container),
       year: $('#pf-year', container),
       schoolEmail: $('#pf-school-email', container),
       status: $('#pf-status', container),
@@ -152,7 +205,6 @@
     // ---- Fill current values ----
     f.first.value = member.first_name || '';
     f.last.value = member.last_name || '';
-    f.school.value = member.school_institution || '';
     f.year.value = member.graduation_year || '';
     f.schoolEmail.value = member.school_email || '';
     const st = $$(`input[name="pf-status"]`, container).find((r) => r.value === member.current_status);
@@ -163,6 +215,137 @@
     specBoxes().forEach((b) => { b.checked = chosen.has(b.value); });
     updateSpecLimit();
     f.linkedin.value = member.linkedin_profile || '';
+    const newsPref = member.profile_completed_at ? member.national_emails !== false : null;
+    if (newsPref !== null) $(`input[name="pf-news"][value="${newsPref ? 'yes' : 'no'}"]`, container).checked = true;
+
+    // ---- School picker: medical schools for medical students and alumni, colleges for pre-meds ----
+    const OTHER = '__other__';
+    let school = member.school_id
+      ? { id: member.school_id, name: member.school_institution || '' }
+      : member.school_institution ? { id: OTHER, name: member.school_institution } : null;
+    let results = [];
+    let active = -1;
+    let searchSeq = 0;
+    let searchTimer = null;
+    const statusValue = () => ($('input[name="pf-status"]:checked', container) || {}).value || null;
+    const isPremed = () => statusValue() === 'Pre-medical student';
+
+    function setSchool(sel) {
+      school = sel;
+      f.school.value = sel ? (sel.id === OTHER ? 'Other — my school isn\'t listed' : sel.name) : '';
+      f.schoolOtherWrap.hidden = !(sel && sel.id === OTHER);
+      if (sel && sel.id === OTHER) {
+        if (!f.schoolOther.value) f.schoolOther.value = sel.name || '';
+      }
+      closeList();
+    }
+    function closeList() {
+      f.schoolList.hidden = true;
+      f.school.setAttribute('aria-expanded', 'false');
+      f.school.removeAttribute('aria-activedescendant');
+      active = -1;
+    }
+    function renderList(q) {
+      const items = results.map((r) => ({ id: r.id, name: r.name,
+        meta: [r.short_name, [r.city, r.state].filter(Boolean).join(', ')].filter(Boolean).join(' · ') }));
+      items.push({ id: OTHER, name: 'Other — my school isn\'t listed', meta: 'Type its name yourself' });
+      f.schoolList.replaceChildren(...items.map((it, i) => {
+        const li = el('li', { role: 'option', id: `pf-school-opt-${i}`, class: 'combo-option', 'aria-selected': 'false' },
+          el('span', { class: 'combo-name' }, it.name), it.meta ? el('span', { class: 'combo-meta' }, it.meta) : null);
+        li.addEventListener('mousedown', (e) => { e.preventDefault(); choose(it); });
+        return li;
+      }));
+      if (q.length >= 2 && !results.length) {
+        f.schoolList.prepend(el('li', { class: 'combo-empty', role: 'presentation' }, 'No matches. Try another spelling or an abbreviation, or choose Other.'));
+      }
+      f.schoolList.hidden = false;
+      f.school.setAttribute('aria-expanded', 'true');
+      active = -1;
+    }
+    function choose(it) {
+      if (it.id === OTHER) {
+        setSchool({ id: OTHER, name: '' });
+        f.schoolOther.focus();
+      } else {
+        setSchool({ id: it.id, name: it.name });
+      }
+      K.clearInvalid(f.school.closest('.field'));
+    }
+    function highlight(n) {
+      const opts = $$('.combo-option', f.schoolList);
+      if (!opts.length) return;
+      active = (n + opts.length) % opts.length;
+      opts.forEach((o, i) => o.setAttribute('aria-selected', String(i === active)));
+      f.school.setAttribute('aria-activedescendant', opts[active].id);
+      opts[active].scrollIntoView({ block: 'nearest' });
+    }
+    async function search() {
+      const q = f.school.value.trim();
+      const seq = ++searchSeq;
+      if (q.length < 2) { results = []; renderList(q); return; }
+      const { data, error } = await K.sb().rpc('search_schools', { p_query: q, p_status: statusValue() });
+      if (seq !== searchSeq) return; // a newer search is on its way
+      results = error ? [] : (data || []);
+      renderList(q);
+    }
+    f.school.addEventListener('input', () => {
+      school = null;
+      f.schoolOtherWrap.hidden = true;
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(search, 180);
+    });
+    f.school.addEventListener('focus', () => { if (!school && !f.school.readOnly) search(); });
+    f.school.addEventListener('blur', () => setTimeout(() => {
+      if (document.activeElement === f.school) return; // focus came back
+      closeList();
+      if (!school) f.school.value = '';
+    }, 120));
+    f.school.addEventListener('keydown', (e) => {
+      if (f.schoolList.hidden) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); highlight(active + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); highlight(active - 1); }
+      else if (e.key === 'Enter' && active >= 0) {
+        e.preventDefault();
+        const opt = $$('.combo-option', f.schoolList)[active];
+        opt && opt.dispatchEvent(new MouseEvent('mousedown', { cancelable: true }));
+      } else if (e.key === 'Escape') { closeList(); }
+    });
+    function syncSchoolToStatus({ clear }) {
+      const st = statusValue();
+      f.school.disabled = !st && !f.school.readOnly;
+      f.schoolLabel.textContent = isPremed() ? 'College or university' : st === 'Alumni' ? 'Medical school you attended' : 'Medical school';
+      f.school.placeholder = !st ? 'Choose your current status first'
+        : isPremed() ? 'e.g., NYU, UCLA, Wellesley College' : 'e.g., Icahn Mount Sinai, ISMMS, NYITCOM';
+      f.schoolHint.textContent = !st ? 'Pick your status above to see the matching list of schools.'
+        : isPremed() ? 'Start typing your college\'s name or abbreviation, then pick it from the list. Not listed? Choose Other.'
+          : 'Start typing your medical school\'s name or abbreviation, then pick it from the list. Not listed? Choose Other.';
+      if (clear && school && school.id !== OTHER) setSchool(null);
+    }
+    f.status.addEventListener('change', () => syncSchoolToStatus({ clear: true }));
+    syncSchoolToStatus({ clear: false });
+    if (school) setSchool(school);
+
+    // ---- Chapter leadership (sign-up only) ----
+    const POSITIONS = ['President', 'Co-President', 'Vice President', 'Secretary', 'Treasurer', 'Membership Chair',
+      'Events Chair', 'Outreach / Communications Chair', 'Social Media Chair', 'Campus Representative', 'Senior Advisor'];
+    f.leadChapter.append(el('option', { value: '' }, 'Choose one'), ...K.CHAPTERS.filter((c) => c !== 'Not sure yet').map((c) => el('option', { value: c }, c)));
+    f.leadPosition.append(el('option', { value: '' }, 'Choose one'), ...POSITIONS.map((x) => el('option', { value: x }, x)), el('option', { value: 'Other' }, 'Other'));
+    const leadValue = () => ($('input[name="pf-lead"]:checked', container) || {}).value || null;
+    container.addEventListener('change', (e) => {
+      if (e.target.name === 'pf-lead') f.leadDetails.hidden = leadValue() !== 'yes';
+      if (e.target === f.leadPosition || e.target.name === 'pf-lead') {
+        f.leadOtherWrap.hidden = !(leadValue() === 'yes' && f.leadPosition.value === 'Other');
+      }
+      if (e.target === f.chapter && !f.leadChapter.value && K.CHAPTERS.includes(f.chapter.value)) {
+        f.leadChapter.value = f.chapter.value;
+      }
+    });
+    if (!signup) $$('[data-signup-only]', container).forEach((n) => n.remove());
+    function leadership() {
+      if (!signup || leadValue() !== 'yes') return null;
+      const position = f.leadPosition.value === 'Other' ? f.leadOther.value.trim() : f.leadPosition.value;
+      return { chapter: f.leadChapter.value, position };
+    }
     if (member.profile_completed_at) {
       const c = $(`input[name="pf-consent"][value="${member.consent_membership_directory ? 'yes' : 'no'}"]`, container);
       if (c) c.checked = true;
@@ -178,6 +361,10 @@
 
     if (lockCore) {
       [f.first, f.last, f.school, f.year].forEach((i) => { i.readOnly = true; i.required = false; });
+      f.school.disabled = false;
+      f.school.value = member.school_institution || '';
+      f.schoolOtherWrap.hidden = true;
+      f.schoolHint.hidden = true;
       $$('input[name="pf-status"]', container).forEach((r) => { r.disabled = true; });
       $$('[data-core-only]', container).forEach((n) => { n.hidden = true; });
       $('#pf-status-set', container).after(
@@ -205,7 +392,7 @@
     }
     if (signup) {
       // No account exists yet, so there's nowhere to upload a photo. Members add one later
-      // from My profile in the portal.
+      // from Profile & settings in the portal.
       $('[data-photo-field]', container).remove();
       $('#pf-consent-set .hint', container).textContent =
         'Listed members can see your name, school, class year, chapter, specialty interests, email, and LinkedIn. Only approved members can see the directory, and you can change this anytime from the member portal.';
@@ -239,6 +426,13 @@
     });
 
     // ---- Validation ----
+    function newsValue() {
+      const r = $('input[name="pf-news"]:checked', container);
+      return r ? r.value === 'yes' : null;
+    }
+    const schoolName = () => (school && school.id === OTHER ? f.schoolOther.value.trim() : school ? school.name : '');
+    const schoolId = () => (school && school.id !== OTHER ? school.id : null);
+
     function consentValue() {
       const r = $('input[name="pf-consent"]:checked', container);
       return r ? r.value === 'yes' : null;
@@ -252,14 +446,15 @@
       if (!lockCore) {
         if (!f.first.value.trim()) bad(f.first, 'Please enter your first name.');
         if (!f.last.value.trim()) bad(f.last, 'Please enter your last name.');
-        if (!f.school.value.trim()) bad(f.school, 'Please enter your school or institution.');
+        if (!school) bad(f.school, statusValue() ? 'Please choose your school from the list, or choose Other.' : 'Choose your current status first, then your school.');
+        else if (school.id === OTHER && f.schoolOther.value.trim().length < 3) bad(f.schoolOther, 'Please write your school\'s full name.');
         const y = Number(f.year.value);
         const now = new Date().getFullYear();
         if (!/^\d{4}$/.test(f.year.value.trim()) || y < 1960 || y > now + 10) {
           bad(f.year, `Enter a four-digit year between 1960 and ${now + 10}.`);
         }
         const se = f.schoolEmail.value.trim();
-        if (se && !K.isEmail(se)) bad(f.schoolEmail, 'Enter a valid email, or leave this blank.');
+        if (!K.isEmail(se)) bad(f.schoolEmail, 'Please enter your school email.');
         if (!$('input[name="pf-status"]:checked', container)) {
           bad($('input[name="pf-status"]', container), 'Please choose your current status.');
         }
@@ -268,6 +463,17 @@
       try { K.normalizeLinkedIn(f.linkedin.value); } catch (e) { bad(f.linkedin, e.message); }
       if (consentValue() === null) {
         bad($('input[name="pf-consent"]', container), 'Please choose whether to be listed in the directory.');
+      }
+      if (newsValue() === null) {
+        bad($('input[name="pf-news"]', container), 'Please choose whether to get emails from KAMSA National.');
+      }
+      if (signup) {
+        if (!leadValue()) bad($('input[name="pf-lead"]', container), 'Please answer the chapter leadership question.');
+        else if (leadValue() === 'yes') {
+          if (!f.leadChapter.value) bad(f.leadChapter, 'Choose the chapter you lead.');
+          if (!f.leadPosition.value) bad(f.leadPosition, 'Choose your position.');
+          else if (f.leadPosition.value === 'Other' && f.leadOther.value.trim().length < 2) bad(f.leadOther, 'Enter your position title.');
+        }
       }
 
       if (firstBad) {
@@ -297,9 +503,10 @@
 
       const rpc = mode === 'renew'
         ? K.sb().rpc('renew_my_membership', {
-          p_school_institution: f.school.value.trim(),
+          p_school_institution: schoolName(),
+          p_school_id: schoolId(),
           p_graduation_year: Number(f.year.value),
-          p_current_status: ($('input[name="pf-status"]:checked', container) || {}).value || null,
+          p_current_status: statusValue(),
           p_regional_chapter: chapter,
           p_specialty_interest: specialties,
           p_linkedin_profile: linkedin,
@@ -318,15 +525,17 @@
         : K.sb().rpc('complete_my_profile', {
           p_first_name: f.first.value.trim(),
           p_last_name: f.last.value.trim(),
-          p_school_institution: f.school.value.trim(),
+          p_school_institution: schoolName(),
+          p_school_id: schoolId(),
           p_graduation_year: Number(f.year.value),
-          p_current_status: ($('input[name="pf-status"]:checked', container) || {}).value || null,
+          p_current_status: statusValue(),
           p_regional_chapter: chapter,
           p_specialty_interest: specialties,
           p_linkedin_profile: linkedin,
           p_school_email: K.normalizeEmail(f.schoolEmail.value) || null,
           p_profile_image_path: imagePath,
           p_consent_membership_directory: consent,
+          p_national_emails: newsValue() === true,
         });
 
       const { data, error } = await rpc;
@@ -334,13 +543,21 @@
         if (uploaded) await K.removeAvatar(uploaded); // don't leave orphaned uploads
         throw error;
       }
+      // complete_my_profile saves the email choice itself; the other modes use the settings call.
+      let saved = data;
+      if (mode !== 'complete' && newsValue() !== null && newsValue() !== (member.national_emails !== false)) {
+        const pref = await K.sb().rpc('set_my_email_preference', { p_national_emails: newsValue() });
+        if (pref.error) throw pref.error;
+        saved = { ...(data || {}), national_emails: newsValue() };
+      }
+      member = { ...member, national_emails: newsValue() };
 
       // Clean up the previous photo once the new path is saved.
       if (existingPath && existingPath !== imagePath) await K.removeAvatar(existingPath);
       existingPath = imagePath;
       pendingBlob = null;
       removeRequested = false;
-      return data;
+      return saved;
     }
 
     // The application as plain values (sign-up sends it with the account request).
@@ -348,15 +565,18 @@
       return {
         first_name: f.first.value.trim(),
         last_name: f.last.value.trim(),
-        school_institution: f.school.value.trim(),
+        school_id: schoolId(),
+        school_institution: schoolName(),
         graduation_year: Number(f.year.value),
-        current_status: ($('input[name="pf-status"]:checked', container) || {}).value || null,
+        current_status: statusValue(),
         chapter_choice: f.chapter.value || null,
         regional_chapter: f.chapter.value === 'none' ? null : f.chapter.value || null,
         specialty_interest: specBoxes().filter((b) => b.checked).map((b) => b.value),
         linkedin_profile: K.normalizeLinkedIn(f.linkedin.value) || null,
         school_email: K.normalizeEmail(f.schoolEmail.value) || null,
         consent_membership_directory: consentValue() === true,
+        national_emails: newsValue() === true,
+        leadership: leadership(),
       };
     }
 

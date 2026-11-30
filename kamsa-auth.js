@@ -320,7 +320,7 @@
     if (!note) {
       note = el('p', { id, class: 'field-error' });
       if (group) group.append(note);
-      else (input.closest('.pw-wrap') || input).after(note);
+      else (input.closest('.pw-wrap') || input.closest('.combo') || input).after(note);
     }
     note.textContent = message;
     target.setAttribute('aria-invalid', 'true');

@@ -269,3 +269,18 @@ dialog.modal::backdrop { background: rgba(11, 37, 69, .42); }
 .perk-logo { display: flex; align-items: center; height: 56px; margin-bottom: 18px; }
 .perk-logo img { max-height: 48px; max-width: 170px; width: auto; object-fit: contain; }
 .perk-wordmark { font-size: 24px; font-weight: 800; letter-spacing: .14em; color: var(--navy, #0b2545); }
+
+/* School picker (type-ahead list) */
+.combo { position: relative; }
+.combo input:disabled { background: #f4f6f9; color: var(--soft, #5b6b80); cursor: not-allowed; }
+.combo-list {
+  position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 6px; list-style: none;
+  max-height: 300px; overflow-y: auto; background: #fff; border: 1px solid var(--line); border-radius: 12px;
+  box-shadow: 0 18px 40px -22px rgba(11, 37, 69, .55);
+}
+.combo-option { display: flex; flex-direction: column; gap: 2px; padding: 9px 12px; border-radius: 8px; cursor: pointer; }
+.combo-option:hover, .combo-option[aria-selected="true"] { background: rgba(11, 37, 69, .06); }
+.combo-option:last-child { border-top: 1px solid var(--line); margin-top: 4px; }
+.combo-name { color: var(--navy); font-weight: 600; font-size: 14.5px; }
+.combo-meta { color: var(--soft, #5b6b80); font-size: 12.5px; }
+.combo-empty { padding: 9px 12px; color: var(--soft, #5b6b80); font-size: 13.5px; }

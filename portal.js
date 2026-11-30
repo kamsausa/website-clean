@@ -95,7 +95,7 @@
   function openProfile({ renew = false } = {}) {
     K.showMessage(pmsg, '');
     renewing = renew && canRenew();
-    $('#profileDialogTitle').textContent = renewing ? 'Renew your membership' : 'My profile';
+    $('#profileDialogTitle').textContent = renewing ? 'Renew your membership' : 'Profile & settings';
     $('#saveProfile').textContent = renewing ? 'Confirm and renew' : 'Save changes';
     $('#renewIntro').hidden = !renewing;
     profileForm = K.ProfileForm.mount($('#profileFields'), {
@@ -153,6 +153,7 @@
     $('#openProfile').hidden = false;
     $('#adminLink').hidden = !state.isAdmin;
     $$('[data-membership-id]').forEach((n) => { n.textContent = m.membership_id || 'being assigned'; });
+    $('#emailPrefState').textContent = m.national_emails === false ? 'Off' : 'On';
 
     const showMembers = state.stage === 'active' || state.isAdmin;
     $('#memberArea').hidden = !showMembers;

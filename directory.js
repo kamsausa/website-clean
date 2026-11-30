@@ -97,7 +97,7 @@
     if (!rows.length) {
       grid.append(el('p', { class: 'empty' }, allRows.length
         ? 'No members match these filters.'
-        : 'No one is listed in the directory yet. Be the first — turn on your listing under My profile.'));
+        : 'No one is listed in the directory yet. Be the first — turn on your listing under Profile & settings in the portal.'));
     }
     $('#dirCount').textContent = `${rows.length} member${rows.length === 1 ? '' : 's'} shown`;
   }
