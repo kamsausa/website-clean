@@ -264,3 +264,8 @@ dialog.modal::backdrop { background: rgba(11, 37, 69, .42); }
 .renew-banner strong { display: block; margin-bottom: 4px; font-size: 17px; color: var(--navy, #0b2545); }
 .renew-banner span { font-size: 15px; line-height: 1.55; color: var(--soft); }
 .renew-banner.urgent { background: #fff7f8; border-color: #c8102e; }
+
+/* Portal: partner logos on perk cards */
+.perk-logo { display: flex; align-items: center; height: 56px; margin-bottom: 18px; }
+.perk-logo img { max-height: 48px; max-width: 170px; width: auto; object-fit: contain; }
+.perk-wordmark { font-size: 24px; font-weight: 800; letter-spacing: .14em; color: var(--navy, #0b2545); }
