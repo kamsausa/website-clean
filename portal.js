@@ -67,19 +67,22 @@
         ? el('img', { src: logoPath, alt: `${p.partner} logo`, loading: 'lazy' })
         : el('span', { class: 'perk-wordmark' }, p.partner));
       const card = el('article', { class: 'perk' }, logo, el('h3', {}, p.partner), el('p', {}, p.description));
+      // Code and link sit together at the bottom so every card's button lines up.
+      const actions = el('div', { class: 'perk-actions' });
       if (p.code) {
         const copy = el('button', { type: 'button', class: 'btn btn-secondary btn-small' }, 'Copy code');
         copy.addEventListener('click', async () => {
           try { await navigator.clipboard.writeText(p.code); copy.textContent = 'Copied'; } catch (_) { copy.textContent = 'Select and copy'; }
           setTimeout(() => { copy.textContent = 'Copy code'; }, 1800);
         });
-        card.append(el('div', { class: 'code-row' }, el('span', { class: 'code' }, p.code), copy));
+        actions.append(el('div', { class: 'code-row' }, el('span', { class: 'code' }, p.code), copy));
       }
       const href = K.safeHttpsUrl(p.url);
       if (href) {
-        card.append(el('a', { href, target: '_blank', rel: 'noopener noreferrer', style: 'font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase' },
+        actions.append(el('a', { class: 'perk-link', href, target: '_blank', rel: 'noopener noreferrer' },
           `${p.link_label || 'Visit ' + p.partner} →`));
       }
+      card.append(actions);
       return card;
     }));
   }

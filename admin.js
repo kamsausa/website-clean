@@ -325,6 +325,7 @@
     if (error) throw error;
     leaders = data || [];
     renderLeaders();
+    buildLeaderMemberSelect();
   }
   function renderLeaders() {
     const pending = leaders.filter((l) => l.status === 'pending').length;
@@ -368,7 +369,10 @@
   function buildLeaderMemberSelect() {
     const select = $('#addLeaderMember');
     const keep = select.value;
-    const active = members.filter((m) => m.membership_status === 'active').sort((a, b) => fullName(a).localeCompare(fullName(b)));
+    // Leave out anyone who already leads a chapter (or has a request waiting) — they're in the table above.
+    const leading = new Set(leaders.map((l) => l.member_id));
+    const active = members.filter((m) => m.membership_status === 'active' && !leading.has(m.id))
+      .sort((a, b) => fullName(a).localeCompare(fullName(b)));
     select.replaceChildren(el('option', { value: '' }, 'Choose an active member'),
       ...active.map((m) => el('option', { value: m.id }, `${fullName(m)} · ${m.regional_chapter || 'no chapter'}`)));
     select.value = keep;
