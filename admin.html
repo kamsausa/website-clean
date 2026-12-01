@@ -181,7 +181,6 @@
             <option value="pending">Awaiting review</option>
             <option value="lapsed">Lapsed (missed renewal)</option>
             <option value="inactive">Inactive</option>
-            <option value="rejected">Declined</option>
           </select></label>
         <label><span class="sr-only">Chapter</span><select id="fChapter"><option value="">All chapters</option></select></label>
         <button type="button" class="btn btn-secondary btn-small" id="clearFilters">Clear</button>
@@ -214,7 +213,6 @@
           <option value="pending">Pending (awaiting review)</option>
           <option value="active">Active</option>
           <option value="inactive">Inactive</option>
-          <option value="rejected">Declined</option>
         </select>
       </label>
       <div class="field">
@@ -234,7 +232,7 @@
 <dialog class="modal" id="declineDialog" aria-labelledby="declineTitle">
   <form class="modal-body" id="declineForm" novalidate>
     <div class="modal-head">
-      <div><p class="kicker" style="margin-bottom:10px">Decline application</p><h2 id="declineTitle">Decline</h2></div>
+      <div><p class="kicker" style="margin-bottom:10px">Reject application</p><h2 id="declineTitle">Reject</h2></div>
       <button type="button" class="modal-close" id="closeDecline" aria-label="Close">×</button>
     </div>
     <div id="declineMessage" class="message" hidden></div>
@@ -242,7 +240,7 @@
     <div class="stack">
       <label class="field"><span class="field-label">Reason</span>
         <select id="declineReason" required><option value="">Choose a reason</option></select></label>
-      <p class="hint" id="declineFixable" hidden style="margin:-6px 0 0">They can fix this themselves: the email includes an “Update my application” button, and they go back into the review queue when they resubmit.</p>
+      <p class="hint" id="declineFixable" hidden style="margin:-6px 0 0">The email invites them to apply again once they fix this.</p>
       <label class="field"><span class="field-label">Note to the applicant <span class="opt" id="declineNoteOpt">(optional)</span></span>
         <textarea id="declineNote" rows="3" maxlength="1000" placeholder="Added to the email as “Note from the board”."></textarea></label>
       <div class="field">
@@ -250,9 +248,10 @@
         <div class="email-preview" id="declinePreview"></div>
       </div>
     </div>
+    <p class="hint" style="margin:18px 0 0">Rejecting deletes their account and application. They can sign up again with the same email.</p>
     <div class="actions" style="margin-top:24px;justify-content:flex-end">
       <button type="button" class="btn btn-secondary" id="cancelDecline">Cancel</button>
-      <button type="submit" class="btn btn-primary" id="confirmDecline" style="background:var(--red)">Decline and send email</button>
+      <button type="submit" class="btn btn-primary" id="confirmDecline" style="background:var(--red)">Reject and send email</button>
     </div>
   </form>
 </dialog>

@@ -167,7 +167,6 @@
     $('#inactivePanel').hidden = showMembers || state.stage !== 'inactive';
     $('#lapsedPanel').hidden = showMembers || state.stage !== 'lapsed';
     renderRenewal();
-    renderDeclined();
 
     if (state.stage === 'pending') {
       $('#pendingHeading').textContent = m.first_name ? `You're all set, ${m.first_name}` : "You're all set";
@@ -185,44 +184,6 @@
       }
     }
   }
-
-  // A declined application: say why, and let them fix it when they can.
-  // Wording matches the email in api/member-status.js (reasons from public.kamsa_decline_reasons()).
-  const DECLINED = {
-    school_email: { fixable: true, reason: "Your application didn't include a valid school email ending in .edu. KAMSA uses it to confirm that members are current students or recent graduates.", next: 'Choose "Update my application", add your .edu school email, and resubmit. The board will review it again.' },
-    unverified_enrollment: { fixable: true, reason: "We weren't able to confirm your enrollment at the school listed on your application.", next: 'Choose "Update my application", check your school, graduation year, and .edu school email, and resubmit.' },
-    incomplete: { fixable: true, reason: "Some required information on your application was missing or didn't look accurate.", next: 'Choose "Update my application", review each field, and resubmit.' },
-    not_eligible: { reason: 'KAMSA membership is open to pre-medical students, medical students, and recent medical school graduates.' },
-    non_us: { reason: 'KAMSA membership is for students at schools in the United States.' },
-    duplicate: { reason: 'It looks like you already have a KAMSA account under another email address. Please log in with that email instead.' },
-    under_18: { reason: 'KAMSA membership is open to people who are 18 or older.' },
-    other: { reason: 'The national board shared the note below.' },
-  };
-  function renderDeclined() {
-    const m = state.member || {};
-    const declined = m.membership_status === 'rejected';
-    $('#declineInfo').hidden = !declined;
-    $('#inactiveText').hidden = declined;
-    $('#reopenApplication').hidden = true;
-    $('#inactiveTitle').textContent = declined ? "Your application wasn't approved" : "Your membership isn't active";
-    if (!declined) return;
-    const d = DECLINED[m.rejection_reason] || { reason: 'The national board was not able to approve your application.' };
-    $('#declineReasonText').textContent = d.reason;
-    $('#declineNoteText').hidden = !m.rejection_note;
-    $('#declineNoteText').textContent = m.rejection_note ? `Note from the board: ${m.rejection_note}` : '';
-    $('#declineNextText').replaceChildren(d.next || 'Questions, or think we got this wrong? Email ', d.next ? '' : el('a', { href: 'mailto:kamsa.usa@gmail.com' }, 'kamsa.usa@gmail.com'), d.next ? '' : '.');
-    $('#reopenApplication').hidden = !d.fixable;
-  }
-  $('#reopenApplication').addEventListener('click', async () => {
-    const btn = $('#reopenApplication');
-    K.setBusy(btn, true, 'Opening…');
-    const { error } = await sb.rpc('reopen_my_application');
-    if (error) {
-      K.setBusy(btn, false);
-      return K.showMessage(msg, K.friendlyError(error, 'Your application could not be reopened. Please email kamsa.usa@gmail.com.'), 'error');
-    }
-    K.go(K.pageForStage('needs_profile'));
-  });
 
   // Renewal date, reminder banner, and the lapsed page.
   function renderRenewal() {
