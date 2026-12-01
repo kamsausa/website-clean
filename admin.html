@@ -46,6 +46,8 @@
   .match-cell .combo { flex:1; }
   .aud-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:8px; }
   #oppDialog .modal-body { max-width:760px; }
+  .email-preview { margin-top:6px; padding:16px 18px; border-radius:14px; background:#f6f8fb; border:1px solid var(--line); font-size:13.5px; line-height:1.6; color:var(--text); white-space:pre-line; }
+  .email-preview strong { display:block; margin-bottom:6px; color:var(--navy); }
   .td-actions { display:flex; gap:8px; flex-wrap:wrap; }
   .empty-row td { color:var(--muted); text-align:center; padding:28px; }
   .detail-grid { display:grid; grid-template-columns:170px 1fr; gap:10px 18px; margin:0 0 24px; font-size:14.5px; }
@@ -179,7 +181,7 @@
             <option value="pending">Awaiting review</option>
             <option value="lapsed">Lapsed (missed renewal)</option>
             <option value="inactive">Inactive</option>
-            <option value="rejected">Rejected</option>
+            <option value="rejected">Declined</option>
           </select></label>
         <label><span class="sr-only">Chapter</span><select id="fChapter"><option value="">All chapters</option></select></label>
         <button type="button" class="btn btn-secondary btn-small" id="clearFilters">Clear</button>
@@ -212,7 +214,7 @@
           <option value="pending">Pending (awaiting review)</option>
           <option value="active">Active</option>
           <option value="inactive">Inactive</option>
-          <option value="rejected">Rejected</option>
+          <option value="rejected">Declined</option>
         </select>
       </label>
       <div class="field">
@@ -225,6 +227,32 @@
     <div class="actions" style="margin-top:24px;justify-content:flex-end">
       <button type="button" class="btn btn-secondary" id="cancelDetail">Cancel</button>
       <button type="submit" class="btn btn-primary" id="saveDetail">Save changes</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="modal" id="declineDialog" aria-labelledby="declineTitle">
+  <form class="modal-body" id="declineForm" novalidate>
+    <div class="modal-head">
+      <div><p class="kicker" style="margin-bottom:10px">Decline application</p><h2 id="declineTitle">Decline</h2></div>
+      <button type="button" class="modal-close" id="closeDecline" aria-label="Close">×</button>
+    </div>
+    <div id="declineMessage" class="message" hidden></div>
+    <p class="small muted" id="declineWho" style="margin:0 0 18px"></p>
+    <div class="stack">
+      <label class="field"><span class="field-label">Reason</span>
+        <select id="declineReason" required><option value="">Choose a reason</option></select></label>
+      <p class="hint" id="declineFixable" hidden style="margin:-6px 0 0">They can fix this themselves: the email includes an “Update my application” button, and they go back into the review queue when they resubmit.</p>
+      <label class="field"><span class="field-label">Note to the applicant <span class="opt" id="declineNoteOpt">(optional)</span></span>
+        <textarea id="declineNote" rows="3" maxlength="1000" placeholder="Added to the email as “Note from the board”."></textarea></label>
+      <div class="field">
+        <span class="field-label">Email they'll receive</span>
+        <div class="email-preview" id="declinePreview"></div>
+      </div>
+    </div>
+    <div class="actions" style="margin-top:24px;justify-content:flex-end">
+      <button type="button" class="btn btn-secondary" id="cancelDecline">Cancel</button>
+      <button type="submit" class="btn btn-primary" id="confirmDecline" style="background:var(--red)">Decline and send email</button>
     </div>
   </form>
 </dialog>

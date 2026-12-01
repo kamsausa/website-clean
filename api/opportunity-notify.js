@@ -7,6 +7,7 @@
 //   WEBHOOK_SECRET, BREVO_API_KEY, BREVO_SENDER_EMAIL, BOARD_NOTIFY_EMAIL, SITE_URL
 // The database keeps its copy of WEBHOOK_SECRET in Supabase Vault as "kamsa_webhook_secret".
 import crypto from 'node:crypto';
+import { boardRecipients } from './_lib/board.js';
 
 const BREVO = 'https://api.brevo.com/v3';
 
@@ -67,10 +68,11 @@ export default async function handler(req, res) {
   const email = clean(r.submitter_email, 254);
 
   try {
-    if (type === 'INSERT' && r.status === 'pending' && process.env.BOARD_NOTIFY_EMAIL) {
+    const board = type === 'INSERT' && r.status === 'pending' ? await boardRecipients() : [];
+    if (board.length) {
       await send({
         sender,
-        to: [{ email: process.env.BOARD_NOTIFY_EMAIL }],
+        to: board,
         replyTo: { email, name: who || undefined },
         subject: `New opportunity to review: ${title}`,
         textContent: [
