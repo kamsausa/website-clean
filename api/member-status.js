@@ -4,7 +4,7 @@
 //   • first approval            → emails the member (Brevo template) + adds them to the Brevo members list
 //   • renewal reminders         → renewal_notice set by the daily renewal job (due_soon / due / lapsed)
 //   • renewal completed         → renewed_at changed (self-renewal or board reactivation)
-//   • application declined   → emails the applicant the reason (and how to fix it, when they can)
+//   • application rejected   → emails the applicant the reason (their account is deleted right after)
 //   • list upkeep               → lapsed/deactivated members leave the Brevo members list; reactivated members rejoin
 //
 // Environment variables (Vercel → Project → Settings → Environment Variables):
@@ -63,23 +63,24 @@ const clean = (v, max = 120) => String(v ?? '').replace(/[\r\n\t]+/g, ' ').trim(
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const DAY = 86400000;
 
-// What a declined applicant is told, by reason. Codes match public.kamsa_decline_reasons();
-// "fixable" ones match public.kamsa_decline_fixable() and get an "Update my application" button.
+// What a rejected applicant is told, by reason. Codes match public.kamsa_decline_reasons().
+// Rejected applicants are deleted right after this email is queued, so "fixable" reasons
+// invite them to apply again from scratch.
 const DECLINE_COPY = {
   school_email: {
     fixable: true,
     reason: 'Your application did not include a valid school email address ending in .edu. KAMSA uses your school email to confirm that members are current students or recent graduates.',
-    next: 'You can fix this in a minute: log in, choose "Update my application", add your .edu school email, and resubmit. The board will review it again.',
+    next: 'You are welcome to apply again with your .edu school email. It only takes a few minutes.',
   },
   unverified_enrollment: {
     fixable: true,
     reason: 'We were not able to confirm your enrollment at the school listed on your application.',
-    next: 'Please log in, choose "Update my application", check your school, graduation year, and .edu school email, and resubmit. If anything needs explaining, reply to this email.',
+    next: 'You are welcome to apply again. Please double-check your school, graduation year, and .edu school email. If anything needs explaining, reply to this email.',
   },
   incomplete: {
     fixable: true,
     reason: 'Some required information on your application was missing or did not look accurate, such as your name, school, graduation year, or current status.',
-    next: 'Please log in, choose "Update my application", review each field, and resubmit. The board will review it again.',
+    next: 'You are welcome to apply again with complete, accurate information.',
   },
   not_eligible: {
     fixable: false,
@@ -93,7 +94,7 @@ const DECLINE_COPY = {
   },
   duplicate: {
     fixable: false,
-    reason: 'It looks like you already have a KAMSA account under another email address, so we closed this duplicate application.',
+    reason: 'It looks like you already have a KAMSA account under another email address, so we removed this duplicate application.',
     next: 'Please log in with the email you used before. If you no longer have access to it, reply to this email and we will help.',
   },
   under_18: {
@@ -269,12 +270,13 @@ export default async function handler(req, res) {
     }
   }
 
-  // 6. The board declined the application: tell the applicant why, and how to fix it when they can.
+  // 6. The board rejected the application (public.admin_reject_member): tell the applicant why.
+  //    Their account and application are deleted in the same step, so everything we need is in this payload.
   if (record.membership_status === 'rejected' && old?.membership_status !== 'rejected' && record.rejection_reason && email) {
     const copy = DECLINE_COPY[record.rejection_reason] || DECLINE_COPY.other;
     const note = clean(record.rejection_note, 1000);
     const paragraphs = [
-      'Thank you for applying to join the Korean American Medical Student Association. The national board reviewed your application and was not able to approve it at this time.',
+      'Thank you for applying to join the Korean American Medical Student Association. The national board reviewed your application and was not able to approve it, so it has been removed from our records.',
       copy.reason,
       ...(note ? [`Note from the board: ${note}`] : []),
       copy.next,
@@ -283,13 +285,13 @@ export default async function handler(req, res) {
       sender,
       to: [{ email, name: `${first} ${last}`.trim() || undefined }],
       replyTo: { email: 'kamsa.usa@gmail.com', name: 'KAMSA National Board' },
-      subject: copy.fixable ? 'Your KAMSA application needs an update' : 'About your KAMSA membership application',
+      subject: 'About your KAMSA membership application',
       ...renewalEmail({
         first,
-        heading: copy.fixable ? 'Your application needs an update' : 'About your membership application',
+        heading: 'About your membership application',
         paragraphs,
-        button: copy.fixable ? 'Update my application' : null,
-        url: `${site}/portal.html`,
+        button: copy.fixable ? 'Apply again' : null,
+        url: `${site}/signup.html`,
       }),
     }));
   }

@@ -21,7 +21,7 @@
     if (m.membership_status === 'inactive' && m.lapsed_at) return 'lapsed';
     return m.membership_status || 'pending';
   }
-  const STAGE_LABEL = { active: 'Active', pending: 'Awaiting review', lapsed: 'Lapsed', inactive: 'Inactive', rejected: 'Declined' };
+  const STAGE_LABEL = { active: 'Active', pending: 'Awaiting review', lapsed: 'Lapsed', inactive: 'Inactive', rejected: 'Rejected' };
 
   // Renewal column: the date, flagged when it's coming up or overdue.
   function renewalCell(m) {
@@ -78,7 +78,7 @@
     body.replaceChildren(...rows.map((m) => {
       const approve = el('button', { type: 'button', class: 'btn btn-primary btn-small' }, 'Approve');
       approve.addEventListener('click', () => setStatus(m, 'active', approve));
-      const decline = el('button', { type: 'button', class: 'btn btn-secondary btn-small' }, 'Decline');
+      const decline = el('button', { type: 'button', class: 'btn btn-secondary btn-small' }, 'Reject');
       decline.addEventListener('click', () => openDecline(m));
       const details = el('button', { type: 'button', class: 'btn btn-secondary btn-small' }, 'Details');
       details.addEventListener('click', () => openDetail(m));
@@ -494,18 +494,19 @@
 
 
   // ---------------------------------------------------------------------------
-  // Decline with a reason (the applicant gets an email; see api/member-status.js)
+  // Reject with a reason: the applicant gets an email (api/member-status.js), then their
+  // account and application are deleted (public.admin_reject_member).
   // ---------------------------------------------------------------------------
   const DECLINE = {
     school_email: { label: 'No valid .edu school email', fixable: true,
       reason: 'Your application did not include a valid school email address ending in .edu. KAMSA uses your school email to confirm that members are current students or recent graduates.',
-      next: 'You can fix this in a minute: log in, choose "Update my application", add your .edu school email, and resubmit. The board will review it again.' },
+      next: 'You are welcome to apply again with your .edu school email. It only takes a few minutes.' },
     unverified_enrollment: { label: "Couldn't verify enrollment at the listed school", fixable: true,
       reason: 'We were not able to confirm your enrollment at the school listed on your application.',
-      next: 'Please log in, choose "Update my application", check your school, graduation year, and .edu school email, and resubmit. If anything needs explaining, reply to this email.' },
+      next: 'You are welcome to apply again. Please double-check your school, graduation year, and .edu school email. If anything needs explaining, reply to this email.' },
     incomplete: { label: 'Missing or inaccurate information', fixable: true,
       reason: 'Some required information on your application was missing or did not look accurate, such as your name, school, graduation year, or current status.',
-      next: 'Please log in, choose "Update my application", review each field, and resubmit. The board will review it again.' },
+      next: 'You are welcome to apply again with complete, accurate information.' },
     not_eligible: { label: 'Not a pre-med, medical student, or recent graduate', fixable: false,
       reason: 'KAMSA membership is open to pre-medical students, medical students, and recent medical school graduates, and your application did not show that you are in one of these groups.',
       next: 'If your situation changes, or you think we got this wrong, reply to this email and we will take another look.' },
@@ -513,7 +514,7 @@
       reason: 'KAMSA membership is for students at schools in the United States, and the school on your application is outside the U.S.',
       next: 'If you think we got this wrong, reply to this email and we will take another look.' },
     duplicate: { label: 'Duplicate application (already has an account)', fixable: false,
-      reason: 'It looks like you already have a KAMSA account under another email address, so we closed this duplicate application.',
+      reason: 'It looks like you already have a KAMSA account under another email address, so we removed this duplicate application.',
       next: 'Please log in with the email you used before. If you no longer have access to it, reply to this email and we will help.' },
     under_18: { label: 'Under 18', fixable: false,
       reason: 'KAMSA membership is open to people who are 18 or older.',
@@ -542,17 +543,17 @@
     if (!d) { box.replaceChildren(el('span', { class: 'muted' }, 'Choose a reason to preview the email.')); return; }
     const first = (declining && declining.first_name) || 'there';
     box.replaceChildren(
-      el('strong', {}, d.fixable ? 'Subject: Your KAMSA application needs an update' : 'Subject: About your KAMSA membership application'),
+      el('strong', {}, 'Subject: About your KAMSA membership application'),
       [`Hi ${first},`, '',
-        'Thank you for applying to join the Korean American Medical Student Association. The national board reviewed your application and was not able to approve it at this time.', '',
+        'Thank you for applying to join the Korean American Medical Student Association. The national board reviewed your application and was not able to approve it, so it has been removed from our records.', '',
         d.reason, ...(note ? ['', `Note from the board: ${note}`] : []), '', d.next,
-        ...(d.fixable ? ['', '[ Update my application ]'] : [])].join('\n'));
+        ...(d.fixable ? ['', '[ Apply again ]'] : [])].join('\n'));
   }
   function openDecline(m) {
     declining = m;
     K.showMessage(declineMsg, '');
     K.clearInvalid($('#declineForm'));
-    $('#declineTitle').textContent = `Decline ${fullName(m)}`;
+    $('#declineTitle').textContent = `Reject ${fullName(m)}`;
     $('#declineWho').textContent = [m.personal_email, m.school_institution, m.school_email ? `School email: ${m.school_email}` : 'No school email'].filter(Boolean).join(' · ');
     $('#declineReason').value = suggestReason(m);
     $('#declineNote').value = '';
@@ -574,13 +575,17 @@
     if (!code) { K.markInvalid($('#declineReason'), 'Choose a reason.'); return; }
     if (code === 'other' && !note) { K.markInvalid($('#declineNote'), 'Explain the reason in a sentence.'); return; }
     const btn = $('#confirmDecline');
-    K.setBusy(btn, true, 'Declining…');
-    const { data, error } = await sb.rpc('admin_decline_member', { p_member_id: declining.id, p_reason: code, p_note: note || null });
+    if (!confirm(`Reject ${fullName(declining)}? They'll get the email shown, and their account and application will be deleted. This can't be undone.`)) return;
+    K.setBusy(btn, true, 'Rejecting…');
+    // Remove their profile photo first; once the account is gone nothing points to it.
+    if (declining.profile_image_path) await sb.storage.from('member-avatars').remove([declining.profile_image_path]);
+    const { error } = await sb.rpc('admin_reject_member', { p_member_id: declining.id, p_reason: code, p_note: note || null });
     K.setBusy(btn, false);
-    if (error) return K.showMessage(declineMsg, K.friendlyError(error, 'The application could not be declined.'), 'error');
+    if (error) return K.showMessage(declineMsg, K.friendlyError(error, 'The application could not be rejected.'), 'error');
     closeDecline();
-    replaceMember(data);
-    K.showMessage(msg, `Declined ${fullName(declining)}. They'll get an email explaining why${DECLINE[code].fixable ? ', with a link to update their application' : ''}.`, 'success');
+    members = members.filter((x) => x.id !== declining.id);
+    renderEverything();
+    K.showMessage(msg, `Rejected ${fullName(declining)}. They'll get an email explaining why${DECLINE[code].fixable ? ' and inviting them to apply again' : ''}, and their account has been deleted.`, 'success');
   });
 
   // ---------------------------------------------------------------------------
@@ -614,7 +619,6 @@
     addDetail(list, 'Signed up', fmtDate(m.created_at));
     addDetail(list, 'Profile completed', fmtDate(m.profile_completed_at));
     addDetail(list, 'Approved', fmtDate(m.approved_at));
-    if (m.membership_status === 'rejected') addDetail(list, 'Declined', [fmtDate(m.rejected_at), m.rejection_reason && DECLINE[m.rejection_reason] ? DECLINE[m.rejection_reason].label : '', m.rejection_note].filter(Boolean).join(' · ') || 'Yes');
     addDetail(list, 'Last renewed', m.renewed_at ? fmtDate(m.renewed_at) : '');
     const ri = K.renewalInfo(m);
     addDetail(list, 'Renewal', ri && m.approved_at ? (ri.phase === 'lapsed' ? `Lapsed ${fmtDate(m.lapsed_at)}` : fmtDate(ri.due)) : '');
