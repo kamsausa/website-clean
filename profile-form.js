@@ -56,7 +56,7 @@
         <label class="field" data-core-only>
           <span class="field-label">School email</span>
           <input id="pf-school-email" type="email" autocomplete="off" maxlength="254" placeholder="you@school.edu" required>
-          <p class="hint">Your school-issued email, used to confirm your status. Not shown in the directory. Alumni: use your current institution's email.</p>
+          <p class="hint" id="pf-school-email-hint">Your school-issued <strong>.edu</strong> email, used to confirm you're a current student or recent graduate. Applications without one can't be approved. Not shown in the directory.</p>
         </label>
       </div>
 
@@ -352,6 +352,7 @@
     }
 
     if (renewal) {
+      $('#pf-school-email-hint', container).textContent = 'Your school or institution email (alumni can use a hospital or work address). Not shown in the directory.';
       // Names stay locked; everything else can be brought up to date.
       [f.first, f.last].forEach((i) => { i.readOnly = true; });
       $('.row2', container).after(
@@ -454,7 +455,11 @@
           bad(f.year, `Enter a four-digit year between 1960 and ${now + 10}.`);
         }
         const se = f.schoolEmail.value.trim();
+        const isEdu = /^[^@\s]+@([a-z0-9-]+\.)+edu$/i.test(se);
         if (!K.isEmail(se)) bad(f.schoolEmail, 'Please enter your school email.');
+        // New applications need a .edu address; renewals accept any school or work email
+        // (alumni often move to hospital addresses).
+        else if (!renewal && !isEdu) bad(f.schoolEmail, 'Your school email must end in .edu (for example, you@school.edu). Personal emails like Gmail can\'t be used here.');
         if (!$('input[name="pf-status"]:checked', container)) {
           bad($('input[name="pf-status"]', container), 'Please choose your current status.');
         }

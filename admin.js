@@ -21,7 +21,7 @@
     if (m.membership_status === 'inactive' && m.lapsed_at) return 'lapsed';
     return m.membership_status || 'pending';
   }
-  const STAGE_LABEL = { active: 'Active', pending: 'Awaiting review', lapsed: 'Lapsed', inactive: 'Inactive', rejected: 'Rejected' };
+  const STAGE_LABEL = { active: 'Active', pending: 'Awaiting review', lapsed: 'Lapsed', inactive: 'Inactive', rejected: 'Declined' };
 
   // Renewal column: the date, flagged when it's coming up or overdue.
   function renewalCell(m) {
@@ -78,6 +78,8 @@
     body.replaceChildren(...rows.map((m) => {
       const approve = el('button', { type: 'button', class: 'btn btn-primary btn-small' }, 'Approve');
       approve.addEventListener('click', () => setStatus(m, 'active', approve));
+      const decline = el('button', { type: 'button', class: 'btn btn-secondary btn-small' }, 'Decline');
+      decline.addEventListener('click', () => openDecline(m));
       const details = el('button', { type: 'button', class: 'btn btn-secondary btn-small' }, 'Details');
       details.addEventListener('click', () => openDetail(m));
       return el('tr', {},
@@ -87,7 +89,7 @@
         el('td', {}, m.current_status || '—'),
         el('td', {}, m.regional_chapter || '—'),
         el('td', {}, fmtDate(m.profile_completed_at)),
-        el('td', {}, el('div', { class: 'row-actions' }, approve, details)));
+        el('td', {}, el('div', { class: 'row-actions' }, approve, decline, details)));
     }));
   }
 
@@ -490,6 +492,97 @@
     return data;
   }
 
+
+  // ---------------------------------------------------------------------------
+  // Decline with a reason (the applicant gets an email; see api/member-status.js)
+  // ---------------------------------------------------------------------------
+  const DECLINE = {
+    school_email: { label: 'No valid .edu school email', fixable: true,
+      reason: 'Your application did not include a valid school email address ending in .edu. KAMSA uses your school email to confirm that members are current students or recent graduates.',
+      next: 'You can fix this in a minute: log in, choose "Update my application", add your .edu school email, and resubmit. The board will review it again.' },
+    unverified_enrollment: { label: "Couldn't verify enrollment at the listed school", fixable: true,
+      reason: 'We were not able to confirm your enrollment at the school listed on your application.',
+      next: 'Please log in, choose "Update my application", check your school, graduation year, and .edu school email, and resubmit. If anything needs explaining, reply to this email.' },
+    incomplete: { label: 'Missing or inaccurate information', fixable: true,
+      reason: 'Some required information on your application was missing or did not look accurate, such as your name, school, graduation year, or current status.',
+      next: 'Please log in, choose "Update my application", review each field, and resubmit. The board will review it again.' },
+    not_eligible: { label: 'Not a pre-med, medical student, or recent graduate', fixable: false,
+      reason: 'KAMSA membership is open to pre-medical students, medical students, and recent medical school graduates, and your application did not show that you are in one of these groups.',
+      next: 'If your situation changes, or you think we got this wrong, reply to this email and we will take another look.' },
+    non_us: { label: 'School is outside the United States', fixable: false,
+      reason: 'KAMSA membership is for students at schools in the United States, and the school on your application is outside the U.S.',
+      next: 'If you think we got this wrong, reply to this email and we will take another look.' },
+    duplicate: { label: 'Duplicate application (already has an account)', fixable: false,
+      reason: 'It looks like you already have a KAMSA account under another email address, so we closed this duplicate application.',
+      next: 'Please log in with the email you used before. If you no longer have access to it, reply to this email and we will help.' },
+    under_18: { label: 'Under 18', fixable: false,
+      reason: 'KAMSA membership is open to people who are 18 or older.',
+      next: 'You are welcome to apply again once you turn 18.' },
+    other: { label: 'Other (explain in the note)', fixable: false,
+      reason: 'The board shared the reason below.',
+      next: 'If you have questions or think we got this wrong, reply to this email.' },
+  };
+  const ddialog = $('#declineDialog');
+  const declineMsg = $('#declineMessage');
+  let declining = null;
+  $('#declineReason').append(...Object.entries(DECLINE).map(([v, d]) => el('option', { value: v }, d.label)));
+
+  // Pre-select the reason when it's obvious from the application.
+  function suggestReason(m) {
+    const se = String(m.school_email || '').toLowerCase();
+    return /^[^@\s]+@([a-z0-9-]+\.)+edu$/.test(se) ? '' : 'school_email';
+  }
+  function renderDeclinePreview() {
+    const code = $('#declineReason').value;
+    const d = DECLINE[code];
+    const note = $('#declineNote').value.trim();
+    $('#declineFixable').hidden = !(d && d.fixable);
+    $('#declineNoteOpt').textContent = code === 'other' ? '(required)' : '(optional)';
+    const box = $('#declinePreview');
+    if (!d) { box.replaceChildren(el('span', { class: 'muted' }, 'Choose a reason to preview the email.')); return; }
+    const first = (declining && declining.first_name) || 'there';
+    box.replaceChildren(
+      el('strong', {}, d.fixable ? 'Subject: Your KAMSA application needs an update' : 'Subject: About your KAMSA membership application'),
+      [`Hi ${first},`, '',
+        'Thank you for applying to join the Korean American Medical Student Association. The national board reviewed your application and was not able to approve it at this time.', '',
+        d.reason, ...(note ? ['', `Note from the board: ${note}`] : []), '', d.next,
+        ...(d.fixable ? ['', '[ Update my application ]'] : [])].join('\n'));
+  }
+  function openDecline(m) {
+    declining = m;
+    K.showMessage(declineMsg, '');
+    K.clearInvalid($('#declineForm'));
+    $('#declineTitle').textContent = `Decline ${fullName(m)}`;
+    $('#declineWho').textContent = [m.personal_email, m.school_institution, m.school_email ? `School email: ${m.school_email}` : 'No school email'].filter(Boolean).join(' · ');
+    $('#declineReason').value = suggestReason(m);
+    $('#declineNote').value = '';
+    renderDeclinePreview();
+    if (typeof ddialog.showModal === 'function') ddialog.showModal(); else ddialog.setAttribute('open', '');
+    $('#declineReason').focus();
+  }
+  function closeDecline() { if (typeof ddialog.close === 'function') ddialog.close(); else ddialog.removeAttribute('open'); }
+  $('#declineReason').addEventListener('change', () => { K.clearInvalid($('#declineForm')); renderDeclinePreview(); });
+  $('#declineNote').addEventListener('input', () => { K.clearInvalid($('#declineForm')); renderDeclinePreview(); });
+  $('#closeDecline').addEventListener('click', closeDecline);
+  $('#cancelDecline').addEventListener('click', closeDecline);
+  ddialog.addEventListener('click', (e) => { if (e.target === ddialog) closeDecline(); });
+  $('#declineForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    K.clearInvalid($('#declineForm'));
+    const code = $('#declineReason').value;
+    const note = $('#declineNote').value.trim();
+    if (!code) { K.markInvalid($('#declineReason'), 'Choose a reason.'); return; }
+    if (code === 'other' && !note) { K.markInvalid($('#declineNote'), 'Explain the reason in a sentence.'); return; }
+    const btn = $('#confirmDecline');
+    K.setBusy(btn, true, 'Declining…');
+    const { data, error } = await sb.rpc('admin_decline_member', { p_member_id: declining.id, p_reason: code, p_note: note || null });
+    K.setBusy(btn, false);
+    if (error) return K.showMessage(declineMsg, K.friendlyError(error, 'The application could not be declined.'), 'error');
+    closeDecline();
+    replaceMember(data);
+    K.showMessage(msg, `Declined ${fullName(declining)}. They'll get an email explaining why${DECLINE[code].fixable ? ', with a link to update their application' : ''}.`, 'success');
+  });
+
   // ---------------------------------------------------------------------------
   // Detail dialog
   // ---------------------------------------------------------------------------
@@ -521,6 +614,7 @@
     addDetail(list, 'Signed up', fmtDate(m.created_at));
     addDetail(list, 'Profile completed', fmtDate(m.profile_completed_at));
     addDetail(list, 'Approved', fmtDate(m.approved_at));
+    if (m.membership_status === 'rejected') addDetail(list, 'Declined', [fmtDate(m.rejected_at), m.rejection_reason && DECLINE[m.rejection_reason] ? DECLINE[m.rejection_reason].label : '', m.rejection_note].filter(Boolean).join(' · ') || 'Yes');
     addDetail(list, 'Last renewed', m.renewed_at ? fmtDate(m.renewed_at) : '');
     const ri = K.renewalInfo(m);
     addDetail(list, 'Renewal', ri && m.approved_at ? (ri.phase === 'lapsed' ? `Lapsed ${fmtDate(m.lapsed_at)}` : fmtDate(ri.due)) : '');

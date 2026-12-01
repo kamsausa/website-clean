@@ -4,6 +4,7 @@
 //   • first approval            → emails the member (Brevo template) + adds them to the Brevo members list
 //   • renewal reminders         → renewal_notice set by the daily renewal job (due_soon / due / lapsed)
 //   • renewal completed         → renewed_at changed (self-renewal or board reactivation)
+//   • application declined   → emails the applicant the reason (and how to fix it, when they can)
 //   • list upkeep               → lapsed/deactivated members leave the Brevo members list; reactivated members rejoin
 //
 // Environment variables (Vercel → Project → Settings → Environment Variables):
@@ -12,9 +13,11 @@
 //   BREVO_SENDER_EMAIL      verified Brevo sender, e.g. no-reply@kamsaus.org
 //   BREVO_TEMPLATE_APPROVED numeric ID of the "Membership approved" template in Brevo
 //   BREVO_LIST_MEMBERS      numeric ID of the "KAMSA Members" contact list in Brevo
-//   BOARD_NOTIFY_EMAIL      where new-application alerts go, e.g. kamsa.usa@gmail.com
+//   BOARD_NOTIFY_EMAIL      extra address(es) for new-application alerts, comma-separated, e.g. kamsa.usa@gmail.com.
+//                           Every admin in Supabase (public.admins) also gets them — see api/_lib/board.js.
 //   SITE_URL                https://kamsaus.org
 import crypto from 'node:crypto';
+import { boardRecipients } from './_lib/board.js';
 
 const BREVO = 'https://api.brevo.com/v3';
 
@@ -59,6 +62,51 @@ async function brevoRemoveFromList(listId, email) {
 const clean = (v, max = 120) => String(v ?? '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, max);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const DAY = 86400000;
+
+// What a declined applicant is told, by reason. Codes match public.kamsa_decline_reasons();
+// "fixable" ones match public.kamsa_decline_fixable() and get an "Update my application" button.
+const DECLINE_COPY = {
+  school_email: {
+    fixable: true,
+    reason: 'Your application did not include a valid school email address ending in .edu. KAMSA uses your school email to confirm that members are current students or recent graduates.',
+    next: 'You can fix this in a minute: log in, choose "Update my application", add your .edu school email, and resubmit. The board will review it again.',
+  },
+  unverified_enrollment: {
+    fixable: true,
+    reason: 'We were not able to confirm your enrollment at the school listed on your application.',
+    next: 'Please log in, choose "Update my application", check your school, graduation year, and .edu school email, and resubmit. If anything needs explaining, reply to this email.',
+  },
+  incomplete: {
+    fixable: true,
+    reason: 'Some required information on your application was missing or did not look accurate, such as your name, school, graduation year, or current status.',
+    next: 'Please log in, choose "Update my application", review each field, and resubmit. The board will review it again.',
+  },
+  not_eligible: {
+    fixable: false,
+    reason: 'KAMSA membership is open to pre-medical students, medical students, and recent medical school graduates, and your application did not show that you are in one of these groups.',
+    next: 'If your situation changes, or you think we got this wrong, reply to this email and we will take another look.',
+  },
+  non_us: {
+    fixable: false,
+    reason: 'KAMSA membership is for students at schools in the United States, and the school on your application is outside the U.S.',
+    next: 'If you think we got this wrong, reply to this email and we will take another look.',
+  },
+  duplicate: {
+    fixable: false,
+    reason: 'It looks like you already have a KAMSA account under another email address, so we closed this duplicate application.',
+    next: 'Please log in with the email you used before. If you no longer have access to it, reply to this email and we will help.',
+  },
+  under_18: {
+    fixable: false,
+    reason: 'KAMSA membership is open to people who are 18 or older.',
+    next: 'You are welcome to apply again once you turn 18.',
+  },
+  other: {
+    fixable: false,
+    reason: 'The board shared the reason below.',
+    next: 'If you have questions or think we got this wrong, reply to this email.',
+  },
+};
 const longDate = (d) => d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/New_York' });
 
 // Simple branded email body for renewal messages.
@@ -97,10 +145,11 @@ export default async function handler(req, res) {
   const tasks = [];
 
   // 1. A new profile is ready for board review.
-  if (!old?.profile_completed_at && record.profile_completed_at && process.env.BOARD_NOTIFY_EMAIL) {
-    tasks.push(brevo('/smtp/email', {
+  if (!old?.profile_completed_at && record.profile_completed_at && record.membership_status === 'pending') {
+    const board = await boardRecipients();
+    if (board.length) tasks.push(brevo('/smtp/email', {
       sender,
-      to: [{ email: process.env.BOARD_NOTIFY_EMAIL }],
+      to: board,
       subject: `New KAMSA member to review: ${first} ${last}`.trim(),
       textContent: [
         `${first} ${last} finished their profile and is waiting for approval.`,
@@ -110,6 +159,7 @@ export default async function handler(req, res) {
         `Status: ${clean(record.current_status, 40)}`,
         `Chapter: ${clean(record.regional_chapter, 40) || 'none'}`,
         `Email: ${email}`,
+        `School email: ${clean(record.school_email, 254) || 'none'}`,
         `Membership ID: ${clean(record.membership_id, 40)}`,
         '',
         `Review it in the admin page: ${site}/admin.html`,
@@ -217,6 +267,31 @@ export default async function handler(req, res) {
         updateEnabled: true,
       }));
     }
+  }
+
+  // 6. The board declined the application: tell the applicant why, and how to fix it when they can.
+  if (record.membership_status === 'rejected' && old?.membership_status !== 'rejected' && record.rejection_reason && email) {
+    const copy = DECLINE_COPY[record.rejection_reason] || DECLINE_COPY.other;
+    const note = clean(record.rejection_note, 1000);
+    const paragraphs = [
+      'Thank you for applying to join the Korean American Medical Student Association. The national board reviewed your application and was not able to approve it at this time.',
+      copy.reason,
+      ...(note ? [`Note from the board: ${note}`] : []),
+      copy.next,
+    ];
+    tasks.push(brevo('/smtp/email', {
+      sender,
+      to: [{ email, name: `${first} ${last}`.trim() || undefined }],
+      replyTo: { email: 'kamsa.usa@gmail.com', name: 'KAMSA National Board' },
+      subject: copy.fixable ? 'Your KAMSA application needs an update' : 'About your KAMSA membership application',
+      ...renewalEmail({
+        first,
+        heading: copy.fixable ? 'Your application needs an update' : 'About your membership application',
+        paragraphs,
+        button: copy.fixable ? 'Update my application' : null,
+        url: `${site}/portal.html`,
+      }),
+    }));
   }
 
   const results = await Promise.allSettled(tasks);
