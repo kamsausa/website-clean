@@ -705,6 +705,20 @@
     const state = await K.getState({ verify: true });
     if (state.stage === 'signed_out' || state.stage === 'unconfirmed') return K.go(K.pageForStage(state.stage));
     $('#loading').hidden = true;
+    if (!state.isAdmin && state.isOppReviewer) {
+      // Opportunity reviewers only see the Opportunities Database; the database blocks everything else too.
+      document.querySelectorAll('[data-admin-only]').forEach((n) => n.remove());
+      $('#adminTitle').textContent = 'Opportunities Review';
+      $('#adminLede').textContent = 'Review submitted opportunities and manage the listings members see.';
+      document.title = 'Opportunities Review | KAMSA';
+      try {
+        await loadOpps();
+        $('#adminArea').hidden = false;
+      } catch (err) {
+        K.showMessage(msg, K.friendlyError(err, 'Opportunities could not be loaded. Please refresh the page.'), 'error');
+      }
+      return;
+    }
     if (!state.isAdmin) {
       K.showMessage(msg, 'This page is for KAMSA national board admins only.', 'error');
       return;

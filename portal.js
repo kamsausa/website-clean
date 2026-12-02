@@ -159,7 +159,8 @@
     const m = state.member || {};
     $('#loading').hidden = true;
     $('#openProfile').hidden = false;
-    $('#adminLink').hidden = !state.isAdmin;
+    $('#adminLink').hidden = !(state.isAdmin || state.isOppReviewer);
+    if (!state.isAdmin && state.isOppReviewer) $('#adminLink').textContent = 'Review opportunities';
     $('#chapterLink').hidden = !(state.isAdmin || (state.stage === 'active' && (state.chapterLeader || []).some((l) => l.status === 'approved')));
     $$('[data-membership-id]').forEach((n) => { n.textContent = m.membership_id || 'being assigned'; });
     $('#emailPrefState').textContent = m.national_emails === false ? 'Off' : 'On';

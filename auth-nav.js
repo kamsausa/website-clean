@@ -110,6 +110,7 @@
       menu.append(menuLink('Member portal', LINKS.portal, false));
       if (state.isLeader || state.isAdmin) menu.append(menuLink('Chapter portal', LINKS.chapterPortal, false));
       if (state.isAdmin) menu.append(menuLink('Admin', LINKS.admin, true));
+      else if (state.isOppReviewer) menu.append(menuLink('Review opportunities', LINKS.admin, true));
       menu.append(document.createElement('hr'));
       const out = document.createElement('button');
       out.type = 'button';
@@ -188,11 +189,12 @@
     const ticket = ++latestRender;
     try {
       const { data: { session } } = await supabaseClient.auth.getSession();
-      const state = { signedIn: Boolean(session), isAdmin: false, isLeader: false, firstName: '' };
+      const state = { signedIn: Boolean(session), isAdmin: false, isOppReviewer: false, isLeader: false, firstName: '' };
       if (session) {
         const { data, error } = await supabaseClient.rpc('get_my_membership');
         if (!error && data) {
           state.isAdmin = data.is_admin === true;
+          state.isOppReviewer = state.isAdmin || data.is_opportunity_reviewer === true;
           state.isLeader = data.member && data.member.membership_status === 'active'
             && Array.isArray(data.chapter_leader) && data.chapter_leader.some((l) => l.status === 'approved');
           state.firstName = ((data.member && data.member.first_name) || '').trim();
