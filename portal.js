@@ -49,7 +49,7 @@
   async function loadPerks() {
     const grid = $('#perkGrid');
     const { data, error } = await sb.from('partner_perks')
-      .select('partner, description, code, url, link_label, logo_path')
+      .select('*')
       .eq('is_active', true)
       .order('sort_order', { ascending: true });
     if (error) {
@@ -66,7 +66,10 @@
       const logo = el('div', { class: 'perk-logo' }, logoPath
         ? el('img', { src: logoPath, alt: `${p.partner} logo`, loading: 'lazy' })
         : el('span', { class: 'perk-wordmark' }, p.partner));
-      const card = el('article', { class: 'perk' }, logo, el('h3', {}, p.partner), el('p', {}, p.description));
+      const card = el('article', { class: 'perk' }, logo);
+      if (p.highlight) card.append(el('span', { class: 'perk-deal' }, p.highlight));
+      card.append(el('h3', {}, p.partner), el('p', {}, p.description));
+      if (p.note) card.append(el('p', { class: 'perk-note' }, p.note));
       // Code and link sit together at the bottom so every card's button lines up.
       const actions = el('div', { class: 'perk-actions' });
       if (p.code) {
