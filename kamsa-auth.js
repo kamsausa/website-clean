@@ -92,6 +92,7 @@
 
     const member = data.member || null;
     const isAdmin = data.is_admin === true;
+    const isOppReviewer = isAdmin || data.is_opportunity_reviewer === true;
     let stage;
     if (!member || !member.profile_completed_at) stage = 'needs_profile';
     else if (member.membership_status === 'active') stage = 'active';
@@ -100,7 +101,7 @@
     else stage = 'inactive';
 
     const chapterLeader = Array.isArray(data.chapter_leader) ? data.chapter_leader : [];
-    return { stage, user, member, isAdmin, chapterLeader };
+    return { stage, user, member, isAdmin, isOppReviewer, chapterLeader };
   }
 
   // ---------------------------------------------------------------------------

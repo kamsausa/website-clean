@@ -68,7 +68,7 @@ export default async function handler(req, res) {
   const email = clean(r.submitter_email, 254);
 
   try {
-    const board = type === 'INSERT' && r.status === 'pending' ? await boardRecipients() : [];
+    const board = type === 'INSERT' && r.status === 'pending' ? await boardRecipients('opportunities') : [];
     if (board.length) {
       await send({
         sender,

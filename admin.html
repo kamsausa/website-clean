@@ -74,21 +74,21 @@
 
 <main class="wrap wide" id="main">
   <p class="kicker">Administration</p>
-  <h1 class="title">Member Management</h1>
-  <p class="lede" style="margin-bottom:0">Review new members, approve or deactivate memberships, and look up member records.</p>
+  <h1 class="title" id="adminTitle">Member Management</h1>
+  <p class="lede" id="adminLede" style="margin-bottom:0">Review new members, approve or deactivate memberships, and look up member records.</p>
 
   <div id="message" class="message" hidden style="margin-top:24px"></div>
-  <div class="loading" id="loading"><span class="spinner" aria-hidden="true"></span>Loading members…</div>
+  <div class="loading" id="loading"><span class="spinner" aria-hidden="true"></span>Loading…</div>
 
   <div id="adminArea" hidden>
-    <div class="stats">
+    <div class="stats" data-admin-only>
       <div class="stat"><span>Active</span><strong id="statActive">0</strong><small>approved members</small></div>
       <div class="stat"><span>Awaiting review</span><strong id="statReview">0</strong><small>profile done, needs approval</small></div>
       <div class="stat"><span>Directory opt-in</span><strong id="statDirectory">0</strong><small>active and listed</small></div>
       <div class="stat"><span>Renewals due</span><strong id="statRenewal">0</strong><small>window open or overdue</small></div>
     </div>
 
-    <section aria-labelledby="reviewTitle">
+    <section aria-labelledby="reviewTitle" data-admin-only>
       <div class="section-head">
         <h2 id="reviewTitle">Awaiting review</h2>
         <span class="count" id="reviewCount"></span>
@@ -103,7 +103,7 @@
 
     <section aria-labelledby="oppTitle">
       <div class="section-head">
-        <h2 id="oppTitle">Opportunities</h2>
+        <h2 id="oppTitle">Opportunities Database</h2>
         <div class="actions" style="gap:12px">
           <span class="count" id="oppCount"></span>
           <a class="btn-link" href="opportunities.html" target="_blank" rel="noopener">Member view ↗</a>
@@ -130,7 +130,7 @@
       </div>
     </section>
 
-    <section aria-labelledby="leadTitle">
+    <section aria-labelledby="leadTitle" data-admin-only>
       <div class="section-head">
         <h2 id="leadTitle">Chapter leaders</h2>
         <span class="count" id="leadCount"></span>
@@ -151,7 +151,7 @@
       </form>
     </section>
 
-    <section aria-labelledby="schoolTitle">
+    <section aria-labelledby="schoolTitle" data-admin-only>
       <div class="section-head">
         <h2 id="schoolTitle">Schools to match</h2>
         <span class="count" id="schoolCount"></span>
@@ -165,7 +165,7 @@
       </div>
     </section>
 
-    <section aria-labelledby="allTitle">
+    <section aria-labelledby="allTitle" data-admin-only>
       <div class="section-head">
         <h2 id="allTitle">All members</h2>
         <div class="actions" style="gap:12px">
