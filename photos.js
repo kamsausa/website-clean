@@ -18,28 +18,28 @@
   const VOLUNTEERS = { file: 'home-03.jpg', alt: 'KAMSA members volunteering at a health screening', focus: '50% 50%' };
   const WHITE_COATS = { file: 'home-04.jpg', alt: 'KAMSA members in white coats at the KAMA 51st Scientific Convention', focus: '45% 80%' };
   const BOSTON = { file: 'home-05.jpg', alt: 'KAMSA members at the KAMA 51st Scientific Convention in Boston', focus: '50% 60%' };
-  const GATHERING = { file: 'home-06.jpg', alt: 'KAMSA members at a chapter gathering', focus: '50% 50%' };
-  const ROOFTOP = { file: 'home-07.jpg', alt: 'KAMSA members on a rooftop at sunset', focus: '50% 80%' };
+  const CHICAGO = { file: 'home-chicago-welcome.jpg', alt: 'KAMSA members at a Chicago welcome event on a rooftop at night', focus: '50% 62%' };
+  const COMMUNITY = { file: 'home-community-event.jpg', alt: 'A KAMSA member in a white coat talking with a visitor at an outdoor community event', focus: '60% 40%' };
+  const HEALTH_FAIR = { file: 'home-nynj-health-fair.jpg', alt: 'KAMSA members with KAMPANY and NYKNA at a New York and New Jersey health fair', focus: '50% 40%' };
   const BOOTH = { file: 'conference-booth.jpg', alt: 'KAMSA members at a conference table', focus: '60% 50%' };
   const FIVE = { file: 'group-of-five.jpg', alt: 'Five people with conference badges, arms around each other', focus: '35% 50%' };
-  const SCREENING = { file: 'health-screening.jpg', alt: 'Volunteers at a community health screening table', focus: '20% 50%' };
   const EMPTY = { file: '', alt: '' };
 
   // The wide row of photos on the home page. Add as many as you like.
-  const STRIP = [BOSTON, VOLUNTEERS, GATHERING, CONFERENCE, WHITE_COATS, ROOFTOP];
+  const STRIP = [BOSTON, COMMUNITY, CHICAGO, VOLUNTEERS, HEALTH_FAIR, CONFERENCE, WHITE_COATS];
 
   const PHOTOS = {
     // Home page
     'home-hero-1': TALKING,
     'home-hero-2': { ...VOLUNTEERS, focus: '70% 50%' },
     'home-hero-3': CONFERENCE,
-    'home-hero-4': SCREENING,
+    'home-hero-4': COMMUNITY,
     'home-research-1': BOOTH,
     'home-research-2': EMPTY,
     'home-research-3': { ...VOLUNTEERS, focus: '40% 60%' },
     'join-1': WHITE_COATS,
     'join-2': FIVE,
-    'join-3': { ...GATHERING, focus: '30% 50%' },
+    'join-3': { ...CHICAGO, focus: '42% 62%' },
     // Inside the letters A, M, and A at the bottom of the home page
     'footer-1': { ...CONFERENCE, focus: '50% 80%' },
     'footer-2': { ...BOSTON, focus: '50% 75%' },
@@ -49,15 +49,15 @@
     'research-hero-1': BOSTON,
     'research-hero-2': BOOTH,
     'research-hero-3': TALKING,
-    'research-hero-4': GATHERING,
+    'research-hero-4': CHICAGO,
     'research-band-1': EMPTY,
     'research-band-2': EMPTY,
     'research-band-3': EMPTY,
 
     // Advocacy page
-    'advocacy-hero-1': VOLUNTEERS,
-    'advocacy-hero-2': SCREENING,
-    'advocacy-hero-3': WHITE_COATS,
+    'advocacy-hero-1': COMMUNITY,
+    'advocacy-hero-2': VOLUNTEERS,
+    'advocacy-hero-3': HEALTH_FAIR,
     'advocacy-hero-4': TALKING,
     'advocacy-band-1': EMPTY,
     'advocacy-band-2': EMPTY,
@@ -71,8 +71,8 @@
     'partners-2': BOOTH,
     'partners-3': TALKING,
     'membership-1': CONFERENCE,
-    'membership-2': GATHERING,
-    'membership-3': ROOFTOP,
+    'membership-2': CHICAGO,
+    'membership-3': COMMUNITY,
 
     // Chapter pages. Each chapter has three spots: "chapter-<name>-1", "-2", and "-3".
     // <name> is the last part of that chapter's address, such as texas or southern-california.
