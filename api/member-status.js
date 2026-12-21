@@ -69,13 +69,13 @@ const DAY = 86400000;
 const DECLINE_COPY = {
   school_email: {
     fixable: true,
-    reason: 'Your application did not include a valid school email address ending in .edu. KAMSA uses your school email to confirm that members are current students or recent graduates.',
-    next: 'You are welcome to apply again with your .edu school email. It only takes a few minutes.',
+    reason: 'Your application did not include a valid school email address ending in .edu or .org. KAMSA uses your school email to confirm that members are current students or recent graduates.',
+    next: 'You are welcome to apply again with your .edu or .org school email. It only takes a few minutes.',
   },
   unverified_enrollment: {
     fixable: true,
     reason: 'We were not able to confirm your enrollment at the school listed on your application.',
-    next: 'You are welcome to apply again. Please double-check your school, graduation year, and .edu school email. If anything needs explaining, reply to this email.',
+    next: 'You are welcome to apply again. Please double-check your school, graduation year, and school email. If anything needs explaining, reply to this email.',
   },
   incomplete: {
     fixable: true,

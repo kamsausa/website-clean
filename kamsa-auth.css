@@ -108,8 +108,16 @@ input[type="text"], input[type="email"], input[type="password"], input[type="url
   width: 100%; padding: 14px 16px; border-radius: var(--radius); border: 1.5px solid var(--field-line);
   background: #fff; font: inherit; font-size: 15px; color: var(--navy);
 }
+/* Own arrow, so it sits clear of the right edge (browsers pin the built-in one to it). */
+select {
+  appearance: none; -webkit-appearance: none; padding-right: 44px; text-overflow: ellipsis;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235c7291' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 18px center / 14px;
+}
+/* Filter dropdowns read lighter than form fields; the open list stays dark. */
+.filters select, .admin-filters select, .od-select { color: var(--muted); }
+select option { color: var(--navy); }
 input:focus, select:focus, textarea:focus { border-color: var(--red); outline: none; box-shadow: 0 0 0 3px rgba(200, 16, 46, .1); }
-input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--red); background: var(--err-bg); }
+input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--red); background-color: var(--err-bg); }
 input[readonly] { background: #f7f9fc; color: var(--muted); }
 .field-error { margin: 0; font-size: 13px; color: var(--err); }
 .pw-wrap { position: relative; }
@@ -196,6 +204,7 @@ legend { padding: 0; margin: 0 0 10px; }
 /* Portal */
 .filters { display: grid; grid-template-columns: 2fr repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
 .filters select, .filters input { padding: 12px 14px; font-size: 14px; }
+.filters select { padding-right: 44px; }
 .dir-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; min-height: 32px; }
 .dir-count { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .dir-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }

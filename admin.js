@@ -502,12 +502,12 @@
   // account and application are deleted (public.admin_reject_member).
   // ---------------------------------------------------------------------------
   const DECLINE = {
-    school_email: { label: 'No valid .edu school email', fixable: true,
-      reason: 'Your application did not include a valid school email address ending in .edu. KAMSA uses your school email to confirm that members are current students or recent graduates.',
-      next: 'You are welcome to apply again with your .edu school email. It only takes a few minutes.' },
+    school_email: { label: 'No valid school email (.edu or .org)', fixable: true,
+      reason: 'Your application did not include a valid school email address ending in .edu or .org. KAMSA uses your school email to confirm that members are current students or recent graduates.',
+      next: 'You are welcome to apply again with your .edu or .org school email. It only takes a few minutes.' },
     unverified_enrollment: { label: "Couldn't verify enrollment at the listed school", fixable: true,
       reason: 'We were not able to confirm your enrollment at the school listed on your application.',
-      next: 'You are welcome to apply again. Please double-check your school, graduation year, and .edu school email. If anything needs explaining, reply to this email.' },
+      next: 'You are welcome to apply again. Please double-check your school, graduation year, and school email. If anything needs explaining, reply to this email.' },
     incomplete: { label: 'Missing or inaccurate information', fixable: true,
       reason: 'Some required information on your application was missing or did not look accurate, such as your name, school, graduation year, or current status.',
       next: 'You are welcome to apply again with complete, accurate information.' },
@@ -535,7 +535,7 @@
   // Pre-select the reason when it's obvious from the application.
   function suggestReason(m) {
     const se = String(m.school_email || '').toLowerCase();
-    return /^[^@\s]+@([a-z0-9-]+\.)+edu$/.test(se) ? '' : 'school_email';
+    return /^[^@\s]+@([a-z0-9-]+\.)+(edu|org)$/.test(se) ? '' : 'school_email';
   }
   function renderDeclinePreview() {
     const code = $('#declineReason').value;
