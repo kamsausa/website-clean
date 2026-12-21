@@ -7,13 +7,13 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
 <meta name="description" content="KAMSA Member Portal — directory and partner perks.">
-<meta name="theme-color" content="#0b2545">
+<meta name="theme-color" content="#003087">
 <title>Member Portal | KAMSA</title>
 <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&amp;family=Gothic+A1:wght@500;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="kamsa-auth.css">
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js" integrity="sha384-BWcjm9OdFth9TbhCxZPdm+gAOUMAzQy9nmTs12ioXdCcbVnJaPMn+fMUoQCLt60R" crossorigin="anonymous"></script>
 <script defer src="supabase.js"></script>
@@ -48,9 +48,9 @@
       <li class="current" aria-current="step">Board review</li>
     </ol>
     <div class="card">
-      <p style="margin:0 0 12px;font-size:17px;line-height:1.6;color:var(--text)">Thanks for joining. A member of the national board reviews every new profile, usually within a few days. We'll email <span class="email-pill" id="pendingEmail"></span> as soon as you're approved, and the directory and partner perks will unlock here.</p>
-      <p style="margin:0 0 12px;font-size:15px;line-height:1.6;color:var(--soft)" id="pendingChapter"></p>
-      <p style="margin:0 0 22px;font-size:15px;line-height:1.6;color:var(--soft)">Your membership ID: <span class="email-pill" data-membership-id></span></p>
+      <p style="margin:0 0 12px;font-size:18.5px;line-height:1.6;color:var(--text)">Thanks for joining. A member of the national board reviews every new profile, usually within a few days. We'll email <span class="email-pill" id="pendingEmail"></span> as soon as you're approved, and the directory and partner perks will unlock here.</p>
+      <p style="margin:0 0 12px;font-size:16.5px;line-height:1.6;color:var(--soft)" id="pendingChapter"></p>
+      <p style="margin:0 0 22px;font-size:16.5px;line-height:1.6;color:var(--soft)">Your membership ID: <span class="email-pill" data-membership-id></span></p>
       <div class="actions">
         <button type="button" class="btn btn-secondary" data-open-profile>Review or edit my profile</button>
         <a class="btn-link" href="index.html#connect">Join our Discord and Kakao while you wait</a>
@@ -63,8 +63,8 @@
     <p class="kicker">Membership renewal</p>
     <h1 class="title" id="lapsedHeading">Your membership has lapsed</h1>
     <div class="card">
-      <p style="margin:0 0 12px;font-size:17px;line-height:1.6;color:var(--text)" id="lapsedText">KAMSA memberships renew once a year. Renew now to get the directory, member resources, and partner perks back right away.</p>
-      <p style="margin:0 0 22px;font-size:15px;line-height:1.6;color:var(--soft)">Renewing is free and takes a minute: confirm your details and update anything that has changed. Your membership ID stays the same: <span class="email-pill" data-membership-id></span></p>
+      <p style="margin:0 0 12px;font-size:18.5px;line-height:1.6;color:var(--text)" id="lapsedText">KAMSA memberships renew once a year. Renew now to get the directory, member resources, and partner perks back right away.</p>
+      <p style="margin:0 0 22px;font-size:16.5px;line-height:1.6;color:var(--soft)">Renewing is free and takes a minute: confirm your details and update anything that has changed. Your membership ID stays the same: <span class="email-pill" data-membership-id></span></p>
       <div class="actions">
         <button type="button" class="btn btn-primary" data-open-renewal>Renew my membership</button>
       </div>
@@ -76,7 +76,7 @@
     <p class="kicker">Membership</p>
     <h1 class="title">Your membership isn't active</h1>
     <div class="card">
-      <p style="margin:0 0 18px;font-size:16.5px;line-height:1.6;color:var(--text)">Your account is signed in, but your membership is currently inactive. If you think this is a mistake, email <a href="mailto:kamsa.usa@gmail.com">kamsa.usa@gmail.com</a> and we'll sort it out.</p>
+      <p style="margin:0 0 18px;font-size:18px;line-height:1.6;color:var(--text)">Your account is signed in, but your membership is currently inactive. If you think this is a mistake, email <a href="mailto:kamsa.usa@gmail.com">kamsa.usa@gmail.com</a> and we'll sort it out.</p>
       <button type="button" class="btn btn-secondary" data-open-profile>View my profile</button>
     </div>
   </section>
@@ -131,7 +131,7 @@
       <button type="button" class="modal-close" id="closeProfile" aria-label="Close">×</button>
     </div>
     <div id="profileMessage" class="message" hidden></div>
-    <p class="hint" id="renewIntro" hidden style="margin:0 0 18px;font-size:15px">Please check that everything is still right, especially your <strong>status</strong>, <strong>school</strong>, and <strong>graduation year</strong> if you've moved on (for example, from pre-med to medical school). Your membership then renews for another year.</p>
+    <p class="hint" id="renewIntro" hidden style="margin:0 0 18px;font-size:16.5px">Please check that everything is still right, especially your <strong>status</strong>, <strong>school</strong>, and <strong>graduation year</strong> if you've moved on (for example, from pre-med to medical school). Your membership then renews for another year.</p>
     <div id="profileFields"></div>
     <div class="actions" style="margin-top:26px;justify-content:flex-end">
       <button type="button" class="btn btn-secondary" id="cancelProfile">Cancel</button>

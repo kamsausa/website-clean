@@ -39,11 +39,11 @@
       .kamsa-acct { position: relative; display: inline-flex; font-family: inherit; }
       .kamsa-acct-btn {
         display: inline-flex; align-items: center; gap: 8px; padding: 7px 10px 7px 7px;
-        border: 0; border-radius: 999px; background: transparent; cursor: pointer;
-        font: inherit; font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none;
-        color: #0b2545; white-space: nowrap;
+        border: 0; background: transparent; cursor: pointer;
+        font: inherit; font-size:15.5px; font-weight: 600; letter-spacing: 0; text-transform: none;
+        color: #003087; white-space: nowrap;
       }
-      .kamsa-acct-btn:hover, .kamsa-acct-btn[aria-expanded="true"] { background: rgba(11,37,69,.06); }
+      .kamsa-acct-btn:hover, .kamsa-acct-btn[aria-expanded="true"] { background: rgba(0,48,135,.06); }
       .kamsa-acct-btn:focus-visible { outline: 2px solid #c8102e; outline-offset: 2px; }
       .kamsa-acct-btn svg { flex: 0 0 auto; }
       .kamsa-acct-name { max-width: 12ch; overflow: hidden; text-overflow: ellipsis; }
@@ -51,20 +51,20 @@
       .kamsa-acct-btn[aria-expanded="true"] .kamsa-acct-chev { transform: rotate(180deg); }
       .kamsa-acct-menu {
         position: fixed; z-index: 1000; min-width: 200px;
-        padding: 6px; border-radius: 14px; background: #fff;
-        box-shadow: 0 20px 44px -18px rgba(11,37,69,.45), 0 0 0 1px rgba(11,37,69,.08);
+        padding: 6px; background: #fff;
+        border:1px solid #b9c8de;
       }
       .kamsa-acct-menu[hidden] { display: none; }
       .kamsa-acct-menu a, .kamsa-acct-menu button {
-        display: block; width: 100%; padding: 10px 12px; border: 0; border-radius: 9px; background: none;
-        font: inherit; font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none;
-        text-align: left; color: #26405f; text-decoration: none; cursor: pointer;
+        display: block; width: 100%; padding: 10px 12px; border: 0; background: none;
+        font: inherit; font-size:15.5px; font-weight: 600; letter-spacing: 0; text-transform: none;
+        text-align: left; color: #24344f; text-decoration: none; cursor: pointer;
       }
       .kamsa-acct-menu a:hover, .kamsa-acct-menu button:hover,
       .kamsa-acct-menu a:focus-visible, .kamsa-acct-menu button:focus-visible { background: rgba(200,16,46,.08); color: #c8102e; outline: none; }
       .kamsa-acct-menu .kamsa-acct-strong { color: #c8102e; }
-      .kamsa-acct-menu hr { margin: 6px 4px; border: 0; border-top: 1px solid rgba(11,37,69,.1); }
-      .kamsa-acct-menu .kamsa-acct-who { padding: 8px 12px 6px; font-size: 12px; color: #5c7291; }
+      .kamsa-acct-menu hr { margin: 6px 4px; border: 0; border-top: 1px solid rgba(0,48,135,.1); }
+      .kamsa-acct-menu .kamsa-acct-who { padding: 8px 12px 6px; font-size:13px; color: #4a5d7c; }
     `;
     document.head.appendChild(style);
   }

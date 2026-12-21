@@ -10,14 +10,13 @@
   style.id = 'kamsa-header-style';
   style.textContent = `
     header[data-r~="hdr"], header.site-header {
-      transition: padding .38s cubic-bezier(.16,1,.3,1), box-shadow .38s ease, background-color .38s ease;
+      transition: padding .38s cubic-bezier(.16,1,.3,1);
     }
     header[data-r~="hdr"] > a:first-child img, header.site-header > .logo img {
       transition: width .38s cubic-bezier(.16,1,.3,1), height .38s cubic-bezier(.16,1,.3,1);
     }
     html.kamsa-scrolled header[data-r~="hdr"], html.kamsa-scrolled header.site-header {
       padding-top: 10px !important; padding-bottom: 10px !important;
-      box-shadow: 0 12px 28px -24px rgba(11,37,69,.55);
     }
     html.kamsa-scrolled header[data-r~="hdr"] > a:first-child img,
     html.kamsa-scrolled header.site-header > .logo img { width: 148px !important; height: auto !important; }
@@ -60,4 +59,22 @@
     if (!ticking) { ticking = true; requestAnimationFrame(update); }
   }, { passive: true });
   update();
+
+  // A link such as index.html#chapters arrives before the page template has drawn that
+  // section, so go to it once it exists, and again after the photos above it have loaded.
+  const id = decodeURIComponent(window.location.hash.slice(1));
+  let moved = false;
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach((type) => window.addEventListener(type, () => { moved = true; }, { passive: true, once: true }));
+  function goToSection() {
+    const el = id && document.getElementById(id);
+    if (!el || el.closest('x-dc') || moved) return false;
+    el.scrollIntoView({ behavior: 'instant', block: 'start' });
+    return true;
+  }
+  if (id) {
+    const wait = new MutationObserver(() => { if (goToSection()) wait.disconnect(); });
+    wait.observe(root, { childList: true, subtree: true });
+    window.setTimeout(() => wait.disconnect(), 10000);
+    window.addEventListener('load', () => window.setTimeout(goToSection, 300));
+  }
 })();
