@@ -41,10 +41,10 @@
         display: inline-flex; align-items: center; gap: 8px; padding: 7px 10px 7px 7px;
         border: 0; background: transparent; cursor: pointer;
         font: inherit; font-size:15.5px; font-weight: 600; letter-spacing: 0; text-transform: none;
-        color: #003087; white-space: nowrap;
+        color: #0c2461; white-space: nowrap;
       }
-      .kamsa-acct-btn:hover, .kamsa-acct-btn[aria-expanded="true"] { background: rgba(0,48,135,.06); }
-      .kamsa-acct-btn:focus-visible { outline: 2px solid #c8102e; outline-offset: 2px; }
+      .kamsa-acct-btn:hover, .kamsa-acct-btn[aria-expanded="true"] { background: rgba(12,36,97,.06); }
+      .kamsa-acct-btn:focus-visible { outline: 2px solid #1d4a9e; outline-offset: 2px; }
       .kamsa-acct-btn svg { flex: 0 0 auto; }
       .kamsa-acct-name { max-width: 12ch; overflow: hidden; text-overflow: ellipsis; }
       .kamsa-acct-chev { transition: transform .15s ease; }
@@ -61,15 +61,15 @@
         text-align: left; color: #24344f; text-decoration: none; cursor: pointer;
       }
       .kamsa-acct-menu a:hover, .kamsa-acct-menu button:hover,
-      .kamsa-acct-menu a:focus-visible, .kamsa-acct-menu button:focus-visible { background: rgba(200,16,46,.08); color: #c8102e; outline: none; }
-      .kamsa-acct-menu .kamsa-acct-strong { color: #c8102e; }
-      .kamsa-acct-menu hr { margin: 6px 4px; border: 0; border-top: 1px solid rgba(0,48,135,.1); }
+      .kamsa-acct-menu a:focus-visible, .kamsa-acct-menu button:focus-visible { background: rgba(29,74,158,.08); color: #1d4a9e; outline: none; }
+      .kamsa-acct-menu .kamsa-acct-strong { color: #1d4a9e; }
+      .kamsa-acct-menu hr { margin: 6px 4px; border: 0; border-top: 1px solid rgba(12,36,97,.1); }
       .kamsa-acct-menu .kamsa-acct-who { padding: 8px 12px 6px; font-size:13px; color: #4a5d7c; }
     `;
     document.head.appendChild(style);
   }
 
-  const ICON_USER = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#c8102e" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10.2"/><circle cx="12" cy="9.6" r="3.4"/><path d="M5.6 18.7c1.4-2.4 3.7-3.7 6.4-3.7s5 1.3 6.4 3.7"/></svg>';
+  const ICON_USER = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#1d4a9e" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10.2"/><circle cx="12" cy="9.6" r="3.4"/><path d="M5.6 18.7c1.4-2.4 3.7-3.7 6.4-3.7s5 1.3 6.4 3.7"/></svg>';
   const ICON_CHEVRON = '<svg class="kamsa-acct-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 
   function menuLink(text, href, strong) {

@@ -25,8 +25,9 @@
   const FIVE = { file: 'group-of-five.jpg', alt: 'Five people with conference badges, arms around each other', focus: '35% 50%' };
   const EMPTY = { file: '', alt: '' };
 
-  // The wide row of photos on the home page. Add as many as you like.
-  const STRIP = [BOSTON, COMMUNITY, CHICAGO, VOLUNTEERS, HEALTH_FAIR, CONFERENCE, WHITE_COATS];
+  // The moving row of photos at the top of the home page, in this order. Add as many as you like.
+  const STRIP = [CONFERENCE, BOSTON, WHITE_COATS, HEALTH_FAIR, VOLUNTEERS, TALKING, COMMUNITY, CHICAGO];
+  window.KAMSA_STRIP = STRIP;
 
   const PHOTOS = {
     // Home page
