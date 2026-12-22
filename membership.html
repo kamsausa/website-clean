@@ -45,9 +45,10 @@
 </helmet>
 
 <div style="background:#ffffff;min-height:100vh;overflow-x:clip">
-  <header data-r="hdr" class="kh">
-    <a href="index.html" aria-label="KAMSA home"><img src="kamsa-logo.png" alt="KAMSA"></a>
-    <nav aria-label="Primary"><a href="index.html#work">Our work</a><a href="index.html#events">Events</a><a href="index.html#chapters">Chapters</a><a href="partners.html">Partners</a><a class="kh-join" href="signup.html">Join KAMSA</a></nav>
+  <header class="kh">
+    <a class="kh-logo" href="index.html" aria-label="KAMSA home"><img src="kamsa-logo.png" alt="KAMSA"></a>
+    <button type="button" class="kh-menu" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav aria-label="Primary"><div class="kh-dd"><button type="button" class="kh-top" aria-expanded="false">About<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div class="kh-sub"><a href="index.html#chapters">Regional Chapters</a><a href="leadership.html">National Board Leadership</a><a href="membership.html">Membership</a><a href="newsletter.html">Newsletter</a></div></div><div class="kh-dd"><button type="button" class="kh-top" aria-expanded="false">What we do<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div class="kh-sub"><a href="index.html#events">Events</a><a href="research.html">Research Network</a><a href="advocacy.html">Advocacy</a><a href="kmeds.html">K-Meds Talk</a></div></div><a href="partners.html">Partners</a><a class="kh-join" href="signup.html">Join KAMSA</a></nav>
   </header>
 
   <section style="padding:72px 32px 20px">
@@ -133,10 +134,10 @@
     </div>
   </section>
 
-  <section data-r="inset" style="margin:0 32px 40px;padding:64px 44px;background:#0c2461;color:#fff;">
+  <section data-r="inset" style="margin:0 32px 40px;padding:64px 44px;background:#0c2461;color:#fff;border-radius:22px;">
     <h2 style="margin:0 0 20px;font-size:clamp(32px,4.4vw,54px);line-height:1;letter-spacing:-.03em;font-weight:600;max-width:20ch">Ready to join?</h2>
     <p style="margin:0 0 30px;max-width:56ch;font-size:19.5px;line-height:1.6;color:rgba(255,255,255,.92)">Membership is free. Sign up and we'll connect you with your regional chapter.</p>
-    <a href="signup.html" style="display:inline-flex;padding:17px 28px;background:#fff;color:#1d4a9e;font-size:17px;font-weight:500;" style-hover="background:#0c2461;color:#fff">Sign up now</a>
+    <a href="signup.html" style="display:inline-flex;padding:17px 28px;background:#fff;color:#1d4a9e;font-size:17px;font-weight:500;border-radius:999px;" style-hover="background:#0c2461;color:#fff">Sign up now</a>
   </section>
 
   <footer id="connect" class="kf">

@@ -61,12 +61,13 @@
 
 <div style="background:#ffffff;min-height:100vh;overflow-x:clip">
 
-  <header data-r="hdr" class="kh">
-    <a href="index.html" aria-label="KAMSA home"><img src="kamsa-logo.png" alt="KAMSA"></a>
-    <nav aria-label="Primary"><a href="index.html#work">Our work</a><a href="index.html#events">Events</a><a href="index.html#chapters">Chapters</a><a href="partners.html">Partners</a><a class="kh-join" href="signup.html">Join KAMSA</a></nav>
+  <header class="kh">
+    <a class="kh-logo" href="index.html" aria-label="KAMSA home"><img src="kamsa-logo.png" alt="KAMSA"></a>
+    <button type="button" class="kh-menu" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav aria-label="Primary"><div class="kh-dd"><button type="button" class="kh-top" aria-expanded="false">About<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div class="kh-sub"><a href="index.html#chapters">Regional Chapters</a><a href="leadership.html">National Board Leadership</a><a href="membership.html">Membership</a><a href="newsletter.html">Newsletter</a></div></div><div class="kh-dd"><button type="button" class="kh-top" aria-expanded="false">What we do<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div class="kh-sub"><a href="index.html#events">Events</a><a href="research.html">Research Network</a><a href="advocacy.html">Advocacy</a><a href="kmeds.html">K-Meds Talk</a></div></div><a href="partners.html">Partners</a><a class="kh-join" href="signup.html">Join KAMSA</a></nav>
   </header>
 
-  <section style="padding:80px 32px 64px;background:#e8eef6">
+  <section style="padding:80px 32px 64px;background:#e8eef6;margin:24px clamp(12px,2.5vw,32px);border-radius:22px;">
     <h1 style="margin:0 0 20px;font-size:clamp(42px,5.6vw,76px);line-height:1;letter-spacing:-.03em;font-weight:600;max-width:20ch;color:#0c2461">Who we work with</h1>
     <p style="margin:0;max-width:62ch;font-size:20.5px;line-height:1.55;color:#24344f">KAMSA collaborates with national organizations, physician associations, and mission-aligned companies on advocacy, mentorship, education, and community health.</p>
   </section>
@@ -86,7 +87,7 @@
   <section style="padding:0 32px 84px">
     <div style="display:flex;flex-direction:column;gap:14px">
       <sc-for list="{{ partners }}" as="pt" hint-placeholder-count="5">
-        <a href="{{ pt.href }}" target="{{ pt.target }}" rel="noreferrer" data-r="prow" style="display:grid;grid-template-columns:220px 1fr auto;gap:32px;align-items:center;padding:32px 34px;background:#eef3f9;color:#0c2461" style-hover="background:#fbe9eb">
+        <a href="{{ pt.href }}" target="{{ pt.target }}" rel="noreferrer" data-r="prow" style="display:grid;grid-template-columns:220px 1fr auto;gap:32px;align-items:center;padding:32px 34px;background:#eef3f9;color:#0c2461;border-radius:16px;" style-hover="background:#fbe9eb">
           <span style="display:flex;align-items:center;justify-content:flex-start;height:96px">
             <sc-if value="{{ pt.logo }}" hint-placeholder-val="{{ false }}">
               <img src="{{ pt.logo }}" alt="{{ pt.name }} logo" loading="lazy" style="max-width:200px;max-height:96px;object-fit:contain">
@@ -109,27 +110,27 @@
     </div>
   </section>
 
-  <section data-r="inset" style="margin:0 32px 40px;padding:68px 44px;background:#0c2461;color:#fff;">
+  <section data-r="inset" style="margin:0 32px 40px;padding:68px 44px;background:#0c2461;color:#fff;border-radius:22px;">
     <div data-r="g2" style="display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:start">
       <div>
         <p style="margin:0 0 18px;font-size:16px;font-weight:500;color:#ffd5da">Partner with KAMSA</p>
         <h2 style="margin:0 0 18px;font-size:clamp(32px,4vw,54px);line-height:1.02;letter-spacing:-.03em;font-weight:600">Let's build something together</h2>
         <p style="margin:0 0 32px;max-width:52ch;font-size:19px;line-height:1.6;color:rgba(255,255,255,.78)">If your organization, program, or company works on Korean American health, medical education, mentorship, or community advocacy, we would like to hear from you.</p>
         <div style="display:flex;gap:14px;flex-wrap:wrap">
-          <a href="mailto:kamsa.usa@gmail.com?subject=Partnership%20inquiry" style="padding:17px 28px;background:#1d4a9e;color:#fff;font-size:17px;font-weight:500;" style-hover="filter:brightness(1.1)">Email us about partnering</a>
+          <a href="mailto:kamsa.usa@gmail.com?subject=Partnership%20inquiry" style="padding:17px 28px;background:#1d4a9e;color:#fff;font-size:17px;font-weight:500;border-radius:999px;" style-hover="filter:brightness(1.1)">Email us about partnering</a>
           <a href="https://www.instagram.com/kamsa.usa/" target="_blank" rel="noreferrer" style="padding:17px 28px;border:1.5px solid rgba(255,255,255,.55);color:#fff;font-size:17px;font-weight:500;" style-hover="background:#fff;color:#0c2461">Message on Instagram</a>
         </div>
       </div>
       <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px">
-        <li style="display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;padding:20px 22px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)">
+        <li style="display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;padding:20px 22px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;">
           <span style="font-size:12px;font-weight:600;color:#ffd5da">01</span>
           <span style="font-size:16.5px;line-height:1.55;color:rgba(255,255,255,.86)">Tell us who you are and what you'd like to build with us</span>
         </li>
-        <li style="display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;padding:20px 22px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)">
+        <li style="display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;padding:20px 22px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;">
           <span style="font-size:12px;font-weight:600;color:#ffd5da">02</span>
           <span style="font-size:16.5px;line-height:1.55;color:rgba(255,255,255,.86)">We'll set up a short call with the national board</span>
         </li>
-        <li style="display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;padding:20px 22px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)">
+        <li style="display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;padding:20px 22px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;">
           <span style="font-size:12px;font-weight:600;color:#ffd5da">03</span>
           <span style="font-size:16.5px;line-height:1.55;color:rgba(255,255,255,.86)">We scope a pilot — an event, a series, or a national initiative</span>
         </li>

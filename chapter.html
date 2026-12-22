@@ -59,28 +59,29 @@
 
 <div style="background:#ffffff;min-height:100vh;overflow-x:clip">
 
-  <header data-r="hdr" class="kh">
-    <a href="index.html" aria-label="KAMSA home"><img src="kamsa-logo.png" alt="KAMSA"></a>
-    <nav aria-label="Primary"><a href="index.html#work">Our work</a><a href="index.html#events">Events</a><a href="index.html#chapters">Chapters</a><a href="partners.html">Partners</a><a class="kh-join" href="signup.html">Join KAMSA</a></nav>
+  <header class="kh">
+    <a class="kh-logo" href="index.html" aria-label="KAMSA home"><img src="kamsa-logo.png" alt="KAMSA"></a>
+    <button type="button" class="kh-menu" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav aria-label="Primary"><div class="kh-dd"><button type="button" class="kh-top" aria-expanded="false">About<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div class="kh-sub"><a href="index.html#chapters">Regional Chapters</a><a href="leadership.html">National Board Leadership</a><a href="membership.html">Membership</a><a href="newsletter.html">Newsletter</a></div></div><div class="kh-dd"><button type="button" class="kh-top" aria-expanded="false">What we do<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div class="kh-sub"><a href="index.html#events">Events</a><a href="research.html">Research Network</a><a href="advocacy.html">Advocacy</a><a href="kmeds.html">K-Meds Talk</a></div></div><a href="partners.html">Partners</a><a class="kh-join" href="signup.html">Join KAMSA</a></nav>
   </header>
 
-  <section style="padding:76px 32px 64px;background:#e8eef6">
+  <section style="padding:76px 32px 64px;background:#e8eef6;margin:24px clamp(12px,2.5vw,32px);border-radius:22px;">
     <h1 style="margin:0 0 34px;font-size:clamp(42px,6vw,84px);line-height:.98;font-weight:600;letter-spacing:-.03em"><span style="color:#0c2461">{{ chapter.name }}</span></h1>
     <div data-r="g3" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;max-width:1100px">
-      <a href="{{ mailtoChapter }}" style="padding:22px 24px;background:#fff;color:#0c2461" style-hover="">
+      <a href="{{ mailtoChapter }}" style="padding:22px 24px;background:#fff;color:#0c2461;border-radius:999px;" style-hover="">
         <span style="display:block;font-size:16px;font-weight:500;color:#4a5d7c">Chapter email</span>
         <strong style="display:block;margin-top:10px;font-size:17.5px;font-weight:600;word-break:break-word">{{ emailLabel }}</strong>
       </a>
-      <a href="{{ instagramUrl }}" target="_blank" rel="noreferrer" style="padding:22px 24px;background:#fff;color:#0c2461" style-hover="">
+      <a href="{{ instagramUrl }}" target="_blank" rel="noreferrer" style="padding:22px 24px;background:#fff;color:#0c2461;border-radius:999px;" style-hover="">
         <span style="display:block;font-size:16px;font-weight:500;color:#4a5d7c">Instagram</span>
         <strong style="display:block;margin-top:10px;font-size:17.5px;font-weight:600">{{ instagramLabel }}</strong>
       </a>
-      <a href="{{ discordUrl }}" target="_blank" rel="noreferrer" style="padding:22px 24px;background:#fff;color:#0c2461" style-hover="">
+      <a href="{{ discordUrl }}" target="_blank" rel="noreferrer" style="padding:22px 24px;background:#fff;color:#0c2461;border-radius:999px;" style-hover="">
         <span style="display:block;font-size:16px;font-weight:500;color:#4a5d7c">Discord</span>
         <strong style="display:block;margin-top:10px;font-size:17.5px;font-weight:600">Check out server</strong>
       </a>
       <sc-if value="{{ kakaoUrl }}" hint-placeholder-val="{{ false }}">
-      <a href="{{ kakaoUrl }}" target="_blank" rel="noreferrer" style="padding:22px 24px;background:#fff;color:#0c2461" style-hover="">
+      <a href="{{ kakaoUrl }}" target="_blank" rel="noreferrer" style="padding:22px 24px;background:#fff;color:#0c2461;border-radius:999px;" style-hover="">
         <span style="display:block;font-size:16px;font-weight:500;color:#4a5d7c">KakaoTalk</span>
         <strong style="display:block;margin-top:10px;font-size:17.5px;font-weight:600">Join the group chat</strong>
       </a>
@@ -108,7 +109,7 @@
     <p style="margin:0 0 36px;max-width:64ch;font-size:17.5px;line-height:1.65;color:#3b4c68">{{ peopleNote }}</p>
     <div data-r="g4" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px">
       <sc-for list="{{ people }}" as="p" hint-placeholder-count="8">
-        <article style="display:flex;flex-direction:column;padding:24px 22px;background:#eef3f9;">
+        <article style="display:flex;flex-direction:column;padding:24px 22px;background:#eef3f9;border-radius:16px;">
           <div style="display:flex;align-items:flex-start;min-height:62px;margin-bottom:8px">
             <p style="margin:0;padding:0;font-size:16px;font-weight:500;line-height:1.45;color:#1d4a9e">{{ p.role }}</p>
           </div>
@@ -127,7 +128,7 @@
     <p style="margin:0 0 32px;max-width:64ch;font-size:17.5px;line-height:1.65;color:#3b4c68">{{ schoolNote }}</p>
     <div style="display:flex;flex-direction:column;gap:10px;max-width:1100px">
       <sc-for list="{{ schools }}" as="s" hint-placeholder-count="4">
-        <a href="{{ s.url }}" target="_blank" rel="noreferrer" data-r="schoolrow" style="display:grid;grid-template-columns:auto 1fr auto auto;gap:20px;align-items:center;padding:18px 24px;background:#eef3f9;color:#0c2461" style-hover="background:#fbe9eb;color:#1d4a9e">
+        <a href="{{ s.url }}" target="_blank" rel="noreferrer" data-r="schoolrow" style="display:grid;grid-template-columns:auto 1fr auto auto;gap:20px;align-items:center;padding:18px 24px;background:#eef3f9;color:#0c2461;border-radius:16px;" style-hover="background:#fbe9eb;color:#1d4a9e">
           <span style="font-size:13px;font-weight:600;color:#1d4a9e;width:28px">{{ s.num }}</span>
           <span style="font-size:19.5px;font-weight:600;line-height:1.35">{{ s.name }}</span>
           <span data-r="city" style="font-size:17px;font-weight:500;color:#4a5d7c">{{ s.city }}</span>
@@ -146,12 +147,12 @@
     <sc-if value="{{ hasEvents }}" hint-placeholder-val="{{ false }}">
     <div data-r="g3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:1200px">
       <sc-for list="{{ events }}" as="e" hint-placeholder-count="3">
-        <article style="display:flex;flex-direction:column;background:#eef3f9;overflow:hidden">
+        <article style="display:flex;flex-direction:column;background:#eef3f9;overflow:hidden;border-radius:16px;">
           <sc-if value="{{ e.flyer }}" hint-placeholder-val="{{ false }}">
-            <a href="{{ e.flyer }}" target="_blank" rel="noreferrer" style="display:block;background:#e8eef6"><img src="{{ e.flyer }}" alt="{{ e.flyerAlt }}" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover"></a>
+            <a href="{{ e.flyer }}" target="_blank" rel="noreferrer" style="display:block;background:#e8eef6;border-radius:16px;"><img src="{{ e.flyer }}" alt="{{ e.flyerAlt }}" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover"></a>
           </sc-if>
           <div style="display:flex;flex-direction:column;gap:10px;padding:22px 24px 24px;flex:1">
-            <p style="margin:0;display:inline-flex;align-self:flex-start;padding:6px 12px;background:rgba(29,74,158,.1);font-size:16px;font-weight:500;color:#1d4a9e">{{ e.dateLabel }}</p>
+            <p style="margin:0;display:inline-flex;align-self:flex-start;padding:6px 12px;background:rgba(29,74,158,.1);font-size:16px;font-weight:500;color:#1d4a9e;border-radius:16px;">{{ e.dateLabel }}</p>
             <h3 style="margin:0;font-size:21px;font-weight:600;letter-spacing:-.01em;line-height:1.25">{{ e.title }}</h3>
             <sc-if value="{{ e.meta }}" hint-placeholder-val="{{ false }}">
               <p style="margin:0;font-size:14.5px;font-weight:600;color:#24344f">{{ e.meta }}</p>
@@ -160,7 +161,7 @@
               <p style="margin:0;font-size:16px;line-height:1.6;color:#3b4c68;white-space:pre-line">{{ e.description }}</p>
             </sc-if>
             <sc-if value="{{ e.link }}" hint-placeholder-val="{{ false }}">
-              <a href="{{ e.link }}" target="_blank" rel="noreferrer" style="margin-top:auto;align-self:flex-start;padding:12px 20px;background:#1d4a9e;color:#fff;font-size:17px;font-weight:500;" style-hover="filter:brightness(1.1)">{{ e.linkLabel }}</a>
+              <a href="{{ e.link }}" target="_blank" rel="noreferrer" style="margin-top:auto;align-self:flex-start;padding:12px 20px;background:#1d4a9e;color:#fff;font-size:17px;font-weight:500;border-radius:999px;" style-hover="filter:brightness(1.1)">{{ e.linkLabel }}</a>
             </sc-if>
           </div>
         </article>
@@ -173,16 +174,16 @@
     <h2 style="margin:0 0 28px;font-size:clamp(30px,3.4vw,46px);line-height:1.04;font-weight:600;letter-spacing:-.025em">Other chapters</h2>
     <div style="display:flex;flex-wrap:wrap;gap:10px">
       <sc-for list="{{ others }}" as="o" hint-placeholder-count="10">
-        <a href="{{ o.href }}" style="padding:13px 20px;background:#eef3f9;font-size:17px;font-weight:500;color:#0c2461" style-hover="background:#1d4a9e;color:#fff">{{ o.name }}</a>
+        <a href="{{ o.href }}" style="padding:13px 20px;background:#eef3f9;font-size:17px;font-weight:500;color:#0c2461;border-radius:999px;" style-hover="background:#1d4a9e;color:#fff">{{ o.name }}</a>
       </sc-for>
     </div>
   </section>
 
-  <section data-r="inset" style="margin:0 32px 32px;padding:64px 44px;background:#0c2461;color:#fff;">
+  <section data-r="inset" style="margin:0 32px 32px;padding:64px 44px;background:#0c2461;color:#fff;border-radius:22px;">
     <h2 style="margin:0 0 20px;font-size:clamp(32px,4.4vw,58px);line-height:1;letter-spacing:-.03em;font-weight:600;max-width:22ch">Join this chapter</h2>
     <p style="margin:0 0 30px;max-width:56ch;font-size:19.5px;line-height:1.6;color:rgba(255,255,255,.92)">Sign up nationally, then email the chapter and they will add you to their roster and group chats.</p>
     <div style="display:flex;gap:14px;flex-wrap:wrap">
-      <a href="signup.html" style="padding:17px 28px;background:#fff;color:#1d4a9e;font-size:17px;font-weight:500;" style-hover="background:#0c2461;color:#fff">Open sign-up form</a>
+      <a href="signup.html" style="padding:17px 28px;background:#fff;color:#1d4a9e;font-size:17px;font-weight:500;border-radius:999px;" style-hover="background:#0c2461;color:#fff">Open sign-up form</a>
       <a href="{{ mailtoChapter }}" style="padding:17px 28px;border:1.5px solid rgba(255,255,255,.7);color:#fff;font-size:17px;font-weight:500;" style-hover="background:#fff;color:#1d4a9e">Email the chapter</a>
     </div>
     <p style="margin:26px 0 0;font-size:15.5px;color:rgba(255,255,255,.85)">Chapter leader? Post events and find Micro-Grant details in the <a href="chapter-portal.html" style="color:#fff;font-weight:600;text-decoration:underline">Chapter portal</a>.</p>

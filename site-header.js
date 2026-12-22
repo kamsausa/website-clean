@@ -9,27 +9,39 @@
   const style = document.createElement('style');
   style.id = 'kamsa-header-style';
   style.textContent = `
-    header[data-r~="hdr"], header.site-header {
-      transition: padding .38s cubic-bezier(.16,1,.3,1);
-    }
-    header[data-r~="hdr"] > a:first-child img, header.site-header > .logo img {
-      transition: width .38s cubic-bezier(.16,1,.3,1), height .38s cubic-bezier(.16,1,.3,1);
-    }
-    html.kamsa-scrolled header[data-r~="hdr"], html.kamsa-scrolled header.site-header {
-      padding-top: 10px !important; padding-bottom: 10px !important;
-    }
-    html.kamsa-scrolled header[data-r~="hdr"] > a:first-child img,
-    html.kamsa-scrolled header.site-header > .logo img { width: 132px !important; height: auto !important; }
-    @media (max-width: 760px) {
-      html.kamsa-scrolled header[data-r~="hdr"], html.kamsa-scrolled header.site-header { padding-top: 7px !important; padding-bottom: 7px !important; gap: 4px !important; }
-      html.kamsa-scrolled header[data-r~="hdr"] > a:first-child img,
-      html.kamsa-scrolled header.site-header > .logo img { width: 104px !important; }
+    header.kh, header.site-header { transition: padding .38s cubic-bezier(.16,1,.3,1), min-height .38s cubic-bezier(.16,1,.3,1); }
+    header.kh img, header.site-header > .logo img { transition: width .38s cubic-bezier(.16,1,.3,1); }
+    html.kamsa-scrolled header.kh, html.kamsa-scrolled header.site-header { padding-top: 8px !important; padding-bottom: 8px !important; min-height: 0; }
+    html.kamsa-scrolled header.kh img, html.kamsa-scrolled header.site-header > .logo img { width: 180px !important; height: auto !important; }
+    @media (max-width: 1100px) {
+      html.kamsa-scrolled header.kh img, html.kamsa-scrolled header.site-header > .logo img { width: 140px !important; }
     }
     @media (prefers-reduced-motion: reduce) {
-      header[data-r~="hdr"], header.site-header, header[data-r~="hdr"] > a:first-child img, header.site-header > .logo img { transition: none; }
+      header.kh, header.site-header, header.kh img, header.site-header > .logo img { transition: none; }
     }
   `;
   document.head.appendChild(style);
+
+  // Menus: tap to open on touch screens; the phone menu button opens the whole list.
+  // Listening on the document works even when a page draws its header late.
+  document.addEventListener('click', (e) => {
+    const top = e.target.closest('.kh-top');
+    document.querySelectorAll('.kh-dd').forEach((d) => {
+      const open = Boolean(top) && d.contains(top) && !d.classList.contains('open');
+      d.classList.toggle('open', open);
+      d.firstElementChild.setAttribute('aria-expanded', String(open));
+    });
+    const menu = e.target.closest('.kh-menu');
+    const header = document.querySelector('header.kh');
+    if (!header) return;
+    if (menu) menu.setAttribute('aria-expanded', String(header.classList.toggle('open')));
+    else if (e.target.closest('header.kh nav a')) header.classList.remove('open');
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    document.querySelectorAll('.kh-dd.open, header.kh.open').forEach((n) => n.classList.remove('open'));
+    if (document.activeElement && document.activeElement.closest('.kh-dd')) document.activeElement.blur();
+  });
 
   // Two thresholds so the header doesn't flicker when the page sits right at the edge.
   const ON = 48;

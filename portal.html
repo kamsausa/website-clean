@@ -88,7 +88,16 @@
       <p class="kicker">Members only</p>
       <h1 class="title" id="welcome">Member Portal</h1>
       <p class="lede" style="margin:0 0 14px">Member resources, the membership directory, and member-only partner perks.</p>
-      <p class="small muted" style="margin:0">Membership ID: <span class="email-pill" data-membership-id></span><span id="renewLine"></span></p>
+      <div class="member-card" aria-label="Membership card">
+        <img src="kamsa-logo-white.png" alt="KAMSA">
+        <p>Membership ID</p>
+        <p class="mc-id" data-membership-id></p>
+        <dl>
+          <div><dt>Member</dt><dd id="cardName"></dd></div>
+          <div><dt>Chapter</dt><dd id="cardChapter"></dd></div>
+          <div><dt>Renewal date</dt><dd id="renewLine"></dd></div>
+        </dl>
+      </div>
       <p class="small muted" style="margin:6px 0 0" id="emailPrefLine">KAMSA National emails: <strong id="emailPrefState"></strong> · <button type="button" class="btn-link" data-open-profile>Change</button></p>
       <div class="renew-banner" id="renewBanner" hidden>
         <div>

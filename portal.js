@@ -166,6 +166,8 @@
     if (!state.isAdmin && state.isOppReviewer) $('#adminLink').textContent = 'Review opportunities';
     $('#chapterLink').hidden = !(state.isAdmin || (state.stage === 'active' && (state.chapterLeader || []).some((l) => l.status === 'approved')));
     $$('[data-membership-id]').forEach((n) => { n.textContent = m.membership_id || 'being assigned'; });
+    $('#cardName').textContent = [m.first_name, m.last_name].filter(Boolean).join(' ') || '—';
+    $('#cardChapter').textContent = m.regional_chapter && m.regional_chapter !== 'Not sure yet' ? m.regional_chapter : 'Not assigned yet';
     $('#emailPrefState').textContent = m.national_emails === false ? 'Off' : 'On';
 
     const showMembers = state.stage === 'active' || state.isAdmin;
@@ -199,10 +201,10 @@
     const banner = $('#renewBanner');
     banner.hidden = true;
     banner.classList.remove('urgent');
-    $('#renewLine').textContent = '';
+    $('#renewLine').textContent = '—';
     if (!info) return;
     if (m.membership_status === 'active') {
-      $('#renewLine').textContent = ` · Member through ${K.fmtLongDate(info.due)}`;
+      $('#renewLine').textContent = K.fmtLongDate(info.due);
     }
     if (info.phase === 'open') {
       banner.hidden = false;

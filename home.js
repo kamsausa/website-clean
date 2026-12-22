@@ -26,6 +26,22 @@ if(next.length){const box=el('div','upcoming');next.forEach(e=>box.append(eventC
 // Looping rows: a second copy makes the loop seamless
 document.querySelectorAll('[data-loop]').forEach(t=>[...t.children].forEach(n=>{const c=n.cloneNode(true);c.setAttribute('aria-hidden','true');[c,...c.querySelectorAll('a,img')].forEach(x=>{if(x.tagName==='A')x.tabIndex=-1;if(x.tagName==='IMG')x.alt=''});t.append(c)}));
 const ph=document.querySelector('.photos .track'),speed=()=>ph.style.setProperty('--dur',(ph.scrollWidth/2/60)+'s');addEventListener('load',speed);addEventListener('resize',speed);
+// The events row drifts on its own until the visitor takes over with the arrows, the list, a swipe or the wheel.
+const evStage=document.querySelector('.events .stage'),evTrack=document.querySelector('[data-events]'),jump=document.getElementById('evJump'),total=window.KAMSA_PAST_EVENTS.length,cards=[...evTrack.children];
+window.KAMSA_PAST_EVENTS.forEach((ev,i)=>jump.append(new Option(ev.date+' · '+ev.title,i)));
+let taken=matchMedia('(prefers-reduced-motion: reduce)').matches,over=false,pos=0,last=0;
+const half=()=>evTrack.scrollWidth/2,centre=c=>c.offsetLeft-(evStage.clientWidth-c.offsetWidth)/2;
+function goTo(i){taken=true;i=(i+total)%total;cards.forEach(c=>c.classList.remove('picked'));let c=cards[i];if(centre(c)<0)c=cards[i+total];
+if(Math.abs(centre(c)-evStage.scrollLeft)>half())evStage.scrollLeft+=centre(c)>evStage.scrollLeft?half():-half();
+c.classList.add('picked');evStage.scrollTo({left:centre(c),behavior:'smooth'});jump.value=i}
+document.querySelectorAll('.ev-nav button').forEach(b=>b.addEventListener('click',()=>{const step=+b.dataset.step;
+if(jump.value===''){const mid=evStage.scrollLeft+evStage.clientWidth/2;let near=0;cards.forEach((c,i)=>{if(Math.abs(c.offsetLeft+c.offsetWidth/2-mid)<Math.abs(cards[near].offsetLeft+cards[near].offsetWidth/2-mid))near=i});goTo(near%total+step)}else goTo(+jump.value+step)}));
+jump.addEventListener('change',()=>{if(jump.value!=='')goTo(+jump.value)});
+['pointerdown','wheel','touchstart'].forEach(t=>evStage.addEventListener(t,()=>{taken=true},{passive:true}));
+['mouseenter','focusin'].forEach(t=>evStage.addEventListener(t,()=>over=true));
+['mouseleave','focusout'].forEach(t=>evStage.addEventListener(t,()=>over=false));
+requestAnimationFrame(function drift(now){const dt=Math.min(now-last,60);last=now;
+if(!taken&&!over){if(Math.abs(pos-evStage.scrollLeft)>2)pos=evStage.scrollLeft;pos=(pos+dt*.04)%half();evStage.scrollLeft=pos}requestAnimationFrame(drift)});
 // reveal one after another
 const io=new IntersectionObserver(es=>{es.filter(e=>e.isIntersecting).forEach((e,i)=>{e.target.style.setProperty('--w',i*.16+'s');e.target.classList.add('in');io.unobserve(e.target)})},{rootMargin:'0px 0px -10% 0px'});
 document.querySelectorAll('[data-rv]').forEach(n=>io.observe(n));
