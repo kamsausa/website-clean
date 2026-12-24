@@ -12,7 +12,7 @@
     { value: 'Medical student', hint: 'MD or DO, any year' },
     { value: 'Alumni', hint: 'Residents, fellows, and physicians' },
   ];
-  const CHAPTERS = ['NY/NJ', 'New England', 'Pennsylvania', 'DMV', 'North Carolina', 'Georgia',
+  const CHAPTERS = ['NY/NJ', 'New England', 'Pennsylvania', 'DMV', 'Georgia',
     'Ohio', 'Michigan', 'Chicago', 'Texas', 'SoCal'];
   const SPECIALTIES = [
     'Undecided', 'Allergy & Immunology', 'Anesthesiology', 'Cardiology', 'Child & Adolescent Psychiatry',

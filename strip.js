@@ -1,4 +1,4 @@
-// Research page: moving photo row and scroll reveal.
+// The moving photo row (photos are listed in photos.js) and sections that fade in on scroll.
 (function () {
   'use strict';
   const track = document.querySelector('[data-strip]');

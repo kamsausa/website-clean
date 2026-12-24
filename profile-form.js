@@ -209,7 +209,10 @@
     f.schoolEmail.value = member.school_email || '';
     const st = $$(`input[name="pf-status"]`, container).find((r) => r.value === member.current_status);
     if (st) st.checked = true;
-    if (member.regional_chapter) f.chapter.value = member.regional_chapter;
+    if (member.regional_chapter) {
+      if (!K.CHAPTERS.includes(member.regional_chapter)) f.chapter.append(el('option', { value: member.regional_chapter }, member.regional_chapter));
+      f.chapter.value = member.regional_chapter;
+    }
     else if (member.profile_completed_at) f.chapter.value = 'none';
     const chosen = new Set(Array.isArray(member.specialty_interest) ? member.specialty_interest : []);
     specBoxes().forEach((b) => { b.checked = chosen.has(b.value); });

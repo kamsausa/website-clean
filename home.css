@@ -35,5 +35,5 @@ body{margin:0;font:18px/1.55 var(--f);color:var(--ink);background:#fff}*{box-siz
 .evwrap{position:relative}.evwrap .stage{-webkit-mask-image:linear-gradient(90deg,transparent,#000 32%,#000 68%,transparent);mask-image:linear-gradient(90deg,transparent,#000 32%,#000 68%,transparent)}
 .events .stage{padding:28px 0 56px}.ev{transition:transform .25s;transform:scale(var(--s,.92))}
 .evb-arrow{position:absolute;top:50%;margin-top:-42px;z-index:2;width:56px;height:56px;border-radius:50%;border:2px solid #fff;background:var(--grad);color:#fff;font:400 34px/1 var(--f);padding:0 0 6px;cursor:pointer;box-shadow:var(--shadow)}
-.evb-arrow.prev{left:max(12px,calc(50% - 250px))}.evb-arrow.next{right:max(12px,calc(50% - 250px))}
+.evb-arrow.prev{left:clamp(8px,2vw,32px)}.evb-arrow.next{right:clamp(8px,2vw,32px)}
 @media(max-width:640px){.evwrap .stage{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}.evb-arrow{width:44px;height:44px}.evb-arrow.prev{left:4px}.evb-arrow.next{right:4px}}

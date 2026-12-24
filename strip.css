@@ -1,0 +1,6 @@
+/* The moving photo row, the same as on the home page. */
+.stage.photos{position:relative;overflow:hidden}.photos .track{display:flex;width:max-content;animation:run 90s linear infinite}@keyframes run{to{transform:translateX(-50%)}}
+.photos img{flex:none;max-width:none;height:min(52vh,40vw);width:auto;margin-right:4px}
+.ci{display:inline-flex;margin:0 0 16px;padding:14px;border-radius:18px;background:var(--grad);color:#fff}
+@media(max-width:900px){.photos img{height:60vw}}
+@media(prefers-reduced-motion:reduce){.photos .track{animation:none}.stage.photos{overflow-x:auto}}
