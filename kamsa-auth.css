@@ -331,10 +331,16 @@ h1.title, h2.section-title { font-weight:800; }
 .perk-deal, .perk .perk-note, .code { border-radius: 10px; }
 
 /* Membership card */
-.member-card { position: relative; overflow: hidden; max-width: 520px; margin: 4px 0 18px; padding: 28px 32px; border-radius: 22px; color: #fff; background: radial-gradient(120% 140% at 100% 0%, rgb(91 147 240/.6), transparent 55%), linear-gradient(135deg, #050f30, #0c2461 48%, #1d4a9e); box-shadow: 0 24px 40px -20px rgb(6 20 58/.55); }
-.member-card img { width: 150px; margin-bottom: 30px; display: block; }
-.member-card p { margin: 0; font-size: 13px; font-weight: 700; color: #a9c6ff; }
-.member-card .mc-id { margin: 2px 0 22px; font-size: clamp(30px, 6vw, 44px); font-weight: 900; letter-spacing: .04em; color: #fff; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.member-card dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px 20px; margin: 0; }
-.member-card dt { font-size: 13px; font-weight: 700; color: #a9c6ff; }
-.member-card dd { margin: 2px 0 0; font-size: 18px; font-weight: 700; }
+.id-card { position: relative; overflow: hidden; max-width: 520px; margin: 4px 0 18px; padding: 28px 32px; border-radius: 22px; color: #fff; background: radial-gradient(120% 140% at 100% 0%, rgb(91 147 240/.6), transparent 55%), linear-gradient(135deg, #050f30, #0c2461 48%, #1d4a9e); box-shadow: 0 24px 40px -20px rgb(6 20 58/.55); }
+.id-card img { width: 150px; margin-bottom: 30px; display: block; }
+.id-card p { margin: 0; font-size: 13px; font-weight: 700; color: #a9c6ff; }
+.id-card .mc-id { margin: 2px 0 22px; font-size: clamp(30px, 6vw, 44px); font-weight: 900; letter-spacing: .04em; color: #fff; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.id-card dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px 20px; margin: 0; }
+.id-card dt { font-size: 13px; font-weight: 700; color: #a9c6ff; }
+.id-card dd { margin: 2px 0 0; font-size: 18px; font-weight: 700; }
+
+.stat, .table-card, .event-card, .grant, .avatar-row, .combo-list, .choice, .email-preview, .member-card, .od-soon { border-radius: 16px; }
+.table-card { overflow: auto; }
+.grant li, .flyer-preview img, .combo-option, .od-skel div { border-radius: 12px; }
+.pill, .cp-tabs, .cp-tabs button, .od-seg, .od-seg button, .od-go, .od-aud span, .od-search input, .od-select, .chip span, .email-pill, .member-card .badge, .leader-grid .role, .event-card .past, .pw-meter span { border-radius: 999px; }
+.od-chev, .avatar, .panel-icon, .loading .spinner { border-radius: 50%; }
