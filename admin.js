@@ -87,7 +87,7 @@
         el('td', { class: 'mono' }, m.membership_id || '—'),
         schoolCell(m),
         el('td', {}, m.current_status || '—'),
-        el('td', {}, m.regional_chapter || '—'),
+        el('td', {}, K.chapterName(m.regional_chapter) || '—'),
         el('td', {}, fmtDate(m.profile_completed_at)),
         el('td', {}, el('div', { class: 'row-actions' }, approve, decline, details)));
     }));
@@ -121,7 +121,7 @@
         nameCell(m),
         el('td', { class: 'mono' }, m.membership_id || '—'),
         schoolCell(m),
-        el('td', {}, m.regional_chapter || '—', m.regional_chapter_role ? el('span', { class: 'sub' }, m.regional_chapter_role) : null),
+        el('td', {}, K.chapterName(m.regional_chapter) || '—', m.regional_chapter_role ? el('span', { class: 'sub' }, m.regional_chapter_role) : null),
         el('td', {}, pill(m)),
         el('td', {}, m.consent_membership_directory ? 'Listed' : 'Private'),
         el('td', {}, fmtDate(m.created_at)),
@@ -134,7 +134,7 @@
     const select = $('#fChapter');
     const keep = select.value;
     const chapters = Array.from(new Set(members.map((m) => m.regional_chapter).filter(Boolean))).sort();
-    select.replaceChildren(el('option', { value: '' }, 'All chapters'), ...chapters.map((c) => el('option', { value: c }, c)));
+    select.replaceChildren(el('option', { value: '' }, 'All chapters'), ...chapters.map((c) => el('option', { value: c }, K.chapterName(c))));
     select.value = chapters.includes(keep) ? keep : '';
   }
 
@@ -347,7 +347,7 @@
         : [act('Save', 'approved', 'btn-secondary'), act('Remove', 'removed', 'btn-secondary')];
       return el('tr', {},
         el('td', {}, el('strong', {}, [l.first_name, l.last_name].filter(Boolean).join(' ')), el('span', { class: 'sub' }, l.email || '')),
-        el('td', {}, l.chapter),
+        el('td', {}, K.chapterName(l.chapter)),
         el('td', {}, position),
         el('td', {}, el('span', { class: 'pill ' + (l.member_status || '') }, STAGE_LABEL[l.member_status] || l.member_status || '—'),
           l.status === 'pending' ? el('span', { class: 'sub', style: 'color:#8a5700;font-weight:700' }, 'Leadership request') : null),
@@ -356,14 +356,14 @@
     }));
   }
   async function decideLeader(l, status, position, button) {
-    if (status === 'removed' && !confirm(`Remove ${l.first_name} ${l.last_name} as ${l.chapter} ${l.leader_position}? They lose access to the Chapter portal.`)) return;
+    if (status === 'removed' && !confirm(`Remove ${l.first_name} ${l.last_name} as ${K.chapterName(l.chapter)} ${l.leader_position}? They lose access to the Chapter portal.`)) return;
     K.setBusy(button, true, 'Saving…');
     const { error } = await sb.rpc('admin_set_chapter_leader', { p_id: l.id, p_status: status, p_position: position.trim() || null });
     K.setBusy(button, false);
     if (error) return K.showMessage(msg, K.friendlyError(error, 'That change could not be saved.'), 'error');
     const who = `${l.first_name} ${l.last_name}`.trim();
-    K.showMessage(msg, status === 'approved' ? `${who} is a ${l.chapter} chapter leader and can use the Chapter portal.`
-      : status === 'declined' ? `Declined ${who}'s leadership request.` : `${who} is no longer a ${l.chapter} chapter leader.`, 'success');
+    K.showMessage(msg, status === 'approved' ? `${who} is a ${K.chapterName(l.chapter)} chapter leader and can use the Chapter portal.`
+      : status === 'declined' ? `Declined ${who}'s leadership request.` : `${who} is no longer a ${K.chapterName(l.chapter)} chapter leader.`, 'success');
     await Promise.all([loadLeaders(), loadMembers()]);
   }
   function buildLeaderMemberSelect() {
@@ -374,10 +374,10 @@
     const active = members.filter((m) => m.membership_status === 'active' && !leading.has(m.id))
       .sort((a, b) => fullName(a).localeCompare(fullName(b)));
     select.replaceChildren(el('option', { value: '' }, 'Choose an active member'),
-      ...active.map((m) => el('option', { value: m.id }, `${fullName(m)} · ${m.regional_chapter || 'no chapter'}`)));
+      ...active.map((m) => el('option', { value: m.id }, `${fullName(m)} · ${K.chapterName(m.regional_chapter) || 'no chapter'}`)));
     select.value = keep;
   }
-  $('#addLeaderChapter').append(el('option', { value: '' }, 'Choose one'), ...K.CHAPTERS.filter((c) => c !== 'Not sure yet').map((c) => el('option', { value: c }, c)));
+  $('#addLeaderChapter').append(el('option', { value: '' }, 'Choose one'), ...K.CHAPTERS.filter((c) => c !== 'Not sure yet').map((c) => el('option', { value: c }, K.chapterName(c))));
   $('#addLeaderMember').addEventListener('change', () => {
     const m = members.find((x) => x.id === $('#addLeaderMember').value);
     if (m && K.CHAPTERS.includes(m.regional_chapter)) $('#addLeaderChapter').value = m.regional_chapter;
@@ -615,7 +615,7 @@
     addDetail(list, 'School', m.school_institution);
     addDetail(list, 'Graduation year', m.graduation_year);
     addDetail(list, 'Current status', m.current_status);
-    addDetail(list, 'Regional chapter', m.regional_chapter);
+    addDetail(list, 'Regional chapter', K.chapterName(m.regional_chapter));
     addDetail(list, 'Specialty interests', Array.isArray(m.specialty_interest) && m.specialty_interest.length ? m.specialty_interest.join(', ') : '');
     const li = K.safeHttpsUrl(m.linkedin_profile);
     addDetail(list, 'LinkedIn', li ? el('a', { href: li, target: '_blank', rel: 'noopener noreferrer' }, li) : '');
@@ -682,7 +682,7 @@
       ['Last renewed', 'renewed_at'], ['Lapsed', 'lapsed_at'],
     ];
     const lines = [cols.map((c) => csvCell(c[0])).join(',')]
-      .concat(filtered().map((m) => cols.map((c) => csvCell(m[c[1]])).join(',')));
+      .concat(filtered().map((m) => cols.map((c) => csvCell(c[1] === 'regional_chapter' ? K.chapterName(m[c[1]]) : m[c[1]])).join(',')));
     const blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
     const a = el('a', { href: URL.createObjectURL(blob), download: `kamsa-members-${new Date().toISOString().slice(0, 10)}.csv` });
     document.body.append(a);

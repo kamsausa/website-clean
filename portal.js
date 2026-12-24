@@ -167,7 +167,7 @@
     $('#chapterLink').hidden = !(state.isAdmin || (state.stage === 'active' && (state.chapterLeader || []).some((l) => l.status === 'approved')));
     $$('[data-membership-id]').forEach((n) => { n.textContent = m.membership_id || 'being assigned'; });
     $('#cardName').textContent = [m.first_name, m.last_name].filter(Boolean).join(' ') || '—';
-    $('#cardChapter').textContent = m.regional_chapter && m.regional_chapter !== 'Not sure yet' ? m.regional_chapter : 'Not assigned yet';
+    $('#cardChapter').textContent = m.regional_chapter && m.regional_chapter !== 'Not sure yet' ? K.chapterName(m.regional_chapter) : 'Not assigned yet';
     $('#emailPrefState').textContent = m.national_emails === false ? 'Off' : 'On';
 
     const showMembers = state.stage === 'active' || state.isAdmin;
@@ -181,7 +181,7 @@
       $('#pendingHeading').textContent = m.first_name ? `You're all set, ${m.first_name}` : "You're all set";
       $('#pendingEmail').textContent = state.user.email;
       $('#pendingChapter').textContent = m.regional_chapter && m.regional_chapter !== 'Not sure yet'
-        ? `Once you're approved, we'll introduce you to the ${m.regional_chapter} chapter leads.`
+        ? `Once you're approved, we'll introduce you to the ${K.chapterName(m.regional_chapter)} chapter leads.`
         : m.regional_chapter === 'Not sure yet'
           ? "Once you're approved, we'll help you find the right regional chapter."
           : '';

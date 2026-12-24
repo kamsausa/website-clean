@@ -14,6 +14,8 @@
   ];
   const CHAPTERS = ['NY/NJ', 'New England', 'Pennsylvania', 'DMV', 'Georgia',
     'Ohio', 'Michigan', 'Chicago', 'Texas', 'SoCal'];
+  // 'NY/NJ' is the value stored in the database; this is how it is shown.
+  const chapterName = (c) => (c === 'NY/NJ' ? 'New York/New Jersey' : c);
   const SPECIALTIES = [
     'Undecided', 'Allergy & Immunology', 'Anesthesiology', 'Cardiology', 'Child & Adolescent Psychiatry',
     'Colon & Rectal Surgery', 'Critical Care Medicine', 'Dermatology', 'Emergency Medicine',
@@ -469,7 +471,7 @@
   };
 
   window.KAMSA = {
-    CONFIG, STATUSES, CHAPTERS, SPECIALTIES, MAX_SPECIALTIES, PAGES,
+    CONFIG, STATUSES, CHAPTERS, chapterName, SPECIALTIES, MAX_SPECIALTIES, PAGES,
     sb, pageUrl, go, getState, pageForStage, signOut,
     friendlyError, showMessage, setBusy, cooldown, bindPasswordToggles, renewalInfo, fmtLongDate,
     passwordScore, passwordProblem, markInvalid, clearInvalid,

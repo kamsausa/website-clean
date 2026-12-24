@@ -9,7 +9,7 @@
     link.className = 'btn';
     link.href = 'chapter.html#' + c.slug;
     link.setAttribute('aria-label', 'Visit the ' + c.name + ' chapter');
-    card.append(make('h2', c.name), make('p', c.schools.length + ' member schools'), link);
+    card.append(make('h2', c.name), link);
     list.append(card);
   }));
 })();

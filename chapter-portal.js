@@ -169,7 +169,7 @@
     K.showMessage(emsg, '');
     K.clearInvalid($('#eventForm'));
     $('#eventDialogTitle').textContent = e ? 'Edit event' : 'Post an event';
-    $('#eventDialogChapter').textContent = `${chapter} chapter`;
+    $('#eventDialogChapter').textContent = `${K.chapterName(chapter)} chapter`;
     $('#saveEvent').textContent = e ? 'Save changes' : 'Post event';
     $('#deleteEvent').hidden = !e;
     $('#evTitle').value = e ? e.title : '';
@@ -309,7 +309,7 @@
   // ---------------------------------------------------------------------------
   async function selectChapter(c, tab) {
     chapter = c;
-    $('#chapterTitle').textContent = `${c} chapter`;
+    $('#chapterTitle').textContent = `${K.chapterName(c)} chapter`;
     $('#chapterPick').value = c;
     $('#chapterPageLink').href = `chapter.html#${slugOf(c)}`;
     const roles = state.chapterLeader.filter((l) => l.chapter === c && l.status === 'approved').map((l) => l.position);
@@ -346,10 +346,10 @@
     chapters = state.isAdmin ? LEADER_CHAPTERS : LEADER_CHAPTERS.filter((c) => approved.includes(c));
     if (!chapters.length) {
       return noAccess(pending.length
-        ? `Your request to be listed as ${pending[0].chapter} ${pending[0].position} is waiting for the national board. You'll have access here as soon as it's approved.`
+        ? `Your request to be listed as ${K.chapterName(pending[0].chapter)} ${pending[0].position} is waiting for the national board. You'll have access here as soon as it's approved.`
         : null);
     }
-    $('#chapterPick').replaceChildren(...chapters.map((c) => el('option', { value: c }, c)));
+    $('#chapterPick').replaceChildren(...chapters.map((c) => el('option', { value: c }, K.chapterName(c))));
     $('#chapterPickWrap').hidden = chapters.length < 2;
     const params = new URLSearchParams(location.search);
     const wanted = chapters.find((c) => slugOf(c) === params.get('chapter')) || chapters[0];

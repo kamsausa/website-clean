@@ -49,7 +49,7 @@ const io=new IntersectionObserver(es=>{es.filter(e=>e.isIntersecting).forEach((e
 document.querySelectorAll('[data-rv]').forEach(n=>io.observe(n));
 // chapter map
 const STATES_FOR={'ny-nj':['36','34'],'new-england':['25','33','23','09','44','50'],'pennsylvania':['42'],'dmv':['11','24','51'],'north-carolina':['37'],'georgia':['13'],'ohio':['39'],'michigan':['26'],'chicago':['17'],'texas':['48'],'southern-california':['06']};
-const SHORT={'ny-nj':'NY / NJ','southern-california':'SoCal'};
+const SHORT={'ny-nj':'New York/New Jersey','southern-california':'SoCal'};
 Promise.resolve(window.__CHAPTERS).then(data=>{
 const C=data.CHAPTERS.map(c=>({n:c.name,s:c.slug,f:STATES_FOR[c.slug]||[],ll:[c.lon,c.lat],k:(c.schools||[]).map(x=>x.name)}));
 const map=document.querySelector('.map'),NSVG='http://www.w3.org/2000/svg',svgEl=(t,a)=>{const n=document.createElementNS(NSVG,t);for(const k in a)n.setAttribute(k,a[k]);return n};

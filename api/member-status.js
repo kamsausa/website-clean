@@ -158,7 +158,7 @@ export default async function handler(req, res) {
         `School: ${clean(record.school_institution, 160)}`,
         `Graduation year: ${clean(record.graduation_year, 4)}`,
         `Status: ${clean(record.current_status, 40)}`,
-        `Chapter: ${clean(record.regional_chapter, 40) || 'none'}`,
+        `Chapter: ${clean(record.regional_chapter, 40).replace('NY/NJ', 'New York/New Jersey') || 'none'}`,
         `Email: ${email}`,
         `School email: ${clean(record.school_email, 254) || 'none'}`,
         `Membership ID: ${clean(record.membership_id, 40)}`,

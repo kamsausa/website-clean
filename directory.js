@@ -34,7 +34,7 @@
       });
       const select = $('#' + id);
       select.replaceChildren(el('option', { value: '' }, all),
-        ...Array.from(values).sort((a, b) => a.localeCompare(b)).map((v) => el('option', { value: v }, v)));
+        ...Array.from(values).sort((a, b) => a.localeCompare(b)).map((v) => el('option', { value: v }, key === 'regional_chapter' ? K.chapterName(v) : v)));
       if (!filtersBound) select.addEventListener('change', applyFilters);
     });
     if (filtersBound) return;
@@ -71,7 +71,7 @@
     if (url) avatar.append(el('img', { src: url, alt: '', loading: 'lazy' }));
     else avatar.append(K.initials(m.first_name, m.last_name));
 
-    const meta = [m.graduation_year ? `Class of ${m.graduation_year}` : '', m.regional_chapter || ''].filter(Boolean).join(' · ');
+    const meta = [m.graduation_year ? `Class of ${m.graduation_year}` : '', K.chapterName(m.regional_chapter) || ''].filter(Boolean).join(' · ');
     const specs = Array.isArray(m.specialty_interest) ? m.specialty_interest.join(', ') : '';
     const links = el('div', { class: 'links' });
     if (m.email) links.append(el('a', { href: 'mailto:' + encodeURIComponent(m.email).replace(/%40/g, '@') }, 'Email'));

@@ -178,7 +178,7 @@
     // Chapter options
     f.chapter.append(
       el('option', { value: '' }, 'Choose one'),
-      ...K.CHAPTERS.map((c) => el('option', { value: c }, c)),
+      ...K.CHAPTERS.map((c) => el('option', { value: c }, K.chapterName(c))),
       el('option', { value: 'Not sure yet' }, 'Not sure yet — help me find one'),
       el('option', { value: 'none' }, 'No chapter for now'));
 
@@ -210,7 +210,7 @@
     const st = $$(`input[name="pf-status"]`, container).find((r) => r.value === member.current_status);
     if (st) st.checked = true;
     if (member.regional_chapter) {
-      if (!K.CHAPTERS.includes(member.regional_chapter)) f.chapter.append(el('option', { value: member.regional_chapter }, member.regional_chapter));
+      if (!K.CHAPTERS.includes(member.regional_chapter)) f.chapter.append(el('option', { value: member.regional_chapter }, K.chapterName(member.regional_chapter)));
       f.chapter.value = member.regional_chapter;
     }
     else if (member.profile_completed_at) f.chapter.value = 'none';
@@ -331,7 +331,7 @@
     // ---- Chapter leadership (sign-up only) ----
     const POSITIONS = ['President', 'Co-President', 'Vice President', 'Secretary', 'Treasurer', 'Membership Chair',
       'Events Chair', 'Outreach / Communications Chair', 'Social Media Chair', 'Campus Representative', 'Senior Advisor'];
-    f.leadChapter.append(el('option', { value: '' }, 'Choose one'), ...K.CHAPTERS.filter((c) => c !== 'Not sure yet').map((c) => el('option', { value: c }, c)));
+    f.leadChapter.append(el('option', { value: '' }, 'Choose one'), ...K.CHAPTERS.filter((c) => c !== 'Not sure yet').map((c) => el('option', { value: c }, K.chapterName(c))));
     f.leadPosition.append(el('option', { value: '' }, 'Choose one'), ...POSITIONS.map((x) => el('option', { value: x }, x)), el('option', { value: 'Other' }, 'Other'));
     const leadValue = () => ($('input[name="pf-lead"]:checked', container) || {}).value || null;
     container.addEventListener('change', (e) => {

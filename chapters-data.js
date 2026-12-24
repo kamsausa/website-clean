@@ -17,8 +17,8 @@ const NATIONAL = {
 const CHAPTERS = [
   {
     slug: "ny-nj",
-    name: "New York / New Jersey",
-    short: "NY/NJ",
+    name: "New York/New Jersey",
+    short: "New York/New Jersey",
     lat: 40.7128, lon: -74.006,
     label: { dx: 210, dy: -70, align: "left" },
     email: "kamsanynj@gmail.com",
